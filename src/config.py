@@ -187,7 +187,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-11-27.1"  # filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
+RULES_VERSION = "2026-11-28.1"  # long-hold exits: 366-day winner hold, loss harvesting, large/cluster sales only
+# 2026-11-27.1: filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
 
 # --- Senate and member lists -------------------------------------------------------------
 # Every current senator's trades come from Tracefour, polled in rotation so the anonymous tier (60 requests/hour)
@@ -213,4 +214,20 @@ BREAKER_MIN_INVESTED = 2000.00
 # Congress member or insider, was disclosed within SUPPORT_WINDOW_DAYS, up to MAX_HOLD_DAYS in total.
 TIME_STOP_SUPPORT_WINDOW_DAYS = 60
 TIME_STOP_EXTENSION_DAYS = 90
-MAX_HOLD_DAYS = 365
+MAX_HOLD_DAYS = 365                 # cap for the support extension above (stays under a year, so losers still harvest)
+
+# --- Long-hold exits (2026-11-28, owner's request) -------------------------------------------
+# Disclosures arrive up to 45 days late, so quick flips don't pay and short-term gains are taxed as income.
+# Winners are held at least LONG_TERM_HOLD_DAYS (a year and a day = long-term capital gains); selling sooner is
+# fine when it makes sense, and only these reasons do it:
+#   - a large full sale by the filer we mirrored (LARGE_SALE_MIN_AMOUNT_USD+), or
+#   - a cluster: CLUSTER_SELL_MIN_MEMBERS+ different members fully selling the stock within CLUSTER_SELL_WINDOW_DAYS, or
+#   - the position is at a loss when its sleeve's holding period ends (tax-loss harvest: short-term losses offset gains), or
+#   - rotation, which may only sell a losing position or one already held LONG_TERM_HOLD_DAYS.
+# At its holding period a winning (or unpriced) position is extended to LONG_TERM_HOLD_DAYS. After that it has no time
+# stop: it rides until a sell signal, unless it falls back below its entry price (then it sells).
+LONG_HOLD_EXITS = True
+LONG_TERM_HOLD_DAYS = 366
+LARGE_SALE_MIN_AMOUNT_USD = 50_001.00       # smaller full sales by the filer are noted, position kept
+CLUSTER_SELL_MIN_MEMBERS = 3
+CLUSTER_SELL_WINDOW_DAYS = 60               # by trade date; partial and batch-filing sales don't count

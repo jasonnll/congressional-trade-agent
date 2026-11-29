@@ -225,6 +225,28 @@ def _is_partial_sale(f: Dict[str, Any]) -> bool:
     return "partial" in str(_ctx(f).get("tx_code") or "").lower()
 
 
+def cluster_sellers(f: Dict[str, Any]) -> set:
+    """Members of Congress (this filer included) with a full, non-batch sale of f's ticker within
+    CLUSTER_SELL_WINDOW_DAYS of this sale's trade date."""
+    if not f.get("transaction_date"):
+        return set()
+    rows = db._rows(
+        "SELECT member_slug, transaction_date, signal_context FROM processed_filings WHERE filer_type = 'congress' "
+        "AND action = 'SELL' AND ticker = ? AND transaction_date IS NOT NULL "
+        "AND ABS(julianday(transaction_date) - julianday(?)) <= ?",
+        (f["ticker"], f["transaction_date"], config.CLUSTER_SELL_WINDOW_DAYS))
+    sellers = set()
+    for r in rows:
+        if _is_partial_sale(r):
+            continue
+        n = db._rows("SELECT COUNT(*) AS n FROM processed_filings WHERE filer_type = 'congress' "
+                     "AND member_slug = ? AND transaction_date = ?", (r["member_slug"], r["transaction_date"]))
+        if n and n[0]["n"] >= config.BATCH_FILING_MIN_TRADES:
+            continue
+        sellers.add(r["member_slug"])
+    return sellers
+
+
 def ingest(filings: List[Dict[str, Any]], today: date, log: List[str]) -> Dict[str, int]:
     counts = {"new": 0, "stale": 0, "sells": 0, "skipped": 0, "to_ai": 0, "monitored": 0, "duplicates": 0}
     exec_allowed = executive_shortlist(filings, today)
@@ -260,14 +282,32 @@ def ingest(filings: List[Dict[str, Any]], today: date, log: List[str]) -> Dict[s
                 continue
             congress_sale = (f.get("filer_type") or "congress") == "congress"
             held = db.get_open_positions_by_member(f["member_slug"], f["ticker"])
-            if congress_sale and held and _is_batch(f, sizes):
-                log.append(f"- *Batch sale noted, position kept*: {f['ticker']} ({f['member_name']}); "
-                           f"{sizes[(f['member_slug'], f['transaction_date'])]} trades that day = account rebalance")
+            if congress_sale and _is_batch(f, sizes):
+                if held:
+                    log.append(f"- *Batch sale noted, position kept*: {f['ticker']} ({f['member_name']}); "
+                               f"{sizes[(f['member_slug'], f['transaction_date'])]} trades that day = account rebalance")
                 continue
-            if congress_sale and held and _is_partial_sale(f) and not config.EXIT_ON_PARTIAL_SALE:
-                log.append(f"- *Partial sale noted, position kept*: {f['ticker']} ({f['member_name']}); "
-                           f"a trim, not an exit")
+            if congress_sale and _is_partial_sale(f) and not config.EXIT_ON_PARTIAL_SALE:
+                if held:
+                    log.append(f"- *Partial sale noted, position kept*: {f['ticker']} ({f['member_name']}); "
+                               f"a trim, not an exit")
                 continue
+            if congress_sale and config.LONG_HOLD_EXITS:
+                sellers = cluster_sellers(f)
+                open_in_ticker = db._rows("SELECT * FROM active_positions WHERE ticker = ? AND status = 'OPEN'",
+                                          (f["ticker"],))
+                if len(sellers) >= config.CLUSTER_SELL_MIN_MEMBERS and open_in_ticker:
+                    for pos in open_in_ticker:
+                        db.request_exit(pos["id"], "CONGRESS_CLUSTER_SELL")
+                        log.append(f"- **EXIT QUEUED (CONGRESS_CLUSTER_SELL)**: {f['ticker']}; {len(sellers)} members "
+                                   f"sold within {config.CLUSTER_SELL_WINDOW_DAYS} days ({', '.join(sorted(sellers))})")
+                    continue
+                if held and _amount_low(f) < config.LARGE_SALE_MIN_AMOUNT_USD:
+                    log.append(f"- *Small sale noted, position kept*: {f['ticker']} ({f['member_name']}, "
+                               f"{f.get('amount_range') or 'amount unknown'}); only full sales of "
+                               f"${config.LARGE_SALE_MIN_AMOUNT_USD:,.0f}+ or a {config.CLUSTER_SELL_MIN_MEMBERS}-member "
+                               f"sell cluster exit")
+                    continue
             reason = EXIT_REASONS.get(f.get("filer_type") or "congress", "POLITICIAN_SELL")
             for pos in db.get_open_positions_by_member(f["member_slug"], f["ticker"]):
                 db.request_exit(pos["id"], reason)
@@ -357,11 +397,28 @@ def still_supported(pos: Dict[str, Any], now: datetime) -> Optional[Dict[str, An
     return rows[0] if rows else None
 
 
+def position_at_loss(pos: Dict[str, Any]) -> Optional[bool]:
+    """True below the entry fill price, False at or above it, None when either price is unknown."""
+    entry, last = pos.get("entry_price"), pos.get("last_price")
+    if not entry or not last:
+        return None
+    return last < entry
+
+
 def queue_time_stops(now: datetime, log: List[str]) -> None:
     for pos in db.get_all_open_positions():
         days_held = (now - _parse_ts(pos["opened_at"])).days
         limit = pos.get("time_stop_days") or config.TIME_STOP_DAYS
         if days_held >= limit and not pos["pending_exit_reason"]:
+            if config.LONG_HOLD_EXITS and not position_at_loss(pos):
+                # Winning or unpriced: hold for long-term gains, then ride with no time stop.
+                if days_held < config.LONG_TERM_HOLD_DAYS:
+                    db.update_position(pos["id"], time_stop_days=config.LONG_TERM_HOLD_DAYS)
+                    gain = (f"up {(pos['last_price'] / pos['entry_price'] - 1) * 100:.1f}%"
+                            if position_at_loss(pos) is False else "price unknown")
+                    log.append(f"- **HOLD EXTENDED**: {pos['ticker']} to {config.LONG_TERM_HOLD_DAYS} days "
+                               f"for long-term gains ({gain})")
+                continue
             support = still_supported(pos, now)
             new_limit = min(limit + config.TIME_STOP_EXTENSION_DAYS, config.MAX_HOLD_DAYS)
             if support and new_limit > days_held:
@@ -369,8 +426,10 @@ def queue_time_stops(now: datetime, log: List[str]) -> None:
                 log.append(f"- **HOLD EXTENDED**: {pos['ticker']} to {new_limit} days; still being bought "
                            f"({support['member_name'] or support['member_slug']}, disclosed {support['disclosure_date']})")
                 continue
-            db.request_exit(pos["id"], f"TIME_STOP_{limit}D")
-            log.append(f"- **EXIT QUEUED (Time Stop)**: {pos['ticker']} after {days_held} days")
+            loss = config.LONG_HOLD_EXITS and position_at_loss(pos)
+            db.request_exit(pos["id"], f"TIME_STOP_{limit}D" + ("_LOSS" if loss else ""))
+            log.append(f"- **EXIT QUEUED (Time Stop{', at a loss' if loss else ''})**: {pos['ticker']} "
+                       f"after {days_held} days")
 
 
 def process_exits(now: datetime, equity: float, log: List[str]) -> Dict[str, int]:
@@ -455,11 +514,18 @@ def liquidity_problem(ticker: str) -> Optional[str]:
     return None
 
 
+def rotation_allowed(pos: Dict[str, Any], today: date) -> bool:
+    """Rotation may sell a losing position or one already held LONG_TERM_HOLD_DAYS, never a short-term winner."""
+    held = (today - _parse_ts(pos["opened_at"]).astimezone(ET).date()).days
+    return bool(position_at_loss(pos)) or held >= config.LONG_TERM_HOLD_DAYS
+
+
 def rotate_out(row: Dict[str, Any], tier: str, today: date, log: List[str]) -> bool:
     """Full sleeve: sell its weakest position to make room for a stronger signal. True when room was made.
 
     Only for signals scored ROTATION_MIN_SCORE+, only replacing a strictly lower score, and never a position
-    opened today (no same-day round trip, which also keeps the PDT safeguard intact).
+    opened today (no same-day round trip, which also keeps the PDT safeguard intact). With LONG_HOLD_EXITS, only
+    a losing position or one held LONG_TERM_HOLD_DAYS can be rotated out.
     """
     score = row.get("confidence_score") or 0
     if score < config.ROTATION_MIN_SCORE:
@@ -469,6 +535,8 @@ def rotate_out(row: Dict[str, Any], tier: str, today: date, log: List[str]) -> b
             return False  # weakest-first order: nothing weaker is left
         if pos["pending_exit_reason"] or _parse_ts(pos["opened_at"]).astimezone(ET).date() >= today:
             continue
+        if config.LONG_HOLD_EXITS and not rotation_allowed(pos, today):
+            continue  # a short-term winner: selling it would turn its gain into income-taxed short-term gain
         shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
         qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
         if shared and not qty:

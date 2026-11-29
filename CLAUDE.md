@@ -9,7 +9,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
    - Size by evidence (`main.position_size`, all <= `MAX_NOTIONAL_PER_TRADE` = $250, a hard cap the broker enforces): Congress STANDARD scales with the disclosed amount (`CONGRESS_SIZE_BY_AMOUNT`: $100 / $175 for $50,001+ / $250 for $250,001+); HIGH $250; insiders $100, or `INSIDER_CLUSTER_NOTIONAL` $250 when 2+ insiders bought within `INSIDER_CLUSTER_WINDOW_DAYS`; executive branch `EXECUTIVE_NOTIONAL` $50.
    - HIGH (Congress only): $50,001+ disclosed and committee match or score 9+, OR any $15,001+ buy by a current party leader or full-committee chair (`LEADERS_ARE_HIGH_CONVICTION`; list from `house_clerk.load_leaders`, refreshed daily, fallback `data/congress_leaders.json`).
    - Congress buys need $15,001+ disclosed and a filing lag of <= 45 days, the STOCK Act deadline (STANDARD and HIGH; until 2026-11-27 it was 15 / 30 days, and zero Congress buys had qualified in 30 days). The AI docks 1 point for a 16-30 day lag, 2 for 31-45, 4 past 45. A cluster of 3+ members buying the same ticker within 14 days lowers the minimum to $1,001 and makes the buy eligible even from non-target members.
-   - Sells have no minimums: any sale of a mirrored ticker by the filer we mirrored exits the position, whatever its size or age.
+   - Sells (since 2026-11-28, `LONG_HOLD_EXITS`): a full sale by the filer we mirrored exits only at `LARGE_SALE_MIN_AMOUNT_USD` ($50,001)+, whatever its age; smaller full sales are noted and the position is kept. See **Long-hold exits** below.
    - Sleeves are separate budgets (`config.SLEEVE_CAPS`): Congress STANDARD and HIGH use `MAX_SLEEVE_EXPOSURE`; insider and executive-branch buys trade only in the INSIDER sleeve, capped at `INSIDER_SLEEVE_EXPOSURE` = $5,000 (since 2026-11-25; the existing insider positions moved there), so the sources never share money.
    - `MAX_SLEEVE_EXPOSURE` = $5,000.00 per Congress sleeve (STANDARD and HIGH each), measured as the sum of that sleeve's OPEN ledger positions. Raised from $2,000 on 2026-11-25 for a test and reviewed weekly; change it only in `src/config.py`.
    - `MARGIN_ALLOWED` = False. Buys are sized against non-marginable (cash) buying power.
@@ -21,7 +21,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 8. **AI cost cap**: at most `MAX_AI_EVALUATIONS_PER_RUN` evaluations per run; multi-member clusters first, then the largest disclosed amounts, then newest (`main._ai_priority`); the rest wait.
 9. **Insider filters** (SEC Form 4): open-market purchases only, officers/directors only, no 10b5-1 plan trades, at least `INSIDER_MIN_PURCHASE_USD` per filing.
 10. **Executive filters** (OGE 278-T): only `$1M+` buckets, and only the `MAX_EXECUTIVE_SIGNALS_PER_BATCH` largest buys per filing batch reach the AI.
-11. **Exits follow the filer**: a later sale by the same Congress member or executive filer closes the mirrored position (POLITICIAN_SELL / EXECUTIVE_SELL). Insider sales do NOT (`EXIT_ON_INSIDER_SELL` = False since 2026-11-25): research finds they carry no signal, so insider positions ride to their holding period.
+11. **Exits follow the filer**: a later large full sale ($50,001+) by the same Congress member, or any sale by the executive filer, closes the mirrored position (POLITICIAN_SELL / EXECUTIVE_SELL); a Congress sell cluster closes it too (CONGRESS_CLUSTER_SELL, see Long-hold exits). Insider sales do NOT (`EXIT_ON_INSIDER_SELL` = False since 2026-11-25): research finds they carry no signal, so insider positions ride to their holding period.
 
 18. **Batch filings are not signals** (`BATCH_FILING_MIN_TRADES` = 15): when a Congress filer reports 15+ trades on one trade date (an account manager rebalancing), those buys are SKIPPED before the AI and those sales do not close positions.
 19. **Partial sales keep the position** (`EXIT_ON_PARTIAL_SALE` = False): House "S (partial)" rows are trims; only full sales exit.
@@ -31,12 +31,20 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 14. **One position per stock** (`MAX_POSITIONS_PER_TICKER`): when several filers buy the same ticker, the highest-scored signal is bought and the rest are SKIPPED.
 15. **Congress-family bar** (`CONGRESS_FAMILY_MIN_AMOUNT_USD`): spouse/dependent trades of members outside `TARGET_MEMBERS` below $50,001 are SKIPPED before any AI call (also applied to rows already queued).
 13. **Only mirror who we follow**: House trades for every member are recorded and shown; members outside `TARGET_MEMBERS` and the watchlist are `MONITORED` unless `CONGRESS_MIRROR_ALL_MEMBERS=true` (set in the GitHub workflow since 2026-11-25).
-16. **Best-rated trades get the budget**: buys execute highest AI score first (ties: HIGH tier, larger amount, newer). When a sleeve is full, a buy scored `ROTATION_MIN_SCORE`+ sells that sleeve's weakest strictly-lower-scored position (`ROTATED_OUT`), never one opened today.
+16. **Best-rated trades get the budget**: buys execute highest AI score first (ties: HIGH tier, larger amount, newer). When a sleeve is full, a buy scored `ROTATION_MIN_SCORE`+ sells that sleeve's weakest strictly-lower-scored position (`ROTATED_OUT`), never one opened today, and (since 2026-11-28) only one at a loss or held `LONG_TERM_HOLD_DAYS`+ (`main.rotation_allowed`).
 17. **Duplicate cleanup**: extra open positions in the same ticker and sleeve (from before rule 14) are exited as `DUPLICATE_TICKER`, keeping the highest-scored one.
+
+## Long-hold exits (2026-11-28, `2026-11-28.1`, owner's request)
+Disclosures arrive up to 45 days late, so quick flips don't pay and short-term gains are taxed as income. `LONG_HOLD_EXITS` = True (False restores the earlier exits).
+- **Winners hold for long-term gains**: at its sleeve's holding period, a position at or above its entry fill (or unpriced) is extended to `LONG_TERM_HOLD_DAYS` (366). After that it has no time stop: it rides until a sell signal, or sells (`TIME_STOP_366D_LOSS`) if it falls back below entry.
+- **Losers are harvested**: at the holding period, a position below its entry fill sells (`TIME_STOP_{n}D_LOSS`) unless the support extension applies (still capped at `MAX_HOLD_DAYS` = 365, so it stays a short-term loss).
+- **Selling sooner is fine for strong signals only**: the filer's full sale of $50,001+; a cluster of `CLUSTER_SELL_MIN_MEMBERS` (3)+ different members with full, non-batch sales of the stock within `CLUSTER_SELL_WINDOW_DAYS` (60) by trade date (`main.cluster_sellers`), which exits every open position in that ticker; rotation of a loser or long-term holding. Partial and batch-filing sales never count.
+- Gain/loss uses `entry_price` (broker fill) vs `last_price` (latest daily close, refreshed by `performance.update`).
+- Backtest scenario "Long-hold exits (2026-11-28 rules)" (`backtest.simulate_long_hold`) replays these exits for comparison.
 
 ## Rules version and freeze
 - `config.RULES_VERSION` is stamped on every AI decision (`processed_filings.rules_version`) and every position (`active_positions.rules_version`). Bump it whenever a trading rule changes.
-- Rules are frozen for 6-8 weeks from 2026-11-25 so results can be measured; the Friday budget review is the only planned change. Exception: 2026-11-27 (`2026-11-27.1`) widened the Congress filing lag to 45 days at the owner's request.
+- Rules are frozen for 6-8 weeks from 2026-11-25 so results can be measured; the Friday budget review is the only planned change. Exceptions at the owner's request: 2026-11-27 (`2026-11-27.1`) widened the Congress filing lag to 45 days; 2026-11-28 (`2026-11-28.1`) added the long-hold exits.
 
 ## Portfolio risk limits
 - **Sector cap** (`SECTOR_MAX_SHARE` = 25% of the summed sleeve caps, across all sleeves): `main.sector_problem` defers a buy (stays PENDING) that would push a sector past the cap. Sectors come from SEC SIC codes (`src/sectors.py`, cached per ticker in `meta`); unknown sector never blocks.

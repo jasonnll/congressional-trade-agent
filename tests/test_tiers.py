@@ -106,17 +106,17 @@ def test_lag_gates_before_any_ai_call():
     assert classify(congress_buy(lag=45), TODAY, set())[0] == "AWAITING_AI"
 
 
-def test_held_position_exits_after_its_own_time_stop():
+def test_held_position_exits_after_its_own_time_stop_when_losing():
     fb, _ = run(congress_buy(amount="$50,001 - $100,000", amount_min=50001), ai(9, True))
     hold = config.TIERS["HIGH"]["time_stop_days"]
     with db.get_db_connection() as conn:  # past the STANDARD hold, inside HIGH's
         conn.execute("UPDATE active_positions SET opened_at = datetime('now', ?)",
                      (f"-{config.TIERS['STANDARD']['time_stop_days'] + 1} day",))
     assert run_pipeline(filings=[], now=NOW)["time_exits"] == 0
-    with db.get_db_connection() as conn:
+    with db.get_db_connection() as conn:  # the fake fill is $200 and the fake closes are $100: a loss
         conn.execute("UPDATE active_positions SET opened_at = datetime('now', ?)", (f"-{hold + 1} day",))
     assert run_pipeline(filings=[], now=NOW)["time_exits"] == 1
-    assert db.all_positions()[0]["exit_reason"] == f"TIME_STOP_{hold}D"
+    assert db.all_positions()[0]["exit_reason"] == f"TIME_STOP_{hold}D_LOSS"
 
 
 def test_insider_buys_trade_in_their_own_sleeve():
@@ -159,12 +159,15 @@ def test_buys_outside_the_window_do_not_form_a_cluster():
 
 # --- sells: no minimums, no staleness ------------------------------------------------
 
-def test_any_sale_of_a_mirrored_ticker_exits_regardless_of_size_or_age():
+def test_small_sale_keeps_the_position_but_a_large_late_sale_exits():
     fb, _ = run(congress_buy(), ai(8, False))
     with db.get_db_connection() as conn:
         conn.execute("UPDATE active_positions SET opened_at = datetime('now', '-3 day')")
-    tiny_late_sale = make_filing(trade_uid="sell", action="SELL", amount_range="$1,001 - $15,000", amount_min=1001,
-                                 owner="Spouse", transaction_date=d(80), disclosure_date=d(40))
-    stats = run_pipeline(filings=[tiny_late_sale], now=NOW)
+    tiny_sale = make_filing(trade_uid="tiny", action="SELL", amount_range="$1,001 - $15,000", amount_min=1001,
+                            owner="Spouse", transaction_date=d(5), disclosure_date=d(1))
+    assert run_pipeline(filings=[tiny_sale], now=NOW)["pol_exits"] == 0 and fb.closed == []
+    big_late_sale = make_filing(trade_uid="sell", action="SELL", amount_range="$50,001 - $100,000",
+                                amount_min=50001, transaction_date=d(80), disclosure_date=d(40))
+    stats = run_pipeline(filings=[big_late_sale], now=NOW)
     assert db.get_filing("sell")["execution_status"] == "STALE"  # logged as stale...
     assert stats["pol_exits"] == 1 and fb.closed == ["NVDA"]     # ...but the exit still happens

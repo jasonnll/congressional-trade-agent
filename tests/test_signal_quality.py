@@ -19,10 +19,10 @@ def buy(uid, ticker, day=TRADED, **kw):
                        amount_range="$15,001 - $50,000", amount_min=15001, **kw)
 
 
-def sell(uid, ticker, tx_code="S", day=TRADED):
+def sell(uid, ticker, tx_code="S", day=TRADED, amount="$50,001 - $100,000", amount_min=50001, **kw):
     return make_filing(trade_uid=uid, ticker=ticker, action="SELL", disclosure_date=FRESH, transaction_date=day,
-                       amount_range="$15,001 - $50,000", amount_min=15001,
-                       signal_context={"tx_code": tx_code, "description": ""})
+                       amount_range=amount, amount_min=amount_min,
+                       signal_context={"tx_code": tx_code, "description": ""}, **kw)
 
 
 def hold_position(ticker="NVDA"):
@@ -57,7 +57,7 @@ def test_partial_sale_keeps_the_position():
     assert stats["pol_exits"] == 0 and fb.closed == [] and len(db.get_all_open_positions()) == 1
 
 
-def test_full_sale_still_exits():
+def test_large_full_sale_still_exits():
     fb = hold_position()
     stats = run_pipeline(filings=[sell("s1", "NVDA", tx_code="S")], ai_client=AI, now=NOW)
     assert stats["pol_exits"] == 1 and fb.closed == ["NVDA"]
