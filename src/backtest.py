@@ -11,6 +11,8 @@ How a trade is simulated:
           non-batch sale of the stock (the bot's exit rule). Trades still inside their hold are marked to the
           latest close and counted as open.
   return  exit close / entry close - 1 (split/dividend-adjusted daily closes, Alpaca IEX feed)
+  long-hold scenario  the 2026-11-28 exits (simulate_long_hold): filer's large full sale or a 3-member sell cluster;
+          at the hold a loser sells, a winner rides to a year and a day and then until it falls below entry
 
 Limits, stated in the report: the AI score and committee match can't be replayed without re-running the model on
 history, so the "current rules" set uses every deterministic rule but not the AI filter; leaders and chairs are
@@ -121,6 +123,56 @@ def simulate(buy: Dict[str, Any], hold_days: int, sales: Dict[Tuple[str, str], L
             "amount": buy["amount"], "lag": buy["lag"]}
 
 
+def simulate_long_hold(buy: Dict[str, Any], hold_days: int, all_sales: Dict[str, List[Dict[str, Any]]],
+                       closes: Dict[str, Series]) -> Optional[Dict[str, Any]]:
+    """The 2026-11-28 long-hold exits: sell on the filer's large full sale or a 3-member sell cluster; at the sleeve
+    hold a loser sells and a winner rides to LONG_TERM_HOLD_DAYS; after that it rides until it falls below entry."""
+    px, spy = closes.get(buy["ticker"]), closes.get("SPY")
+    if not px or not spy:
+        return None
+    entry = _close_after(px, buy["disclosure_date"])
+    spy_entry = _close_on_or_before(spy, entry[0]) if entry else None
+    if not entry or not spy_entry or entry[1] <= 0 or spy_entry[1] <= 0:
+        return None
+    signal_day, reason = None, None
+    full = [s for s in all_sales.get(buy["ticker"], []) if not s["batch"] and not s["partial"]
+            and s["disclosure_date"] >= entry[0]]
+    for s in full:  # disclosure order
+        if s["member_slug"] == buy["member_slug"] and s["amount"] >= config.LARGE_SALE_MIN_AMOUNT_USD:
+            signal_day, reason = s["disclosure_date"], "member_sale"
+            break
+        sellers = {o["member_slug"] for o in full if o["disclosure_date"] <= s["disclosure_date"] and
+                   abs((date.fromisoformat(o["transaction_date"]) - date.fromisoformat(s["transaction_date"])).days)
+                   <= config.CLUSTER_SELL_WINDOW_DAYS}
+        if len(sellers) >= config.CLUSTER_SELL_MIN_MEMBERS:
+            signal_day, reason = s["disclosure_date"], "cluster_sale"
+            break
+    start = date.fromisoformat(entry[0])
+    check = (start + timedelta(days=hold_days)).isoformat()
+    long_term = (start + timedelta(days=config.LONG_TERM_HOLD_DAYS)).isoformat()
+    exit_px, exit_reason = None, None
+    for day, close in px:
+        if day <= entry[0]:
+            continue
+        if signal_day and day > signal_day:
+            exit_px, exit_reason = (day, close), reason
+            break
+        if day >= check and close < entry[1]:
+            exit_px, exit_reason = (day, close), ("loss_harvest" if day < long_term else "below_entry")
+            break
+    still_open = exit_px is None
+    if still_open:
+        exit_px, exit_reason = px[-1], "open"
+    spy_exit = _close_on_or_before(spy, exit_px[0])
+    if not spy_exit:
+        return None
+    ret, spy_ret = exit_px[1] / entry[1] - 1, spy_exit[1] / spy_entry[1] - 1
+    return {"ticker": buy["ticker"], "member": buy["member_slug"], "entry_date": entry[0], "exit_date": exit_px[0],
+            "return": ret, "spy_return": spy_ret, "excess": ret - spy_ret, "open": still_open, "exit": exit_reason,
+            "amount": buy["amount"], "lag": buy["lag"],
+            "long_term": (date.fromisoformat(exit_px[0]) - start).days >= config.LONG_TERM_HOLD_DAYS}
+
+
 def size_of(buy: Dict[str, Any], leaders: Dict[str, List[str]]) -> float:
     if buy["member_slug"] in leaders:
         return config.TIERS["HIGH"]["notional"]
@@ -184,6 +236,11 @@ def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, 
     sales: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
     for t in sorted((t for t in trades if t["action"] == "SELL"), key=lambda t: t["disclosure_date"]):
         sales.setdefault((t["member_slug"], t["ticker"]), []).append(t)
+    sales_by_ticker: Dict[str, List[Dict[str, Any]]] = {}
+    for key, rows in sales.items():
+        sales_by_ticker.setdefault(key[1], []).extend(rows)
+    for rows in sales_by_ticker.values():
+        rows.sort(key=lambda t: t["disclosure_date"])
     leaders = leaders if leaders is not None else load_leaders()
     if closes is None:
         start = date.fromisoformat(min(t["disclosure_date"] for t in buys)) - timedelta(days=7) if buys else date.today()
@@ -202,10 +259,25 @@ def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, 
         out["candidates"] = len(chosen)
         return out
 
+    def long_hold(select: Callable[[Dict[str, Any]], bool]) -> Dict[str, Any]:
+        chosen = [b for b in buys if select(b)]
+        results, sizes = [], []
+        for b in chosen:
+            r = simulate_long_hold(b, hold_for(b, leaders), sales_by_ticker, closes)
+            if r:
+                results.append(r)
+                sizes.append(size_of(b, leaders))
+        out = summarize(results, sizes)
+        out["candidates"] = len(chosen)
+        closed = [r for r in results if not r["open"]]
+        out["closed_long_term_pct"] = round(100 * sum(r["long_term"] for r in closed) / len(closed), 1) if closed else None
+        return out
+
     rules = lambda b: current_rules(b, leaders)  # noqa: E731
     min_amt = lambda b: b["amount"] >= config.CONGRESS_MIN_AMOUNT_USD and not b["non_discretionary"]  # noqa: E731
     scenarios = {
         "Current rules (sized, rule-based holds)": scenario(rules, lambda b: hold_for(b, leaders), sized=True),
+        "Long-hold exits (2026-11-28 rules)": long_hold(rules),
         "Every Congress stock buy, 90-day hold": scenario(lambda b: not b["non_discretionary"], lambda b: 90),
         "Hold 30 days (current entry rules)": scenario(rules, lambda b: 30),
         "Hold 60 days (current entry rules)": scenario(rules, lambda b: 60),
