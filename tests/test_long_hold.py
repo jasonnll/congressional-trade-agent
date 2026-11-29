@@ -109,3 +109,69 @@ def test_backtest_long_hold_scenario_runs():
     closes = {"NVDA": [(x, 100.0 + i * 0.1) for i, x in enumerate(days)], "SPY": [(x, 100.0) for x in days]}
     s = backtest.run(closes=closes, leaders={}, write=False)["scenarios"]["Long-hold exits (2026-11-28 rules)"]
     assert s["trades"] == 1 and s["open"] == 1   # a steady winner is still held past a year
+
+
+# --- big winners are protected (2026-11-28.2) ----------------------------------------------------------------
+
+def big_sale(uid, member="nancy-pelosi"):
+    return full_sale(uid, member, amount="$50,001 - $100,000", amount_min=50001)
+
+
+def test_filer_sale_keeps_a_big_winner_and_alerts():
+    fb = hold()
+    set_prices(100.0, 140.0)
+    stats = run_pipeline(filings=[big_sale("s1")], now=NOW)
+    assert stats["pol_exits"] == 0 and fb.closed == []
+    alerts = open(config.ALERTS_PATH).read()
+    assert "Kept NVDA" in alerts and "+40.0%" in alerts
+
+
+def test_filer_sale_still_sells_an_ordinary_position():
+    fb = hold()
+    set_prices(100.0, 105.0)
+    assert run_pipeline(filings=[big_sale("s1")], now=NOW)["pol_exits"] == 1 and fb.closed == ["NVDA"]
+
+
+def test_cluster_still_sells_a_big_winner_and_alerts():
+    fb = hold()
+    set_prices(100.0, 140.0)
+    run_pipeline(filings=[full_sale("s1", "member-a"), full_sale("s2", "member-b", day=10),
+                          full_sale("s3", "member-c", day=12)], now=NOW)
+    assert fb.closed == ["NVDA"]
+    assert "Selling big winner NVDA" in open(config.ALERTS_PATH).read()
+
+
+def test_rotation_never_sells_a_big_winner_and_alerts(monkeypatch):
+    from src.main import rotate_out
+    hold(days=config.LONG_TERM_HOLD_DAYS + 10)          # long-term, so rotation would otherwise be allowed
+    set_prices(100.0, 160.0)
+    row = {"ticker": "NEW", "trade_uid": "n1", "member_name": "Ro Khanna", "confidence_score": 10}
+    log = []
+    assert rotate_out(row, "STANDARD", TODAY, log) is False
+    assert len(db.get_all_open_positions()) == 1
+    from src import main
+    assert any("budget is full" in a and "NVDA +60.0%" in a for a in main.alerts)
+
+
+def test_rotation_sells_the_worst_performer_first(monkeypatch):
+    from src.main import rotate_out
+    fb = FakeBroker(cash=100_000)
+    broker.set_trading_client(fb)
+    for uid, t in (("a", "AAA"), ("b", "BBB")):
+        run_pipeline(filings=[make_filing(trade_uid=uid, ticker=t, disclosure_date=d(1), transaction_date=d(8 + len(uid)),
+                                          amount_range="$15,001 - $50,000", amount_min=15001)], ai_client=AI, now=NOW)
+    with db.get_db_connection() as conn:
+        conn.execute("UPDATE active_positions SET opened_at = datetime('now', '-10 day'), entry_price = 100")
+        conn.execute("UPDATE active_positions SET last_price = 95 WHERE ticker = 'AAA'")
+        conn.execute("UPDATE active_positions SET last_price = 70 WHERE ticker = 'BBB'")
+    row = {"ticker": "NEW", "trade_uid": "n1", "member_name": "Ro Khanna", "confidence_score": 10}
+    assert rotate_out(row, "STANDARD", TODAY, []) is True
+    assert db._rows("SELECT ticker FROM active_positions WHERE exit_reason = 'ROTATED_OUT'")[0]["ticker"] == "BBB"
+
+
+def test_alerts_are_sent_once():
+    fb = hold()
+    set_prices(100.0, 140.0)
+    run_pipeline(filings=[big_sale("s1")], now=NOW)
+    run_pipeline(filings=[], now=NOW)
+    assert open(config.ALERTS_PATH).read() == ""

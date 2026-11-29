@@ -187,7 +187,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-11-28.1"  # long-hold exits: 366-day winner hold, loss harvesting, large/cluster sales only
+RULES_VERSION = "2026-11-28.2"  # big winners protected from rotation and single-filer sales; alerts
+# 2026-11-28.1: long-hold exits: 366-day winner hold, loss harvesting, large/cluster sales only
 # 2026-11-27.1: filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
 
 # --- Senate and member lists -------------------------------------------------------------
@@ -231,3 +232,15 @@ LONG_TERM_HOLD_DAYS = 366
 LARGE_SALE_MIN_AMOUNT_USD = 50_001.00       # smaller full sales by the filer are noted, position kept
 CLUSTER_SELL_MIN_MEMBERS = 3
 CLUSTER_SELL_WINDOW_DAYS = 60               # by trade date; partial and batch-filing sales don't count
+
+# Big winners are never sold to make room (2026-11-28). A position is a protected winner when it is up at least
+# PROTECTED_WINNER_RETURN_PCT, or is up and beating the same dollars in SPY by PROTECTED_WINNER_EXCESS_PCT points.
+#   - rotation never sells one; if a strong buy can't fit because of them, an alert says to add cash instead
+#   - one filer's sale doesn't sell one (it's noted and alerted); a CLUSTER_SELL_MIN_MEMBERS-member sell cluster still does
+#   - selling one for any reason sends an alert
+PROTECT_WINNERS = True
+PROTECTED_WINNER_RETURN_PCT = 25.0
+PROTECTED_WINNER_EXCESS_PCT = 10.0
+# New alerts from each run are written here (empty file = nothing new); the workflow posts them to a GitHub issue,
+# which GitHub emails and pushes to the owner's phone. Each alert is sent once.
+ALERTS_PATH = os.getenv("ALERTS_PATH", "logs/alerts.md")

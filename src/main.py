@@ -225,6 +225,53 @@ def _is_partial_sale(f: Dict[str, Any]) -> bool:
     return "partial" in str(_ctx(f).get("tx_code") or "").lower()
 
 
+alerts: List[str] = []
+
+
+def alert(key: str, text: str) -> None:
+    """Queue an owner alert for this run, once per key (sent keys are kept in meta.alerts_sent)."""
+    sent = json.loads(db.get_meta("alerts_sent") or "[]")
+    if key in sent:
+        return
+    db.set_meta("alerts_sent", json.dumps((sent + [key])[-1000:]))
+    alerts.append(text)
+
+
+def write_alerts(now: datetime) -> None:
+    path = Path(config.ALERTS_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = "" if not alerts else (f"**Trade bot alerts, {now.astimezone(ET).strftime('%Y-%m-%d %H:%M')} ET**\n\n"
+                                  + "\n".join(f"- {a}" for a in alerts) + "\n")
+    path.write_text(body)
+
+
+def position_performance(pos: Dict[str, Any]) -> tuple:
+    """(return %, excess vs same-dollar SPY in points); either is None when prices are unknown."""
+    entry, last = pos.get("entry_price"), pos.get("last_price")
+    if not entry or not last:
+        return None, None
+    ret = (last / entry - 1) * 100
+    s0, s1 = pos.get("spy_entry"), pos.get("spy_last")
+    excess = ret - (s1 / s0 - 1) * 100 if s0 and s1 else None
+    return ret, excess
+
+
+def is_protected_winner(pos: Dict[str, Any]) -> bool:
+    if not config.PROTECT_WINNERS:
+        return False
+    ret, excess = position_performance(pos)
+    if ret is None or ret <= 0:
+        return False
+    return ret >= config.PROTECTED_WINNER_RETURN_PCT or (excess is not None and excess >= config.PROTECTED_WINNER_EXCESS_PCT)
+
+
+def _perf_text(pos: Dict[str, Any]) -> str:
+    ret, excess = position_performance(pos)
+    if ret is None:
+        return "price unknown"
+    return f"{ret:+.1f}%" + (f", {excess:+.1f} pts vs SPY" if excess is not None else "")
+
+
 def cluster_sellers(f: Dict[str, Any]) -> set:
     """Members of Congress (this filer included) with a full, non-batch sale of f's ticker within
     CLUSTER_SELL_WINDOW_DAYS of this sale's trade date."""
@@ -299,9 +346,26 @@ def ingest(filings: List[Dict[str, Any]], today: date, log: List[str]) -> Dict[s
                 if len(sellers) >= config.CLUSTER_SELL_MIN_MEMBERS and open_in_ticker:
                     for pos in open_in_ticker:
                         db.request_exit(pos["id"], "CONGRESS_CLUSTER_SELL")
+                        if is_protected_winner(pos):
+                            alert(f"cluster_exit|{pos['id']}",
+                                  f"**Selling big winner {pos['ticker']}** ({_perf_text(pos)}): {len(sellers)} members "
+                                  f"sold within {config.CLUSTER_SELL_WINDOW_DAYS} days ({', '.join(sorted(sellers))}).")
                         log.append(f"- **EXIT QUEUED (CONGRESS_CLUSTER_SELL)**: {f['ticker']}; {len(sellers)} members "
                                    f"sold within {config.CLUSTER_SELL_WINDOW_DAYS} days ({', '.join(sorted(sellers))})")
                     continue
+                winners = [p for p in held if is_protected_winner(p)]
+                if winners and _amount_low(f) >= config.LARGE_SALE_MIN_AMOUNT_USD:
+                    for pos in winners:
+                        log.append(f"- *Filer sold, big winner kept*: {f['ticker']} ({f['member_name']}, "
+                                   f"{f.get('amount_range')}); position {_perf_text(pos)}; only a "
+                                   f"{config.CLUSTER_SELL_MIN_MEMBERS}-member sell cluster sells a protected winner")
+                        alert(f"filer_sale_kept|{f['trade_uid']}|{pos['id']}",
+                              f"**Kept {f['ticker']}** ({_perf_text(pos)}): {f['member_name']} sold "
+                              f"{f.get('amount_range') or ''}, but one filer's sale doesn't sell a big winner. "
+                              f"Close it by hand if you'd rather take the gain.")
+                    held = [p for p in held if p not in winners]
+                    if not held:
+                        continue
                 if held and _amount_low(f) < config.LARGE_SALE_MIN_AMOUNT_USD:
                     log.append(f"- *Small sale noted, position kept*: {f['ticker']} ({f['member_name']}, "
                                f"{f.get('amount_range') or 'amount unknown'}); only full sales of "
@@ -454,6 +518,8 @@ def process_exits(now: datetime, equity: float, log: List[str]) -> Dict[str, int
             continue
         db.record_position_closed(pos["id"], exit_reason=reason, exit_order_id=res.order_id)
         counts["time_exits" if reason.startswith("TIME_STOP") else "pol_exits"] += 1
+        if is_protected_winner(pos) and reason != "CONGRESS_CLUSTER_SELL":  # cluster exits were alerted when queued
+            alert(f"exit|{pos['id']}", f"**Sold big winner {pos['ticker']}** ({_perf_text(pos)}): {reason}.")
         log.append(f"- **EXIT ({reason})**: {pos['ticker']} (Member: {pos['member_slug']})")
     return counts
 
@@ -530,13 +596,16 @@ def rotate_out(row: Dict[str, Any], tier: str, today: date, log: List[str]) -> b
     score = row.get("confidence_score") or 0
     if score < config.ROTATION_MIN_SCORE:
         return False
-    for pos in db.get_open_positions_with_scores(tier):
-        if pos["confidence_score"] >= score:
-            return False  # weakest-first order: nothing weaker is left
-        if pos["pending_exit_reason"] or _parse_ts(pos["opened_at"]).astimezone(ET).date() >= today:
-            continue
-        if config.LONG_HOLD_EXITS and not rotation_allowed(pos, today):
-            continue  # a short-term winner: selling it would turn its gain into income-taxed short-term gain
+    weaker = [p for p in db.get_open_positions_with_scores(tier) if p["confidence_score"] < score
+              and not p["pending_exit_reason"] and _parse_ts(p["opened_at"]).astimezone(ET).date() < today]
+    lower_scored = list(weaker)
+    if config.LONG_HOLD_EXITS:
+        weaker = [p for p in weaker if rotation_allowed(p, today)]
+        # Worst performers go first (losers before long-term holdings), not just the lowest original score.
+        weaker.sort(key=lambda p: (position_performance(p)[1] if position_performance(p)[1] is not None
+                                   else (position_performance(p)[0] or 0.0)))
+    sellable = [p for p in weaker if not is_protected_winner(p)]
+    for pos in sellable:
         shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
         qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
         if shared and not qty:
@@ -546,9 +615,18 @@ def rotate_out(row: Dict[str, Any], tier: str, today: date, log: List[str]) -> b
             log.append(f"  - *Rotation sell failed*: {pos['ticker']} ({res.reason})")
             return False
         db.record_position_closed(pos["id"], exit_reason="ROTATED_OUT", exit_order_id=res.order_id)
-        log.append(f"- **EXIT (ROTATED_OUT)**: {pos['ticker']} (score {pos['confidence_score']}) "
+        log.append(f"- **EXIT (ROTATED_OUT)**: {pos['ticker']} (score {pos['confidence_score']}, {_perf_text(pos)}) "
                    f"to make room for {row['ticker']} (score {score}) in the {tier} sleeve")
         return True
+    if config.PROTECT_WINNERS and len(sellable) < len(lower_scored):  # winners, not stronger signals, are in the way
+        kept = sorted((p for p in lower_scored if p not in sellable),
+                      key=lambda p: -(position_performance(p)[0] or 0))
+        kept_text = ", ".join(f"{p['ticker']} {_perf_text(p)}" for p in kept[:5])
+        log.append(f"  - *No room without selling winners*: {row['ticker']} (score {score}) waits in the {tier} sleeve")
+        alert(f"full|{tier}|{row['trade_uid']}",
+              f"**{config.SLEEVE_LABELS.get(tier, tier)} budget is full**: {row['ticker']} (AI score {score}, "
+              f"{row['member_name']}) is waiting. The bot won't sell winners to make room ({kept_text}). "
+              f"To take it, raise the sleeve cap in src/config.py (it expires in {config.PENDING_SIGNAL_TTL_DAYS} days).")
     return False
 
 
@@ -703,6 +781,7 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
     today = now.astimezone(ET).date()
     db.init_db()
     ai_usage.clear()
+    alerts.clear()
     log: List[str] = [f"- Rules version {config.RULES_VERSION}"]
     stats: Dict[str, Any] = {"fetched": 0, "new": 0, "stale": 0, "sells": 0, "skipped": 0, "to_ai": 0,
                              "monitored": 0, "duplicates": 0, "evaluated": 0, "opened": 0, "pol_exits": 0,
@@ -734,6 +813,8 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
             log.append(f"- Performance not updated: {e}")
 
     log.append(f"- **AI usage this run**: {usage_line()}")
+    log.extend(f"- **ALERT**: {a}" for a in alerts)
+    write_alerts(now)
     generate_trade_journal(stats, log, now)
     logger.info("Pipeline completed: %s", stats)
     return stats

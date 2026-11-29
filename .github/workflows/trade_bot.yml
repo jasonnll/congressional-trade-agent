@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # alerts are posted to the "Trade bot alerts" issue
 
 # Never let two runs touch the ledger at once.
 concurrency:
@@ -51,3 +52,17 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ledger.db logs/trade_journal.md
           git diff --staged --quiet || (git commit -m "auto: update database ledger and trade journal" && git push)
+
+      - name: Post New Alerts to the "Trade bot alerts" Issue
+        # GitHub emails and pushes issue activity to the repo owner, so each new alert reaches the phone.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s logs/alerts.md ] || exit 0
+          num=$(gh issue list --state open --search 'in:title "Trade bot alerts"' --json number -q '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file logs/alerts.md
+          else
+            gh issue create --title "Trade bot alerts" --body-file logs/alerts.md
+          fi
