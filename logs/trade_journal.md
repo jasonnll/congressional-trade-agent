@@ -618,3 +618,24 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 8,559 in / 1,560 out tokens; claude-sonnet-5-5: 3 calls, 6,426 in / 1,175 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-11-30 13:17:57 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5050 (new: 13, stale: 0, sells: 0, skipped: 10, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: LAB (Casdin Partners Master Fund, L.P.) | Score: 6 | Should Trade: False
+- **EVALUATED**: BETA (Stone Michael Robert) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SHMD (Speth Ralf) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 1915 of 1945 recent filings
+- **Performance (Insiders & executive)**: 47 positions, $4,050 / $5,000 open; P&L $+110.96 (+2.29%) vs SPY $+46.23 (+0.95%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 6,433 in / 1,151 out tokens; claude-sonnet-5-5: 3 calls, 6,433 in / 792 out tokens
+
+---
