@@ -175,6 +175,40 @@
 
   <div class="grid">
     <div class="stack">
+      <section class="card" id="pfCard">
+        <h2>Portfolio <span class="count" id="pfAsOf"></span></h2>
+        <div class="table-wrap" style="margin-bottom:14px"><table>
+          <thead><tr><th>Sleeve</th><th class="num">Holdings</th><th class="num">Cost</th><th class="num">Market value</th>
+            <th class="num">Unrealized</th><th class="num">Realized</th><th class="num">Total gain/loss</th><th class="num">Budget used</th></tr></thead>
+          <tbody id="pfSleeves"></tbody></table></div>
+        <div class="toolbar"><div class="seg" id="pfSeg"></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ticker</th><th>Following</th><th class="num">Shares</th><th class="num">Avg cost</th><th class="num">Last</th>
+            <th class="num">Cost</th><th class="num">Value</th><th class="num">Gain/loss</th><th>Held</th><th>Status</th></tr></thead>
+          <tbody id="pfHoldings"></tbody></table></div>
+        <button id="pfMore" style="margin-top:8px" hidden></button>
+        <div class="empty" id="pfEmpty" hidden></div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Value = shares filled × latest daily close; cost = shares × the broker's average fill price.
+          Realized = closed positions, from actual entry and exit fills. Budget used = planned dollars of open positions against the sleeve cap.</div>
+      </section>
+
+      <section class="card" id="pendCard">
+        <h2>Pending orders <span class="count" id="pendCount"></span></h2>
+        <h3 class="sub">Buys queued</h3>
+        <div class="table-wrap" id="pendBuysWrap"><table>
+          <thead><tr><th>Ticker</th><th>Sleeve</th><th>Following</th><th class="num">Planned $</th><th class="num">AI score</th>
+            <th>Disclosed</th><th>Expires</th><th>Waiting because</th></tr></thead>
+          <tbody id="pendBuys"></tbody></table></div>
+        <div class="empty" id="pendBuysEmpty" hidden>No buys queued.</div>
+        <h3 class="sub" style="margin-top:14px">Sells queued</h3>
+        <div class="table-wrap" id="pendSellsWrap"><table>
+          <thead><tr><th>Ticker</th><th>Sleeve</th><th>Following</th><th class="num">Shares</th><th class="num">Value</th>
+            <th class="num">Gain/loss</th><th>Reason</th></tr></thead>
+          <tbody id="pendSells"></tbody></table></div>
+        <div class="empty" id="pendSellsEmpty" hidden>No sells queued.</div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Queued orders go out on the next pipeline run while the market is open.</div>
+      </section>
+
       <section class="card" id="perfCard">
         <h2>Performance <span class="count">mirror trades vs the same dollars in SPY, same dates</span></h2>
         <div id="perfEmpty" class="empty" hidden></div>
@@ -332,6 +366,7 @@ async function load() {
   const api = (name, query = "") => window.STATIC_SITE ? `api/${name}.json?t=${Date.now()}` : `/api/${name}${query}`;
   const [s, f, p, perf] = await Promise.all([getJSON(api("summary")), getJSON(api("filings", "?limit=1000")),
                                              getJSON(api("positions")), getJSON(api("performance"))]);
+  state.pf = await getJSON(api("portfolio")).catch(() => null);  // older exports have no portfolio.json
   state.summary = s; state.filings = f; state.positions = p; state.perf = perf;
   render();
   $("updated").textContent = s.exported_at
@@ -339,7 +374,7 @@ async function load() {
     : "Updated " + new Date().toLocaleTimeString();
 }
 
-function render() { renderHeader(); renderKpis(); renderPerf(); renderFeed(); renderPositions(); renderSide(); }
+function render() { renderHeader(); renderKpis(); renderPortfolio(); renderPerf(); renderFeed(); renderPositions(); renderSide(); }
 
 const signed = (n, f = usd) => n == null ? "–" : (n > 0 ? "+" : n < 0 ? "−" : "") + f(Math.abs(n));
 const pctTxt = (n) => n == null ? "–" : `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(1)}%`;
@@ -379,6 +414,78 @@ function renderPerf() {
     : ap > rj ? `Approved signals beat rejected ones by ${(ap - rj).toFixed(1)} points vs SPY.`
     : `Rejected signals did as well or better (${(rj - ap).toFixed(1)} points vs SPY): the filter isn't adding value yet.`;
   renderSleeves(perf);
+}
+
+const SHORT_SLEEVE = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "Insiders" };
+const gainCell = (g, pct) => g == null ? '<span class="muted">–</span>'
+  : `<span class="${g > 0 ? "up" : g < 0 ? "down" : ""}">${signed(g)}</span>${pct == null ? "" : ` <span class="muted">${pctTxt(pct)}</span>`}`;
+const sleeveTag = (k) => `<span class="nowrap"><span style="color:${(SLEEVE_STYLE[k] || {}).color || "var(--muted)"}">━</span> ${esc(SHORT_SLEEVE[k] || k)}</span>`;
+
+function renderPortfolio() {
+  const pf = state.pf;
+  $("pfCard").hidden = $("pendCard").hidden = !pf;
+  if (!pf) return;
+  $("pfAsOf").textContent = pf.prices_as_of ? `prices as of the ${pf.prices_as_of} close` : "";
+  const row = (k, s, bold) => `<tr${bold ? ' style="font-weight:650"' : ""}>
+    <td class="nowrap">${k ? sleeveTag(k) : esc(s.label)}</td>
+    <td class="num">${s.holdings}${s.unpriced ? ` <span class="muted" title="no fill price or close yet">(${s.unpriced} unpriced)</span>` : ""}</td>
+    <td class="num">${usd(s.cost)}</td><td class="num">${usd(s.value)}</td>
+    <td class="num nowrap">${s.holdings ? gainCell(s.unrealized, s.unrealized_pct) : '<span class="muted">–</span>'}</td>
+    <td class="num nowrap">${s.closed ? `<span title="${s.closed} closed position(s)">${gainCell(s.realized)}</span>` : '<span class="muted">–</span>'}</td>
+    <td class="num nowrap">${s.holdings || s.closed ? gainCell(s.total_pnl) : '<span class="muted">–</span>'}</td>
+    <td class="num nowrap">${usd0(s.exposure)} / ${usd0(s.cap)}</td></tr>`;
+  $("pfSleeves").innerHTML = Object.entries(pf.sleeves).map(([k, s]) => row(k, s)).join("") + row(null, pf.total, true);
+
+  const sel = state.pfSleeve || "";
+  $("pfSeg").innerHTML = [["", `All (${pf.holdings.length})`],
+    ...Object.entries(pf.sleeves).map(([k, s]) => [k, `${SHORT_SLEEVE[k] || k} (${s.holdings})`])]
+    .map(([k, l]) => `<button data-v="${k}" class="${k === sel ? "on" : ""}">${esc(l)}</button>`).join("");
+  const all = pf.holdings.filter((h) => !sel || h.sleeve === sel);
+  const hs = state.pfAll ? all : all.slice(0, 15);
+  $("pfMore").hidden = all.length <= 15;
+  $("pfMore").textContent = state.pfAll ? "Show top 15" : `Show all ${all.length} holdings`;
+  $("pfEmpty").hidden = all.length > 0;
+  $("pfEmpty").textContent = sel ? "This sleeve holds nothing right now." : "No open positions.";
+  $("pfHoldings").innerHTML = hs.map((h) => `<tr>
+    <td class="nowrap"><span class="tk">${esc(h.ticker)}</span>${sel ? "" : ` <span title="${esc(SHORT_SLEEVE[h.sleeve] || h.sleeve)} sleeve" style="color:${(SLEEVE_STYLE[h.sleeve] || {}).color}">━</span>`}</td>
+    <td class="nowrap">${typeBadge(h.filer_type)}${esc(h.filer)}</td>
+    <td class="num">${h.shares == null ? '<span class="muted">unfilled</span>' : Number(h.shares).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td>
+    <td class="num">${usd(h.avg_cost)}</td>
+    <td class="num">${usd(h.price)}</td>
+    <td class="num">${h.filled ? usd(h.cost) : `<span class="muted">${usd(h.planned)} planned</span>`}</td>
+    <td class="num">${usd(h.value)}</td>
+    <td class="num nowrap">${gainCell(h.gain, h.gain_pct)}</td>
+    <td class="nowrap">${h.days_held ?? "–"}d <span class="muted">/ ${h.hold_days}</span></td>
+    <td>${h.pending_exit ? `<span class="status SELL_SIGNAL">SELL QUEUED · ${esc(h.pending_exit)}</span>`
+         : h.filled ? '<span class="status EXECUTED">HELD</span>' : '<span class="status PENDING">AWAITING FILL</span>'}</td>
+  </tr>`).join("");
+
+  const buys = pf.pending_buys, sells = pf.pending_sells, fills = pf.awaiting_fill;
+  $("pendCount").textContent = `${buys.length} buy${buys.length === 1 ? "" : "s"} · ${sells.length} sell${sells.length === 1 ? "" : "s"}`
+    + (fills.length ? ` · ${fills.length} awaiting fill` : "");
+  $("pendBuys").innerHTML = buys.map((b) => `<tr>
+    <td><span class="tk">${esc(b.ticker)}</span></td><td>${sleeveTag(b.sleeve)}</td>
+    <td class="nowrap">${typeBadge(b.filer_type)}${esc(b.filer)}</td>
+    <td class="num">${b.planned == null ? '<span class="muted" title="computed at buy time">–</span>' : usd(b.planned)}</td>
+    <td class="num">${b.score ?? "–"}</td>
+    <td class="nowrap">${esc(b.disclosure_date)}</td><td class="nowrap">${esc(b.expires || "–")}</td>
+    <td>${esc(b.note)}${b.warning ? `<span class="role down" style="white-space:normal;max-width:none">${esc(b.warning)}</span>` : ""}</td>
+  </tr>`).join("") + fills.map((f) => `<tr>
+    <td><span class="tk">${esc(f.ticker)}</span></td><td>${sleeveTag(f.sleeve)}</td>
+    <td class="nowrap">${typeBadge(f.filer_type)}${esc(f.filer)}</td>
+    <td class="num">${usd(f.planned)}</td><td class="num muted">–</td>
+    <td class="nowrap">${esc((f.opened_at || "").slice(0, 10))}</td><td class="muted">–</td>
+    <td>order sent, waiting for the broker's fill</td></tr>`).join("");
+  $("pendBuysEmpty").hidden = buys.length + fills.length > 0;
+  $("pendBuysWrap").hidden = !$("pendBuysEmpty").hidden;
+  $("pendSellsEmpty").hidden = sells.length > 0;
+  $("pendSellsWrap").hidden = !sells.length;
+  $("pendSells").innerHTML = sells.map((x) => `<tr>
+    <td><span class="tk">${esc(x.ticker)}</span></td><td>${sleeveTag(x.sleeve)}</td>
+    <td class="nowrap">${typeBadge(x.filer_type)}${esc(x.filer)}</td>
+    <td class="num">${x.shares == null ? "–" : Number(x.shares).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td>
+    <td class="num">${usd(x.value)}</td><td class="num nowrap">${gainCell(x.gain, x.gain_pct)}</td>
+    <td>${esc(x.reason)}</td></tr>`).join("");
 }
 
 const SLEEVE_STYLE = { STANDARD: { color: "var(--series-1)" }, HIGH: { color: "var(--series-2)" },
@@ -704,6 +811,11 @@ function renderSide() {
   $("rules").innerHTML = rules.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
 }
 
+$("pfSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.pfSleeve = b.dataset.v; renderPortfolio();
+});
+$("pfMore").addEventListener("click", () => { state.pfAll = !state.pfAll; renderPortfolio(); });
 $("feed").addEventListener("click", (e) => {
   const tr = e.target.closest("tr.clickable");
   if (!tr || e.target.closest("a")) return;

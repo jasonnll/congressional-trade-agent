@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
-from src import broker, config, database as db, performance
+from src import broker, config, database as db, performance, portfolio
 from src.summary import build_summary
 from src.ingestion import fetch_insider_clusters
 from src.main import run_pipeline
@@ -144,6 +144,7 @@ class Handler(BaseHTTPRequestHandler):
                 min(max(int((parse_qs(url.query).get("limit") or ["300"])[0]), 1), 2000)),
             "/api/positions": db.all_positions,
             "/api/performance": performance.summary,
+            "/api/portfolio": portfolio.portfolio,
         }
         if url.path not in routes:
             self._json({"error": "not found"}, 404)

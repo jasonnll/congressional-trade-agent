@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
-from src import config, database as db, performance
+from src import config, database as db, performance, portfolio
 from src.summary import build_summary
 
 logger = logging.getLogger("SITE")
@@ -36,6 +36,7 @@ def build_payloads() -> Dict[str, Any]:
         "filings": db.recent_filings(FEED_LIMIT),
         "positions": db.all_positions(),
         "performance": performance.summary(),
+        "portfolio": portfolio.portfolio(),
     }
 
 

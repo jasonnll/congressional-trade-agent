@@ -90,6 +90,9 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 - `performance_snapshots` is rebuilt from daily closes every run, so missed runs don't distort the history.
 - `signal_outcomes` scores every AI decision (approved and rejected) from the close on/after the decision date to up to `TIME_STOP_DAYS` later, to show whether the AI filter adds value.
 
+## Dashboard portfolio view (`src/portfolio.py`)
+- `/api/portfolio` (and `api/portfolio.json` on the static site): per-sleeve holdings with shares, average fill, latest close, cost, market value, unrealized and realized gain/loss (from actual fills), budget used vs cap; plus queued buys (PENDING, with expiry and planned size when the trading libraries are installed) and queued sells (`pending_exit_reason`). Read-only; changes no trading rule.
+
 ## Commands
 - Tests: `.venv/bin/python -m pytest -q`
 - Pipeline: `python -m src.main` (`--no-trade`, `--ingest-only`)
