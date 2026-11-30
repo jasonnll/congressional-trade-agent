@@ -639,3 +639,26 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 6,433 in / 1,151 out tokens; claude-sonnet-5-5: 3 calls, 6,433 in / 792 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-11-30 15:17:57 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5054 (new: 4, stale: 0, sells: 0, skipped: 3, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: LUMN (Hinshaw John M) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on BETA (Stone Michael Robert), hold up to 180d
+  - *Buy skipped*: CCG (illiquid: $660/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on IESC (Gendell David B.), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on QTRX (DONNELLY WILLIAM P), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LUMN (Hinshaw John M), hold up to 180d
+- Price since trade updated for 1919 of 1949 recent filings
+- **Performance (Insiders & executive)**: 48 positions, $4,450 / $5,000 open; P&L $+135.99 (+2.75%) vs SPY $+61.52 (+1.24%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,137 in / 427 out tokens; claude-sonnet-5-5: 1 calls, 2,137 in / 194 out tokens
+
+---
