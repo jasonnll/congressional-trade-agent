@@ -700,3 +700,24 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 6,434 in / 1,116 out tokens; claude-sonnet-5-5: 1 calls, 2,155 in / 171 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-11-30 22:18:04 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5086 (new: 6, stale: 0, sells: 2, skipped: 1, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: KYMR (BAKER BROS. ADVISORS LP) | Score: 6 | Should Trade: False
+- **EVALUATED**: TPST (Angel Matthew) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: USAC (Whitehurst Bradford D.) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 1951 of 1981 recent filings
+- **Performance (Insiders & executive)**: 51 positions, $4,450 / $5,000 open; P&L $+137.21 (+2.61%) vs SPY $+64.76 (+1.23%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 6,458 in / 1,395 out tokens; claude-sonnet-5-5: 3 calls, 6,458 in / 803 out tokens
+
+---
