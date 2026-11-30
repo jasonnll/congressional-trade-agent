@@ -662,3 +662,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,137 in / 427 out tokens; claude-sonnet-5-5: 1 calls, 2,137 in / 194 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-11-30 19:17:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5080 (new: 26, stale: 16, sells: 2, skipped: 5, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Cueto Herman); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Churchill David Lawrence); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Donovan Sean); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: IESC (Simmes Matthew J); insider sales carry no signal, the position rides to its holding period
+- **EVALUATED**: BORR (Troim Tor Olav) | Score: 5 | Should Trade: False
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 6 | Should Trade: False
+- **EVALUATED**: BFC (Kantamneni SriRaj) | Score: 5 | Should Trade: False
+- Price since trade updated for 1945 of 1975 recent filings
+- **Performance (Insiders & executive)**: 51 positions, $4,450 / $5,000 open; P&L $+148.13 (+2.82%) vs SPY $+71.23 (+1.36%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 6,434 in / 1,116 out tokens; claude-sonnet-5-5: 1 calls, 2,155 in / 171 out tokens
+
+---
