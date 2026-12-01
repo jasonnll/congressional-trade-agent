@@ -721,3 +721,40 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 6,458 in / 1,395 out tokens; claude-sonnet-5-5: 3 calls, 6,458 in / 803 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-01 13:17:54 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5107 (new: 53, stale: 0, sells: 0, skipped: 34, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 19
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: ET (WARREN KELCY L) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: HOOD (Malka Meyer) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BH (BIGLARI, SARDAR) | Score: 5 | Should Trade: False
+- **EVALUATED**: LOOP (GEYGAN JEFFREY RICHART) | Score: 5 | Should Trade: False
+- **EVALUATED**: COHR (PAGLIUCA STEPHEN G) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FIVN (Mathradas Amit) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: RELY (Gunningham Sebastian J) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: APLD (Zhang Jason Gechen) | Score: 5 | Should Trade: False
+- **EVALUATED**: ETN (Trabacchin Andrea) | Score: 5 | Should Trade: False
+- **EVALUATED**: BG (Mahoney Christopher) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LINC (BURKE JAMES J JR) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: INR (GRAY STEVEN D) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PFLT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PNNT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: YUMC (DIMITRIEF ALEXANDER) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: OTF (Lamm, Jonathan) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LEE (Hoffmann David Henry) | Score: 4 | Should Trade: False
+- **EVALUATED**: MOBI (Ellison Douglas T) | Score: 5 | Should Trade: False
+- **EVALUATED**: INR (Cobb Steven Barrow) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2003 of 2034 recent filings
+- **Performance (Insiders & executive)**: 51 positions, $4,450 / $5,000 open; P&L $+137.21 (+2.61%) vs SPY $+64.76 (+1.23%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 19 calls, 40,811 in / 7,110 out tokens; claude-sonnet-5-5: 15 calls, 32,237 in / 4,444 out tokens
+
+---
