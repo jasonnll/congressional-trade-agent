@@ -82,3 +82,42 @@ def test_missing_credentials(monkeypatch):
     monkeypatch.setattr(config, "ALPACA_API_KEY", "")
     with pytest.raises(broker.BrokerUnavailable):
         broker.is_market_open()
+
+
+def _duplicate_broker(status: str) -> FakeBroker:
+    fb = FakeBroker()
+
+    def reject(order_data):
+        raise APIError('{"code": 40010001, "message": "client_order_id must be unique"}',
+                       http_error=SimpleNamespace(response=SimpleNamespace(status_code=422)))
+
+    fb.submit_order = reject
+    fb.lookups = []
+    fb.get_order_by_client_id = lambda coid: fb.lookups.append(coid) or SimpleNamespace(
+        id="earlier-order", status=SimpleNamespace(value=status), notional="100", filled_qty="4.2")
+    return fb
+
+
+def test_duplicate_buy_adopts_the_earlier_filled_order():
+    """A run that crashed after submitting must not lose the position: the retry records the existing order."""
+    fb = _duplicate_broker("filled")
+    broker.set_trading_client(fb)
+    res = broker.execute_buy_order("FIVN", "uid-1", open_exposure=0)
+    assert res.ok and res.order_id == "earlier-order" and res.notional == 100.0 and res.filled_qty == 4.2
+    assert fb.lookups == [broker.client_order_id("uid-1", "buy")]
+
+
+def test_duplicate_buy_of_a_dead_order_is_skipped_not_resent():
+    fb = _duplicate_broker("canceled")
+    broker.set_trading_client(fb)
+    res = broker.execute_buy_order("FIVN", "uid-1", open_exposure=0)
+    assert not res.ok and not res.retryable and "canceled" in res.reason
+
+
+def test_asset_on_texas_stock_exchange_parses():
+    """alpaca-py < 0.45 crashed the whole run on assets listed on TXSE (ET, 2026-12-01)."""
+    from alpaca.trading.models import Asset
+    asset = Asset(id="6ae28451-5b22-4a19-aa56-775395840bc5", **{"class": "us_equity"}, exchange="TXSE", symbol="ET",
+                  name="Energy Transfer LP", status="active", tradable=True, marginable=False, shortable=True,
+                  easy_to_borrow=True, fractionable=True)
+    assert asset.tradable and asset.fractionable

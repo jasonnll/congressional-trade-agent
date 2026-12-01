@@ -562,7 +562,8 @@ def process_buys(today: date, log: List[str]) -> int:
                                       signal_tier=tier, time_stop_days=sizing["time_stop_days"])
             opened += 1
             log.append(f"  - **EXECUTED BUY** ({tier} sleeve): ${res.notional:.2f} on {row['ticker']} "
-                       f"({row['member_name']}), hold up to {sizing['time_stop_days']}d")
+                       f"({row['member_name']}), hold up to {sizing['time_stop_days']}d"
+                       + (f" [{res.reason}]" if res.reason else ""))
         elif res.retryable:
             db.set_execution_status(row["trade_uid"], "PENDING", res.reason)
             log.append(f"  - *Buy deferred* ({tier} sleeve): {row['ticker']} ({res.reason})")

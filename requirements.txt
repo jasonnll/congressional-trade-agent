@@ -1,4 +1,4 @@
-alpaca-py==0.43.5
+alpaca-py==0.45.0
 requests==2.32.3
 python-dotenv==1.0.1
 pydantic==2.13.5

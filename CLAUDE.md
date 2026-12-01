@@ -3,7 +3,7 @@
 ## Hardcoded System Safety Guardrails (Non-Modifiable)
 These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `src/ai_analyst.enforce_rules`). They CANNOT be overridden by LLM output or environment variables.
 
-1. **Idempotency**: a `trade_uid` (Tracefour `filingId`) is recorded once in `processed_filings` and acted on at most once. Broker orders also carry a deterministic `client_order_id`.
+1. **Idempotency**: a `trade_uid` (Tracefour `filingId`) is recorded once in `processed_filings` and acted on at most once. Broker orders also carry a deterministic `client_order_id`. If a buy was already sent (a run crashed before saving the ledger), the retry gets Alpaca's duplicate-ID error and `broker._existing_buy` records the earlier order instead of skipping it; a canceled/expired/rejected earlier order is skipped, never re-sent.
 2. **Position limits**:
    - Long holds by design (since 2026-11-25; never under 60 days): Congress STANDARD 90 days, Congress HIGH 180 days, INSIDER 180 days (`config.TIERS`). Open positions are extended to their sleeve's hold in `database.init_db`.
    - Size by evidence (`main.position_size`, all <= `MAX_NOTIONAL_PER_TRADE` = $250, a hard cap the broker enforces): Congress STANDARD scales with the disclosed amount (`CONGRESS_SIZE_BY_AMOUNT`: $100 / $175 for $50,001+ / $250 for $250,001+); HIGH $250; insiders $100, or `INSIDER_CLUSTER_NOTIONAL` $250 when 2+ insiders bought within `INSIDER_CLUSTER_WINDOW_DAYS`; executive branch `EXECUTIVE_NOTIONAL` $50.

@@ -152,9 +152,29 @@ def execute_buy_order(ticker: str, trade_uid: str, open_exposure: float,
             logger.warning("Asset %s not found on Alpaca", ticker)
             return OrderResult(False, reason=f"{ticker} not found on Alpaca")
         if code == 422 and "client_order_id" in str(e).lower():
-            return OrderResult(False, reason="duplicate client_order_id (already submitted)")
+            return _existing_buy(client, ticker, trade_uid, notional)
         logger.error("Alpaca API error executing BUY for %s: %s", ticker, e)
         return OrderResult(False, reason=f"Alpaca error {code}: {e}", retryable=True)
+
+
+DEAD_ORDER_STATUSES = {"canceled", "expired", "rejected", "suspended", "done_for_day"}
+
+
+def _existing_buy(client: TradingClient, ticker: str, trade_uid: str, notional: float) -> OrderResult:
+    """The buy was already sent (e.g. a run crashed before saving the ledger): adopt that order instead of
+    skipping the signal, so the position gets recorded. A dead order is skipped; it is never re-sent."""
+    coid = client_order_id(trade_uid, "buy")
+    try:
+        order = with_retry(lambda: client.get_order_by_client_id(coid), "order lookup")
+    except Exception as e:
+        logger.error("Duplicate buy for %s but order %s could not be read: %s", ticker, coid, describe_error(e))
+        return OrderResult(False, reason=f"already submitted as {coid}; order lookup failed", retryable=True)
+    status = str(getattr(order.status, "value", order.status) or "").lower()
+    if status in DEAD_ORDER_STATUSES:
+        return OrderResult(False, reason=f"already submitted as {coid} and {status}")
+    logger.info("BUY for %s was already submitted (order %s, %s): recording it", ticker, order.id, status)
+    return OrderResult(True, order_id=str(order.id), notional=float(order.notional or notional),
+                       filled_qty=float(order.filled_qty or 0), reason="recovered earlier order")
 
 
 def get_filled_qty(order_id: str) -> float:
