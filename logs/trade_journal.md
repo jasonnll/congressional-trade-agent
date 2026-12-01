@@ -792,3 +792,34 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 4,279 in / 753 out tokens; claude-sonnet-5-5: 2 calls, 4,279 in / 557 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-01 22:17:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5132 (new: 17, stale: 9, sells: 1, skipped: 4, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- *Insider sale noted, position kept*: HOOD (Bhatt Baiju); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: HOOD (Gallagher Daniel Martin Jr); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: HOOD (Bazzano Dara); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: HOOD (Bhatt Baiju); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: HOOD (Tenev Vladimir); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: HOOD (Gallagher Daniel Martin Jr); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Mehta Vikas D); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Blignaut Ryno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Hug Joshua); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Hug Joshua); insider sales carry no signal, the position rides to its holding period
+- **EVALUATED**: TMS (Shiiba Kevin Rikio) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BPRN (TUCHMAN MARTIN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TMS (Moore Evan Charles) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2025 of 2059 recent filings
+- **Performance (Insiders & executive)**: 56 positions, $4,950 / $5,000 open; P&L $+238.08 (+4.14%) vs SPY $+108.11 (+1.88%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 6,420 in / 1,029 out tokens; claude-sonnet-5-5: 3 calls, 6,420 in / 830 out tokens
+
+---
