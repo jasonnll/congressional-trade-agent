@@ -758,3 +758,37 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 19 calls, 40,811 in / 7,110 out tokens; claude-sonnet-5-5: 15 calls, 32,237 in / 4,444 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-01 19:17:53 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5115 (new: 8, stale: 0, sells: 0, skipped: 6, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 5
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: CHRN (Cummins Wes) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PLUG (Crespo Jose Luis) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - *Buy skipped*: COHR (PAGLIUCA STEPHEN G): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on FIVN (Mathradas Amit), hold up to 180d [recovered earlier order]
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on RELY (Gunningham Sebastian J), hold up to 180d [recovered earlier order]
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ET (WARREN KELCY L), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on HOOD (Malka Meyer), hold up to 180d
+  - *Buy skipped*: TPST (illiquid: price $0.49 < $2.00)
+  - *Buy skipped*: CHRN (CHRN not tradable/fractionable on Alpaca)
+  - *Buy skipped*: BG (Mahoney Christopher): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LINC (BURKE JAMES J JR), hold up to 180d
+  - *Buy deferred* (INSIDER sleeve): INR (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): YUMC (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy skipped*: OTF (Lamm, Jonathan): INSIDER sleeve already holds it
+  - *Buy skipped*: PLUG (illiquid: price $1.19 < $2.00)
+- Price since trade updated for 2010 of 2042 recent filings
+- **Performance (Insiders & executive)**: 56 positions, $4,950 / $5,000 open; P&L $+247.96 (+4.31%) vs SPY $+109.90 (+1.91%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 4,279 in / 753 out tokens; claude-sonnet-5-5: 2 calls, 4,279 in / 557 out tokens
+
+---
