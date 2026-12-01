@@ -113,3 +113,49 @@ def test_no_broker_keys_skips_trading_gracefully(monkeypatch):
     stats = run_pipeline(filings=[fresh_buy()], ai_client=FakeAI(good_eval()), now=NOW)
     assert stats["opened"] == 0
     assert db.get_filing(fresh_buy()["trade_uid"])["execution_status"] == "PENDING"
+
+
+def test_one_unreadable_stock_is_deferred_and_the_run_finishes(monkeypatch):
+    """2026-12-01: an asset the Alpaca library couldn't parse (TXSE) aborted the run after two buys had filled."""
+    fb = FakeBroker()
+    real_asset = fb.get_asset
+
+    def get_asset(symbol):
+        if symbol == "ET":
+            raise ValueError("1 validation error for Asset\nexchange ...")
+        return real_asset(symbol)
+
+    fb.get_asset = get_asset
+    broker.set_trading_client(fb)
+    filings = [fresh_buy(trade_uid="bad", ticker="ET", amount_range="$1,000,001 - $5,000,000", amount_min=1000001),
+               fresh_buy(trade_uid="good", ticker="NVDA")]
+    stats = run_pipeline(filings=filings, ai_client=FakeAI(good_eval(8)), now=NOW)
+    assert stats["opened"] == 1 and [o.symbol for o in fb.orders] == ["NVDA"]
+    bad = db.get_filing("bad")
+    assert bad["execution_status"] == "PENDING" and "unexpected error" in bad["execution_note"]
+    journal = Path(config.JOURNAL_PATH).read_text()
+    assert "ET (unexpected error: ValueError: 1 validation error for Asset)" in journal
+
+
+def test_unexpected_error_in_buy_checks_is_contained(monkeypatch):
+    from src import main
+    broker.set_trading_client(FakeBroker())
+    real = main.liquidity_problem
+    monkeypatch.setattr(main, "liquidity_problem", lambda t: (_ for _ in ()).throw(RuntimeError("boom")) if t == "ET" else real(t))
+    filings = [fresh_buy(trade_uid="bad", ticker="ET", amount_range="$1,000,001 - $5,000,000", amount_min=1000001),
+               fresh_buy(trade_uid="good", ticker="NVDA")]
+    stats = run_pipeline(filings=filings, ai_client=FakeAI(good_eval(8)), now=NOW)
+    assert stats["opened"] == 1 and db.get_filing("bad")["execution_status"] == "PENDING"
+    assert "ET (unexpected error, will retry: RuntimeError: boom)" in Path(config.JOURNAL_PATH).read_text()
+
+
+def test_unexpected_error_selling_keeps_the_position_queued():
+    fb = FakeBroker()
+    broker.set_trading_client(fb)
+    run_pipeline(filings=[fresh_buy()], ai_client=FakeAI(good_eval()), now=NOW)
+    fb.close_position = lambda symbol: (_ for _ in ()).throw(ValueError("unparseable response"))
+    sell = fresh_buy(trade_uid="s1", action="SELL", amount_range="$1,001 - $15,000", amount_min=1001)
+    run_pipeline(filings=[sell], ai_client=FakeAI(good_eval()), now=NOW + timedelta(days=1))
+    [pos] = db.get_all_open_positions()
+    assert pos["pending_exit_reason"]
+    assert "Exit failed, will retry*: NVDA (unexpected error: ValueError" in Path(config.JOURNAL_PATH).read_text()

@@ -14,6 +14,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
    - `MAX_SLEEVE_EXPOSURE` = $5,000.00 per Congress sleeve (STANDARD and HIGH each), measured as the sum of that sleeve's OPEN ledger positions. Raised from $2,000 on 2026-11-25 for a test and reviewed weekly; change it only in `src/config.py`.
    - `MARGIN_ALLOWED` = False. Buys are sized against non-marginable (cash) buying power.
 3. **Market hours gating**: buys and exits are only sent when `broker.is_market_open()` is True. Otherwise they stay queued.
+   - One bad stock never aborts a run: an unexpected error on a single buy or exit (e.g. an Alpaca response the library can't parse) is logged as *Buy deferred* / *Exit failed, will retry*; the signal stays PENDING (or the exit stays queued) and the run goes on and saves the ledger. `BrokerUnavailable` still stops the broker phase.
 4. **PDT safeguard**: when equity < $25,000, a position opened today (ET) is never sold today.
 5. **Execution mode**: paper trading by default. Live only when `ALPACA_PAPER=false`.
 6. **AI cannot force trades**: the model's `should_trade` is ANDed with code rules (BUY only, not index/cash, score >= `MIN_CONFIDENCE_TO_TRADE`).

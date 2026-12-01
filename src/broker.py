@@ -155,6 +155,12 @@ def execute_buy_order(ticker: str, trade_uid: str, open_exposure: float,
             return _existing_buy(client, ticker, trade_uid, notional)
         logger.error("Alpaca API error executing BUY for %s: %s", ticker, e)
         return OrderResult(False, reason=f"Alpaca error {code}: {e}", retryable=True)
+    except BrokerUnavailable:
+        raise
+    except Exception as e:  # e.g. a response the Alpaca library can't parse: defer this buy, don't crash the run
+        logger.error("Unexpected error executing BUY for %s: %s: %s", ticker, type(e).__name__, e)
+        first = str(e).strip().splitlines()[0][:160] if str(e).strip() else ""
+        return OrderResult(False, reason=f"unexpected error: {type(e).__name__}: {first}", retryable=True)
 
 
 DEAD_ORDER_STATUSES = {"canceled", "expired", "rejected", "suspended", "done_for_day"}
@@ -215,3 +221,9 @@ def execute_sell_order(ticker: str, qty: Optional[float], trade_uid: str) -> Ord
             return OrderResult(True, order_id="MANUAL_CLOSE", reason="no broker position")
         logger.error("Alpaca API error selling %s: %s", ticker, e)
         return OrderResult(False, reason=f"Alpaca error {code}: {e}", retryable=True)
+    except BrokerUnavailable:
+        raise
+    except Exception as e:  # defer this exit, don't crash the run
+        logger.error("Unexpected error selling %s: %s: %s", ticker, type(e).__name__, e)
+        first = str(e).strip().splitlines()[0][:160] if str(e).strip() else ""
+        return OrderResult(False, reason=f"unexpected error: {type(e).__name__}: {first}", retryable=True)

@@ -377,26 +377,37 @@ def process_exits(now: datetime, equity: float, log: List[str]) -> Dict[str, int
     counts = {"pol_exits": 0, "time_exits": 0}
     today_et = now.astimezone(ET).date()
     for pos in db.get_all_open_positions():
-        reason = pos["pending_exit_reason"]
-        if not reason:
+        if not pos["pending_exit_reason"]:
             continue
-        if equity < config.PDT_EQUITY_THRESHOLD and _parse_ts(pos["opened_at"]).astimezone(ET).date() == today_et:
-            log.append(f"  - *Exit deferred (PDT safeguard, opened today)*: {pos['ticker']}")
-            continue
-        # Sell only this position's shares when other mirrored positions share the ticker.
-        shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
-        qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
-        if shared and not qty:
-            log.append(f"  - *Exit deferred (fill qty unknown, ticker shared)*: {pos['ticker']}")
-            continue
-        res = broker.execute_sell_order(pos["ticker"], qty, pos["trade_uid"])
-        if not res.ok:
-            log.append(f"  - *Exit failed, will retry*: {pos['ticker']} ({res.reason})")
-            continue
-        db.record_position_closed(pos["id"], exit_reason=reason, exit_order_id=res.order_id)
-        counts["time_exits" if reason.startswith("TIME_STOP") else "pol_exits"] += 1
-        log.append(f"- **EXIT ({reason})**: {pos['ticker']} (Member: {pos['member_slug']})")
+        try:
+            _exit_one(pos, equity, today_et, counts, log)
+        except broker.BrokerUnavailable:
+            raise
+        except Exception as e:  # one bad stock must never abort the run (and lose the ledger) for the rest
+            logger.exception("Exit of %s failed unexpectedly", pos["ticker"])
+            log.append(f"  - *Exit failed, will retry*: {pos['ticker']} (unexpected error: {type(e).__name__}: "
+                       f"{str(e).splitlines()[0][:160] if str(e) else ''})")
     return counts
+
+
+def _exit_one(pos: Dict[str, Any], equity: float, today_et: date, counts: Dict[str, int], log: List[str]) -> None:
+    reason = pos["pending_exit_reason"]
+    if equity < config.PDT_EQUITY_THRESHOLD and _parse_ts(pos["opened_at"]).astimezone(ET).date() == today_et:
+        log.append(f"  - *Exit deferred (PDT safeguard, opened today)*: {pos['ticker']}")
+        return
+    # Sell only this position's shares when other mirrored positions share the ticker.
+    shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
+    qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
+    if shared and not qty:
+        log.append(f"  - *Exit deferred (fill qty unknown, ticker shared)*: {pos['ticker']}")
+        return
+    res = broker.execute_sell_order(pos["ticker"], qty, pos["trade_uid"])
+    if not res.ok:
+        log.append(f"  - *Exit failed, will retry*: {pos['ticker']} ({res.reason})")
+        return
+    db.record_position_closed(pos["id"], exit_reason=reason, exit_order_id=res.order_id)
+    counts["time_exits" if reason.startswith("TIME_STOP") else "pol_exits"] += 1
+    log.append(f"- **EXIT ({reason})**: {pos['ticker']} (Member: {pos['member_slug']})")
 
 
 def _buy_priority(row: Dict[str, Any]) -> tuple:
@@ -520,6 +531,54 @@ def sector_problem(ticker: str, size: float) -> Optional[str]:
     return None
 
 
+def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
+    """Tries one queued buy; True when a position was opened."""
+    if _age_days(row["disclosure_date"], today) > config.PENDING_SIGNAL_TTL_DAYS:
+        db.set_execution_status(row["trade_uid"], "EXPIRED", "market/broker unavailable until signal expired")
+        return False
+    # Each tier is its own sleeve: its own $ cap and its own one-position-per-stock rule.
+    tier = row.get("signal_tier") if row.get("signal_tier") in config.TIERS else "STANDARD"
+    sizing = config.TIERS[tier]
+    if db.count_open_positions_for_ticker(row["ticker"], tier) >= config.MAX_POSITIONS_PER_TICKER:
+        db.set_execution_status(row["trade_uid"], "SKIPPED", f"{tier} sleeve already holds {row['ticker']}")
+        log.append(f"  - *Buy skipped*: {row['ticker']} ({row['member_name']}): {tier} sleeve already holds it")
+        return False
+    illiquid = liquidity_problem(row["ticker"])
+    if illiquid:
+        db.set_execution_status(row["trade_uid"], "SKIPPED", illiquid)
+        log.append(f"  - *Buy skipped*: {row['ticker']} ({illiquid})")
+        return False
+    size = position_size(row, tier)
+    crowded = sector_problem(row["ticker"], size)
+    if crowded:  # stays queued: room may open up before the signal expires
+        db.set_execution_status(row["trade_uid"], "PENDING", crowded)
+        log.append(f"  - *Buy deferred*: {row['ticker']} ({crowded})")
+        return False
+    res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),
+                                   notional=size, max_exposure=config.SLEEVE_CAPS[tier])
+    rotations = 0  # a bigger buy may need more than one weak position freed
+    while (not res.ok and res.retryable and res.reason.startswith("exposure cap") and rotations < 3
+           and rotate_out(row, tier, today, log)):
+        rotations += 1
+        res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),
+                                       notional=size, max_exposure=config.SLEEVE_CAPS[tier])
+    if res.ok:
+        db.record_position_opened(row["trade_uid"], row["member_slug"], row["ticker"],
+                                  res.order_id, res.notional, res.filled_qty,
+                                  signal_tier=tier, time_stop_days=sizing["time_stop_days"])
+        log.append(f"  - **EXECUTED BUY** ({tier} sleeve): ${res.notional:.2f} on {row['ticker']} "
+                   f"({row['member_name']}), hold up to {sizing['time_stop_days']}d"
+                   + (f" [{res.reason}]" if res.reason else ""))
+        return True
+    if res.retryable:
+        db.set_execution_status(row["trade_uid"], "PENDING", res.reason)
+        log.append(f"  - *Buy deferred* ({tier} sleeve): {row['ticker']} ({res.reason})")
+    else:
+        db.set_execution_status(row["trade_uid"], "SKIPPED", res.reason)
+        log.append(f"  - *Buy skipped*: {row['ticker']} ({res.reason})")
+    return False
+
+
 def process_buys(today: date, log: List[str]) -> int:
     opened = 0
     if breaker_paused(log):
@@ -527,49 +586,14 @@ def process_buys(today: date, log: List[str]) -> int:
     # Strongest signals first, so a duplicate ticker keeps the highest-conviction filer.
     pending = sorted(db.get_filings_by_status("PENDING"), key=_buy_priority)
     for row in pending:
-        if _age_days(row["disclosure_date"], today) > config.PENDING_SIGNAL_TTL_DAYS:
-            db.set_execution_status(row["trade_uid"], "EXPIRED", "market/broker unavailable until signal expired")
-            continue
-        # Each tier is its own sleeve: its own $ cap and its own one-position-per-stock rule.
-        tier = row.get("signal_tier") if row.get("signal_tier") in config.TIERS else "STANDARD"
-        sizing = config.TIERS[tier]
-        if db.count_open_positions_for_ticker(row["ticker"], tier) >= config.MAX_POSITIONS_PER_TICKER:
-            db.set_execution_status(row["trade_uid"], "SKIPPED", f"{tier} sleeve already holds {row['ticker']}")
-            log.append(f"  - *Buy skipped*: {row['ticker']} ({row['member_name']}): {tier} sleeve already holds it")
-            continue
-        illiquid = liquidity_problem(row["ticker"])
-        if illiquid:
-            db.set_execution_status(row["trade_uid"], "SKIPPED", illiquid)
-            log.append(f"  - *Buy skipped*: {row['ticker']} ({illiquid})")
-            continue
-        size = position_size(row, tier)
-        crowded = sector_problem(row["ticker"], size)
-        if crowded:  # stays queued: room may open up before the signal expires
-            db.set_execution_status(row["trade_uid"], "PENDING", crowded)
-            log.append(f"  - *Buy deferred*: {row['ticker']} ({crowded})")
-            continue
-        res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),
-                                       notional=size, max_exposure=config.SLEEVE_CAPS[tier])
-        rotations = 0  # a bigger buy may need more than one weak position freed
-        while (not res.ok and res.retryable and res.reason.startswith("exposure cap") and rotations < 3
-               and rotate_out(row, tier, today, log)):
-            rotations += 1
-            res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),
-                                           notional=size, max_exposure=config.SLEEVE_CAPS[tier])
-        if res.ok:
-            db.record_position_opened(row["trade_uid"], row["member_slug"], row["ticker"],
-                                      res.order_id, res.notional, res.filled_qty,
-                                      signal_tier=tier, time_stop_days=sizing["time_stop_days"])
-            opened += 1
-            log.append(f"  - **EXECUTED BUY** ({tier} sleeve): ${res.notional:.2f} on {row['ticker']} "
-                       f"({row['member_name']}), hold up to {sizing['time_stop_days']}d"
-                       + (f" [{res.reason}]" if res.reason else ""))
-        elif res.retryable:
-            db.set_execution_status(row["trade_uid"], "PENDING", res.reason)
-            log.append(f"  - *Buy deferred* ({tier} sleeve): {row['ticker']} ({res.reason})")
-        else:
-            db.set_execution_status(row["trade_uid"], "SKIPPED", res.reason)
-            log.append(f"  - *Buy skipped*: {row['ticker']} ({res.reason})")
+        try:
+            opened += _buy_one(row, today, log)
+        except broker.BrokerUnavailable:
+            raise
+        except Exception as e:  # one bad stock must never abort the run (and lose the ledger) for the rest
+            logger.exception("Buy of %s failed unexpectedly", row["ticker"])
+            log.append(f"  - *Buy deferred*: {row['ticker']} (unexpected error, will retry: {type(e).__name__}: "
+                       f"{str(e).splitlines()[0][:160] if str(e) else ''})")
     return opened
 
 
