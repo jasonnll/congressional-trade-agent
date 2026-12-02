@@ -3,8 +3,6 @@ name: Congress Catch-up Preview
 # Read-only: scores the buys the one-time Congress catch-up would re-queue. No orders, no ledger commit.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/congress-catchup-small-self"]
 
 jobs:
   preview:
