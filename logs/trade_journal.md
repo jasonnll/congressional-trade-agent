@@ -858,3 +858,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 14 calls, 30,084 in / 4,864 out tokens; claude-sonnet-5-5: 13 calls, 27,937 in / 2,266 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-02 15:17:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5167 (new: 2, stale: 0, sells: 0, skipped: 1, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 3
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- **EVALUATED**: CADL (Manning Paul B) | Score: 6 | Should Trade: False
+- **EXIT (ROTATED_OUT)**: ALDX (score 7) to make room for UMAC (score 8) in the INSIDER sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on UMAC (Evans Allan Thomas), hold up to 180d
+- **EXIT (ROTATED_OUT)**: PRE (score 7) to make room for APLD (score 8) in the INSIDER sleeve
+- **EXIT (ROTATED_OUT)**: HSHP (score 7) to make room for APLD (score 8) in the INSIDER sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $250.00 on APLD (MILLER DOUGLAS S), hold up to 180d
+- **EXIT (ROTATED_OUT)**: URI (score 7) to make room for UVV (score 8) in the INSIDER sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on UVV (Wigner Preston Douglas), hold up to 180d
+  - *Buy deferred* (INSIDER sleeve): NAT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NLY (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy skipped*: TMS (Shiiba Kevin Rikio): INSIDER sleeve already holds it
+  - *Buy deferred* (INSIDER sleeve): BKD (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BPRN (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): INR (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy skipped*: BHR (illiquid: price $1.69 < $2.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): YUMC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy skipped*: EPSN (illiquid: $21,735/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy deferred* (INSIDER sleeve): FLNC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BANC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+- Price since trade updated for 2060 of 2095 recent filings
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+235.02 (+3.79%) vs SPY $+103.50 (+1.67%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,137 in / 325 out tokens; claude-sonnet-5-5: 1 calls, 2,137 in / 157 out tokens
+
+---
