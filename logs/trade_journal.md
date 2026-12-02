@@ -896,3 +896,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,137 in / 325 out tokens; claude-sonnet-5-5: 1 calls, 2,137 in / 157 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-02 19:17:49 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5220 (new: 53, stale: 3, sells: 42, skipped: 4, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- *Insider sale noted, position kept*: APLD (Nottenburg Richard N); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: APLD (Nottenburg Richard N); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: UMAC (Wright Stacy Rochelle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: UMAC (Camden Andrew Ross); insider sales carry no signal, the position rides to its holding period
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 6 | Should Trade: False
+- **EVALUATED**: CWBC (GILL JAGROOP) | Score: 5 | Should Trade: False
+- **EVALUATED**: XBIT (Kuendig Thomas Martin) | Score: 6 | Should Trade: False
+- **EVALUATED**: GPRE (Sweeney Patrick Francis) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - *Buy deferred* (INSIDER sleeve): NAT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NLY (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BKD (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BPRN (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): INR (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): YUMC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): FLNC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): GPRE (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BANC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+- Price since trade updated for 2112 of 2148 recent filings
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+261.53 (+4.22%) vs SPY $+116.26 (+1.88%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 8,557 in / 1,475 out tokens; claude-sonnet-5-5: 3 calls, 6,426 in / 743 out tokens
+
+---
