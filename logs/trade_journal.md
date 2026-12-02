@@ -932,3 +932,49 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 8,557 in / 1,475 out tokens; claude-sonnet-5-5: 3 calls, 6,426 in / 743 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-02 22:17:40 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5234 (new: 14, stale: 0, sells: 1, skipped: 9, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 25
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-02.1
+- *Insider sale noted, position kept*: RELY (Sharma Pankaj); insider sales carry no signal, the position rides to its holding period
+- **Congress catch-up**: 39 recent buy(s) disclosed within 30 days (traded within 60) re-queued for the AI
+- AI cost cap: 18 signal(s) wait for the next run
+- **EVALUATED**: UVV (Diel Steven S.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PFLT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: MTDR (Foran Joseph Wm) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ORBS (Lee Thomas Jong) | Score: 5 | Should Trade: False
+- **EVALUATED**: MBGL (Gilbert Ray Cisneros, Jr.) | Score: 5 | Should Trade: False
+- **EVALUATED**: ARGX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: MBB (John Boozman) | Score: 2 | Should Trade: False
+- **EVALUATED**: HYBB (John Boozman) | Score: 2 | Should Trade: False
+- **EVALUATED**: EL (Jonathan L. Jackson) | Score: 3 | Should Trade: False
+- **EVALUATED**: DDOG (Jonathan L. Jackson) | Score: 3 | Should Trade: False
+- **EVALUATED**: ETN (David J. Taylor) | Score: 4 | Should Trade: False
+- **EVALUATED**: AVGO (David J. Taylor) | Score: 4 | Should Trade: False
+- **EVALUATED**: T (David J. Taylor) | Score: 4 | Should Trade: False
+- **EVALUATED**: LRCX (David J. Taylor) | Score: 4 | Should Trade: False
+- **EVALUATED**: IBP (David J. Taylor) | Score: 3 | Should Trade: False
+- **EVALUATED**: GOOGL (David J. Taylor) | Score: 7 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: BBIO (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: BNS (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False
+- **EVALUATED**: ARGX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: COO (Gilbert Ray Cisneros, Jr.) | Score: 5 | Should Trade: False
+- **EVALUATED**: TXRH (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False
+- **EVALUATED**: SARO (Gilbert Ray Cisneros, Jr.) | Score: 6 | Should Trade: False
+- **EVALUATED**: SNEJF (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: NOW (Gilbert Ray Cisneros, Jr.) | Score: 7 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: ON (Gilbert Ray Cisneros, Jr.) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2125 of 2162 recent filings
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+251.92 (+4.06%) vs SPY $+105.81 (+1.71%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 25 calls, 60,070 in / 9,201 out tokens; claude-sonnet-5-5: 8 calls, 18,772 in / 1,447 out tokens
+
+---
