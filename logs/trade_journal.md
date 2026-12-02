@@ -823,3 +823,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 6,420 in / 1,029 out tokens; claude-sonnet-5-5: 3 calls, 6,420 in / 830 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-02 13:17:54 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5165 (new: 35, stale: 0, sells: 3, skipped: 18, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 14
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-11-27.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: COHR (Beard Robert P); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TROX (Engle Jeffrey A.); insider sales carry no signal, the position rides to its holding period
+- **EVALUATED**: NAT (Hansson Alexander) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: UMAC (Evans Allan Thomas) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NLY (Wede Scott) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PLBY (Docler Holding S.a r.l.) | Score: 5 | Should Trade: False
+- **EVALUATED**: BKD (FIORAVANTI MARK) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CRML (Sage Antony William Paul) | Score: 6 | Should Trade: False
+- **EVALUATED**: APLD (MILLER DOUGLAS S) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BHR (Stockton Richard J) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: UVV (Wigner Preston Douglas) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: EPSN (Stabell Jason) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FLNC (BULLS HERMAN E) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: AMCI (Da Shengwei (Sean)) | Score: 6 | Should Trade: False
+- **EVALUATED**: TRMD (Smith Simon Mackenzie) | Score: 6 | Should Trade: False
+- **EVALUATED**: BANC (Kauder Joseph) | Score: 7 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2058 of 2093 recent filings
+- **Performance (Insiders & executive)**: 56 positions, $4,950 / $5,000 open; P&L $+238.08 (+4.14%) vs SPY $+108.11 (+1.88%); closed win rate 62%
+- **AI usage this run**: claude-haiku-5-5: 14 calls, 30,084 in / 4,864 out tokens; claude-sonnet-5-5: 13 calls, 27,937 in / 2,266 out tokens
+
+---
