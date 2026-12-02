@@ -43,6 +43,11 @@ def _age_days(iso_date: str, today: date) -> int:
     return (today - date.fromisoformat(iso_date)).days
 
 
+def signal_date(row: Dict[str, Any]) -> str:
+    """The date a signal's age is counted from: the disclosure date, or the catch-up date for re-queued rows."""
+    return _ctx(row).get("catchup_on") or row["disclosure_date"]
+
+
 # --- Stage 1: ingestion ---------------------------------------------------------------
 
 def executive_shortlist(filings: List[Dict[str, Any]], today: date) -> set:
@@ -60,11 +65,11 @@ def executive_shortlist(filings: List[Dict[str, Any]], today: date) -> set:
     return allowed
 
 
-def classify(f: Dict[str, Any], today: date, exec_allowed: set) -> tuple:
+def classify(f: Dict[str, Any], today: date, exec_allowed: set, check_age: bool = True) -> tuple:
     age = _age_days(f["disclosure_date"], today)
-    ctx = f.get("signal_context") or {}
+    ctx = _ctx(f)
     filer_type = f.get("filer_type") or "congress"
-    if age > config.MAX_DISCLOSURE_AGE_DAYS:
+    if check_age and age > config.MAX_DISCLOSURE_AGE_DAYS:
         return "STALE", f"disclosed {age}d ago (> {config.MAX_DISCLOSURE_AGE_DAYS}d)"
     if f["action"] == "SELL":
         return "SELL_SIGNAL", ""
@@ -83,6 +88,8 @@ def classify(f: Dict[str, Any], today: date, exec_allowed: set) -> tuple:
         gate = congress_buy_gate(f, ctx)
         if gate:
             return gate
+        if _amount_low(f) < config.CONGRESS_MIN_AMOUNT_USD and not _is_cluster(ctx):
+            f["signal_context"] = dict(ctx, small_buy=True)  # a member's or spouse's small buy: smallest size
     if filer_type == "insider":
         watched = bool(f.get("watchlist_group"))
         minimum = config.WATCHLIST_MIN_PURCHASE_USD if watched else config.INSIDER_MIN_PURCHASE_USD
@@ -144,6 +151,7 @@ def congress_cluster(f: Dict[str, Any]) -> Dict[str, Any]:
 def family_bar_note(f: Dict[str, Any]) -> Optional[str]:
     """Why a Congress-family signal from a non-target member is too small to score, or None."""
     if (f.get("watchlist_group") == "Congress family" and f.get("member_slug") not in config.TARGET_MEMBERS
+            and f.get("owner") not in config.CONGRESS_SMALL_OWNERS  # spouses follow the small-buy rule (2026-12-02)
             and _amount_low(f) < config.CONGRESS_FAMILY_MIN_AMOUNT_USD and not _is_cluster(_ctx(f))):
         return f"below ${config.CONGRESS_FAMILY_MIN_AMOUNT_USD:,.0f} Congress-family minimum"
     return None
@@ -168,7 +176,12 @@ def congress_buy_gate(f: Dict[str, Any], ctx: Dict[str, Any]) -> Optional[tuple]
         if (not config.CONGRESS_MIRROR_ALL_MEMBERS and not f.get("watchlist_group")
                 and f["member_slug"] not in config.TARGET_MEMBERS):
             return "MONITORED", "not a mirrored member (add to TARGET_MEMBERS or set CONGRESS_MIRROR_ALL_MEMBERS)"
-    minimum = config.CLUSTER_MIN_AMOUNT_USD if cluster else config.CONGRESS_MIN_AMOUNT_USD
+    if cluster:
+        minimum = config.CLUSTER_MIN_AMOUNT_USD
+    elif f.get("owner") in config.CONGRESS_SMALL_OWNERS:
+        minimum = config.CONGRESS_SMALL_MIN_AMOUNT_USD
+    else:
+        minimum = config.CONGRESS_MIN_AMOUNT_USD
     if amount < minimum:
         return "SKIPPED", f"below ${minimum:,.0f} Congress minimum"
     if lag > std["max_lag_days"] and amount < config.HIGH_CONVICTION_MIN_AMOUNT_USD and not is_leader(f):
@@ -275,6 +288,45 @@ def ingest(filings: List[Dict[str, Any]], today: date, log: List[str]) -> Dict[s
     return counts
 
 
+def catchup_candidates(today: date) -> List[Dict[str, Any]]:
+    """STALE Congress buys disclosed within CATCHUP_DISCLOSED_DAYS and traded within CATCHUP_MAX_TRADE_AGE_DAYS."""
+    return db._rows(
+        "SELECT * FROM processed_filings WHERE COALESCE(filer_type, 'congress') = 'congress' AND action = 'BUY' "
+        "AND execution_status = 'STALE' AND disclosure_date >= ? AND transaction_date >= ? "
+        "ORDER BY disclosure_date, trade_uid",
+        ((today - timedelta(days=config.CATCHUP_DISCLOSED_DAYS)).isoformat(),
+         (today - timedelta(days=config.CATCHUP_MAX_TRADE_AGE_DAYS)).isoformat()))
+
+
+def catchup_eligible(today: date) -> List[Dict[str, Any]]:
+    """Catch-up candidates that pass today's rules (except disclosure age); read-only. Rows carry signal_context."""
+    rows = catchup_candidates(today)
+    sizes = batch_sizes(rows)
+    eligible = []
+    for row in rows:
+        row = dict(row, signal_context=_ctx(row))
+        status, _ = classify(row, today, set(), check_age=False)
+        if status == "AWAITING_AI" and not _is_batch(row, sizes):
+            eligible.append(row)
+    return eligible
+
+
+def congress_catchup(today: date, log: List[str]) -> int:
+    """One time (meta.congress_catchup): re-queue recent STALE Congress buys that pass today's rules for the AI."""
+    if db.get_meta("congress_catchup") == config.CATCHUP_ID:
+        return 0
+    queued = 0
+    for row in catchup_eligible(today):
+        db.update_signal_context(row["trade_uid"], dict(row["signal_context"], catchup_on=today.isoformat()))
+        db.set_execution_status(row["trade_uid"], "AWAITING_AI", f"catch-up {config.CATCHUP_ID}: re-checked under "
+                                                                 f"rules {config.RULES_VERSION}")
+        queued += 1
+    db.set_meta("congress_catchup", config.CATCHUP_ID)
+    log.append(f"- **Congress catch-up**: {queued} recent buy(s) disclosed within {config.CATCHUP_DISCLOSED_DAYS} days "
+               f"(traded within {config.CATCHUP_MAX_TRADE_AGE_DAYS}) re-queued for the AI")
+    return queued
+
+
 # --- Stage 2: AI evaluation ------------------------------------------------------------
 
 def _ai_priority(row: Dict[str, Any]) -> tuple:
@@ -288,7 +340,7 @@ def evaluate_pending(today: date, log: List[str], client: Optional[Any] = None,
     evaluated = 0
     queue = []
     for row in db.get_filings_by_status("AWAITING_AI", "AI_RETRY"):
-        if _age_days(row["disclosure_date"], today) > config.MAX_DISCLOSURE_AGE_DAYS:
+        if _age_days(signal_date(row), today) > config.MAX_DISCLOSURE_AGE_DAYS:
             db.set_execution_status(row["trade_uid"], "STALE", "went stale before AI evaluation succeeded")
         elif family_bar_note(row):  # rows queued before the rule existed
             db.set_execution_status(row["trade_uid"], "SKIPPED", family_bar_note(row))
@@ -438,6 +490,8 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
             size = config.INSIDER_CLUSTER_NOTIONAL if insider_cluster(row) else config.TIERS["INSIDER"]["notional"]
     elif tier == "STANDARD":
         amount = _amount_low(row)
+        if _is_cluster(_ctx(row)):
+            amount = max(amount, config.CONGRESS_MIN_AMOUNT_USD)  # a cluster buy is never sized as a small one
         steps = [s for _, s in config.CONGRESS_SIZE_BY_AMOUNT]  # largest first
         i = next(i for i, (floor, _) in enumerate(config.CONGRESS_SIZE_BY_AMOUNT) if amount >= floor)
         if row.get("committee_match") and i > 0:
@@ -533,7 +587,7 @@ def sector_problem(ticker: str, size: float) -> Optional[str]:
 
 def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
     """Tries one queued buy; True when a position was opened."""
-    if _age_days(row["disclosure_date"], today) > config.PENDING_SIGNAL_TTL_DAYS:
+    if _age_days(signal_date(row), today) > config.PENDING_SIGNAL_TTL_DAYS:
         db.set_execution_status(row["trade_uid"], "EXPIRED", "market/broker unavailable until signal expired")
         return False
     # Each tier is its own sleeve: its own $ cap and its own one-position-per-stock rule.
@@ -673,6 +727,7 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
 
     services: Dict[str, Dict[str, Any]] = {}
     if use_ai:
+        congress_catchup(today, log)
         stats["evaluated"] = evaluate_pending(today, log, client=ai_client, health=services)
     if trade:
         broker_phase(now, stats, log, health=services)

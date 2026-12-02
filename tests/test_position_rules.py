@@ -47,7 +47,7 @@ def test_existing_position_blocks_a_later_buy():
 
 
 def test_small_family_trade_of_non_target_member_is_skipped():
-    small = buy("s", member="harriet-hageman", owner="Spouse", watchlist_group="Congress family",
+    small = buy("s", member="harriet-hageman", owner="Dependent", watchlist_group="Congress family",
                 amount_range="$15,001 - $50,000", amount_min=15001)
     big = dict(small, trade_uid="b", amount_range="$50,001 - $100,000", amount_min=50001)
     target = dict(small, trade_uid="t", member_slug="nancy-pelosi")
@@ -58,7 +58,7 @@ def test_small_family_trade_of_non_target_member_is_skipped():
 
 def test_already_queued_small_family_signals_are_cleared_without_ai_calls():
     broker.set_trading_client(FakeBroker())
-    db.record_filing(buy("q", member="harriet-hageman", owner="Spouse", watchlist_group="Congress family",
+    db.record_filing(buy("q", member="harriet-hageman", owner="Dependent", watchlist_group="Congress family",
                          amount_range="$1,001 - $15,000"), "AWAITING_AI")
     ai = FakeAI(good_eval())
     run_pipeline(filings=[], ai_client=ai, now=NOW, trade=False)
