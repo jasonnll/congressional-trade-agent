@@ -1,0 +1,25 @@
+name: Congress Catch-up Preview
+
+# Read-only: scores the buys the one-time Congress catch-up would re-queue. No orders, no ledger commit.
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Score catch-up candidates (read-only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRACEFOUR_API_KEY: ${{ secrets.TRACEFOUR_API_KEY }}
+          DB_PATH: "data/ledger.db"
+          CONGRESS_MIRROR_ALL_MEMBERS: "true"
+        run: python -m src.catchup_preview

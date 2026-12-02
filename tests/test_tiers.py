@@ -129,9 +129,43 @@ def test_insider_buys_trade_in_their_own_sleeve():
 
 # --- minimums and cluster override ---------------------------------------------------
 
-def test_smallest_bucket_is_not_a_signal():
-    f = congress_buy(amount="$1,001 - $15,000", amount_min=1001)
+def test_smallest_bucket_from_dependent_or_other_account_is_not_a_signal():
+    f = congress_buy(amount="$1,001 - $15,000", amount_min=1001, owner="Dependent")
     assert classify(f, TODAY, set()) == ("SKIPPED", "below $15,001 Congress minimum")
+    other = congress_buy(amount="$1,001 - $15,000", amount_min=1001, owner="Other")
+    assert classify(other, TODAY, set())[0] == "SKIPPED"
+
+
+def test_members_own_small_buy_goes_to_ai_and_buys_the_smallest_size():
+    for owner, ticker in (("Self", "LMT"), ("Joint", "RTX"), ("Spouse", "GD")):
+        f = congress_buy(uid=f"small-{owner}", amount="$1,001 - $15,000", amount_min=1001, owner=owner,
+                         ticker=ticker)
+        assert classify(dict(f), TODAY, set())[0] == "AWAITING_AI"
+    fb, row = run(congress_buy(uid="s", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(7, False))
+    assert row["signal_tier"] == "STANDARD" and fb.orders[0].notional == 50
+    assert '"small_buy": true' in row["signal_context"]
+
+
+def test_non_target_members_spouse_small_buy_passes_family_bar():
+    f = congress_buy(uid="sp", member="jane-doe", amount="$1,001 - $15,000", amount_min=1001, owner="Spouse",
+                     watchlist_group="Congress family")
+    assert classify(f, TODAY, set())[0] in ("AWAITING_AI", "MONITORED")  # MONITORED only when mirror-all is off
+    dep = dict(f, trade_uid="dp", owner="Dependent")
+    assert classify(dep, TODAY, set())[0] == "SKIPPED"
+
+
+def test_small_buy_with_committee_match_steps_up_and_cluster_is_never_small():
+    from src.main import position_size
+    small = congress_buy(amount_min=1001, owner="Self")
+    assert position_size(small, "STANDARD") == 50
+    assert position_size(dict(small, committee_match=1), "STANDARD") == 100
+    cluster = dict(small, signal_context={"congress_cluster": {"members": 3}})
+    assert position_size(cluster, "STANDARD") == 100
+
+
+def test_small_buy_still_needs_ai_score_of_7():
+    fb, row = run(congress_buy(uid="s6", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(6, False))
+    assert row["execution_status"] == "REJECTED" and not fb.orders
 
 
 def test_three_member_cluster_lowers_minimum_and_includes_non_targets():

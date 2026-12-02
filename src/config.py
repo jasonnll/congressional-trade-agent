@@ -107,7 +107,9 @@ TIERS = {
 }
 # Position size by signal strength (all within MAX_NOTIONAL_PER_TRADE):
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
-CONGRESS_SIZE_BY_AMOUNT = [(250_001.00, 250.00), (50_001.00, 175.00), (0.00, BASE_NOTIONAL)]
+# Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
+# strategy also keeps small buys and weights by disclosed size). A cluster buy counts as at least $15,001 here.
+CONGRESS_SIZE_BY_AMOUNT = [(250_001.00, 250.00), (50_001.00, 175.00), (15_001.00, BASE_NOTIONAL), (0.00, 50.00)]
 # Party leaders (Speaker, floor leaders, whips, caucus/conference chairs) and full-committee chairs outperform
 # rank-and-file members by a wide margin (Wei & Zhou, NBER w34524), so their $15,001+ buys are high-conviction.
 LEADERS_ARE_HIGH_CONVICTION = True
@@ -140,6 +142,11 @@ SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "IN
 HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
 CONGRESS_MIN_AMOUNT_USD = 15_001.00         # buys in the $1,001-$15,000 bucket are not signals...
+# ...unless the member or spouse bought it (2026-12-02): owner Self, Joint or Spouse; not a dependent or an "Other"
+# (trust / managed) account. They go to the AI like any buy (score 7+ still required) and trade in STANDARD at the
+# smallest size. Spouse trades of these owners are also exempt from CONGRESS_FAMILY_MIN_AMOUNT_USD.
+CONGRESS_SMALL_OWNERS = {"Self", "Joint", "Spouse"}
+CONGRESS_SMALL_MIN_AMOUNT_USD = 1_001.00
 CLUSTER_MIN_MEMBERS = 3                     # ...unless this many members bought the same ticker
 CLUSTER_WINDOW_DAYS = 14                    # within this many days of each other (by trade date)
 CLUSTER_MIN_AMOUNT_USD = 1_001.00           # the minimum that applies to a cluster member's buy
@@ -187,7 +194,17 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-11-27.1"  # filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
+RULES_VERSION = "2026-12-02.1"  # $1,001-$15,000 buys by members/spouses ($50 size) + one-time Congress catch-up
+# Previous: "2026-11-27.1" filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
+
+# --- One-time Congress catch-up (2026-12-02) -----------------------------------------------
+# Zero Congress buys had traded under the 7-day disclosure-age rule. Once (guarded by meta.congress_catchup), Congress
+# buys marked STALE that were disclosed within CATCHUP_DISCLOSED_DAYS and traded within CATCHUP_MAX_TRADE_AGE_DAYS
+# are re-checked against today's rules and the ones that pass go to the AI. Their age clock (AI queue, pending
+# expiry) restarts on the catch-up date (signal_context.catchup_on). Every other rule applies unchanged.
+CATCHUP_ID = "2026-12-02"
+CATCHUP_DISCLOSED_DAYS = 30
+CATCHUP_MAX_TRADE_AGE_DAYS = 60
 
 # --- Senate and member lists -------------------------------------------------------------
 # Every current senator's trades come from Tracefour, polled in rotation so the anonymous tier (60 requests/hour)

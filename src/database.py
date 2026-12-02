@@ -364,6 +364,11 @@ def congress_buyers(ticker: str, transaction_date: str, window_days: int) -> Lis
     )
 
 
+def update_signal_context(trade_uid: str, ctx: Dict[str, Any]) -> None:
+    with get_db_connection() as conn:
+        conn.execute("UPDATE processed_filings SET signal_context = ? WHERE trade_uid = ?", (json.dumps(ctx), trade_uid))
+
+
 def set_execution_status(trade_uid: str, status: str, note: str = "") -> None:
     with get_db_connection() as conn:
         conn.execute(

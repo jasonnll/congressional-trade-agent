@@ -83,7 +83,8 @@ def pending_buys(today: date) -> List[Dict[str, Any]]:
     for f in db.get_filings_by_status("PENDING"):
         tier = _sleeve(f.get("signal_tier"))
         try:
-            expires = (date.fromisoformat(f["disclosure_date"]) + timedelta(days=config.PENDING_SIGNAL_TTL_DAYS)).isoformat()
+            from src.main import signal_date
+            expires = (date.fromisoformat(signal_date(f)) + timedelta(days=config.PENDING_SIGNAL_TTL_DAYS)).isoformat()
         except ValueError:
             expires = None
         price = f.get("latest_price")
