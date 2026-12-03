@@ -1068,3 +1068,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,841 in / 1,514 out tokens; claude-sonnet-5-5: 3 calls, 7,483 in / 1,259 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-03 19:17:53 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5273 (new: 4, stale: 0, sells: 1, skipped: 3, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+  - *Buy deferred* (INSIDER sleeve): LRN (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): ABTC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NAT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): LAB (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NLY (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BKD (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BPRN (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): INR (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): YUMC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): FCPT (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): FLNC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): GPRE (exposure cap: $5000.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BANC (exposure cap: $5000.00 open + $100.00 > $5000.00)
+- Price since trade updated for 2158 of 2196 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $5,000 open; P&L $+1.43 (+0.95%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+246.22 (+3.97%) vs SPY $+104.47 (+1.69%); closed win rate 58%
+- **AI usage this run**: no AI calls
+
+---
