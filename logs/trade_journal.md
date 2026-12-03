@@ -1103,3 +1103,28 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-03 22:18:14 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5287 (new: 14, stale: 0, sells: 0, skipped: 8, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+- **EVALUATED**: NTZ (NATUZZI PASQUALE) | Score: 6 | Should Trade: False
+- **EVALUATED**: KRT (Yu Alan) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NTRP (KERBY WILLIAM) | Score: 6 | Should Trade: False
+- **EVALUATED**: URSB (Totten Kenneth R.) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NTB (Lynch Mark T) | Score: 6 | Should Trade: False
+- **EVALUATED**: BNGO (Luderer Albert) | Score: 5 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2170 of 2210 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $5,000 open; P&L $+1.34 (+0.89%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+265.12 (+4.28%) vs SPY $+107.20 (+1.73%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,184 in / 2,217 out tokens; claude-sonnet-5-5: 5 calls, 11,816 in / 1,409 out tokens
+
+---
