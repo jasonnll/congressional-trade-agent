@@ -978,3 +978,48 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 25 calls, 60,070 in / 9,201 out tokens; claude-sonnet-5-5: 8 calls, 18,772 in / 1,447 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-03 13:17:53 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5263 (new: 29, stale: 0, sells: 1, skipped: 19, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 25
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+- *Insider sale noted, position kept*: COHR (Eng Julie Sheridan); insider sales carry no signal, the position rides to its holding period
+- AI cost cap: 2 signal(s) wait for the next run
+- **EVALUATED**: LRN (Haggart Dylan G.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ABTC (Mateen Justin) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LAB (Casdin Partners Master Fund, L.P.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: IESC (Fouts John Louis) | Score: 6 | Should Trade: False
+- **EVALUATED**: PNNT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: VANI (Williams Gregg) | Score: 4 | Should Trade: False
+- **EVALUATED**: VTVT (BAKER BROS. ADVISORS LP) | Score: 5 | Should Trade: False
+- **EVALUATED**: FCPT (Lenehan William H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: YSG (Yang Donghao) | Score: 4 | Should Trade: False
+- **EVALUATED**: ARGX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: MRAAF (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False
+- **EVALUATED**: META (Gilbert Ray Cisneros, Jr.) | Score: 5 | Should Trade: False
+- **EVALUATED**: MTSI (Gilbert Ray Cisneros, Jr.) | Score: 5 | Should Trade: False
+- **EVALUATED**: BBIO (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False
+- **EVALUATED**: VYLR (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: TAK (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: SNPS (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: RCL (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: IT (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: GEHC (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: COST (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: COO (Ro Khanna) | Score: 4 | Should Trade: False
+- **EVALUATED**: COO (Ro Khanna) | Score: 5 | Should Trade: False
+- **EVALUATED**: PG (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: NVDA (Maria Elvira Salazar) | Score: 6 | Should Trade: True | Tier: STANDARD
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2148 of 2186 recent filings
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+251.92 (+4.06%) vs SPY $+105.81 (+1.71%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 25 calls, 61,449 in / 10,729 out tokens; claude-sonnet-5-5: 13 calls, 31,789 in / 3,992 out tokens
+
+---
