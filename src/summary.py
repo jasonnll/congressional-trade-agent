@@ -45,6 +45,8 @@ def build_summary(clusters: List[Dict[str, Any]], account: Dict[str, Any], view_
             "time_stop_days": config.TIME_STOP_DAYS,
             "pdt_equity_threshold": config.PDT_EQUITY_THRESHOLD,
             "min_confidence": config.MIN_CONFIDENCE_TO_TRADE,
+            "min_confidence_by_filer": config.MIN_CONFIDENCE_BY_FILER,
+            "score_size_multiplier": config.SCORE_SIZE_MULTIPLIER,
             "max_disclosure_age_days": config.MAX_DISCLOSURE_AGE_DAYS,
             "pending_signal_ttl_days": config.PENDING_SIGNAL_TTL_DAYS,
             "max_ai_per_run": config.MAX_AI_EVALUATIONS_PER_RUN,

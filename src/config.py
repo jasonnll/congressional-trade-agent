@@ -9,6 +9,7 @@ the environment and nothing the LLM returns can change them.
 from __future__ import annotations
 
 import os
+from typing import Optional
 
 from dotenv import load_dotenv
 
@@ -29,9 +30,9 @@ ALPACA_PAPER = os.getenv("ALPACA_PAPER", "true").strip().lower() != "false"
 ANTHROPIC_API_KEY = _secret("ANTHROPIC_API_KEY")
 ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 # Two-step rating (2026-11-25): a cheaper model screens every signal first; only signals it scores
-# SCREEN_PASS_SCORE+ go to ANTHROPIC_MODEL for the final score. Set ANTHROPIC_SCREEN_MODEL="" to turn it off.
+# (pass mark - SCREEN_MARGIN)+ go to ANTHROPIC_MODEL for the final score. Set ANTHROPIC_SCREEN_MODEL="" to turn it off.
 SCREEN_MODEL = os.getenv("ANTHROPIC_SCREEN_MODEL", "claude-haiku-5-5").strip()
-SCREEN_PASS_SCORE = 6   # one point under MIN_CONFIDENCE_TO_TRADE, so the cheaper model can't quietly veto a 7
+SCREEN_MARGIN = 1   # the screen passes scores one point under the filer type's pass mark, so it can't quietly veto one
 # Scanned (image-only) House PTRs are read by Claude once each, when they arrive.
 PDF_READER_MODEL = os.getenv("ANTHROPIC_PDF_MODEL", "claude-sonnet-5-5")
 MAX_PDF_TRANSCRIPTIONS_PER_RUN = 3
@@ -143,7 +144,7 @@ HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
 CONGRESS_MIN_AMOUNT_USD = 15_001.00         # buys in the $1,001-$15,000 bucket are not signals...
 # ...unless the member or spouse bought it (2026-12-02): owner Self, Joint or Spouse; not a dependent or an "Other"
-# (trust / managed) account. They go to the AI like any buy (score 7+ still required) and trade in STANDARD at the
+# (trust / managed) account. They go to the AI like any buy (Congress pass mark still required) and trade in STANDARD at the
 # smallest size. Spouse trades of these owners are also exempt from CONGRESS_FAMILY_MIN_AMOUNT_USD.
 CONGRESS_SMALL_OWNERS = {"Self", "Joint", "Spouse"}
 CONGRESS_SMALL_MIN_AMOUNT_USD = 1_001.00
@@ -152,6 +153,28 @@ CLUSTER_WINDOW_DAYS = 14                    # within this many days of each othe
 CLUSTER_MIN_AMOUNT_USD = 1_001.00           # the minimum that applies to a cluster member's buy
 PDT_EQUITY_THRESHOLD = 25000.00     # below this, no same-day buy->sell on a ticker
 MIN_CONFIDENCE_TO_TRADE = 7         # AI score threshold, enforced in code after the LLM responds
+# Score test (2026-12-03 to about SCORE_TEST_REVIEW, at the owner's request): Congress buys trade from score 6 so the
+# bot has Congress trades to measure, sized down at 6 and up at 8+; insiders and executive still need 7. The scoring
+# rubric itself is unchanged, so a 6 means the same thing it did before; only the pass mark and the size moved.
+MIN_CONFIDENCE_BY_FILER = {"congress": 6, "insider": MIN_CONFIDENCE_TO_TRADE, "executive": MIN_CONFIDENCE_TO_TRADE}
+# Size multiplier by AI score (highest floor first), applied to the evidence-based size of every sleeve and still
+# capped at MAX_NOTIONAL_PER_TRADE: a 6 buys half, a 7 the normal size, an 8+ one and a half times.
+SCORE_SIZE_MULTIPLIER = [(8, 1.5), (7, 1.0), (0, 0.5)]
+SCORE_TEST_START_VERSION = "2026-12-03.1"   # decisions and positions stamped with this rules version or later
+SCORE_TEST_REVIEW = "2027-01-21"            # planned read-out of `python -m src.score_test`
+
+
+def min_confidence(filer_type: Optional[str]) -> int:
+    """The AI score a buy needs to trade, by filer type."""
+    return MIN_CONFIDENCE_BY_FILER.get(filer_type or "congress", MIN_CONFIDENCE_TO_TRADE)
+
+
+def score_multiplier(score: Optional[int]) -> float:
+    """Size multiplier for an AI score; no score (a manual or legacy row) keeps the normal size."""
+    if score is None:
+        return 1.0
+    return next(m for floor, m in SCORE_SIZE_MULTIPLIER if score >= floor)
+
 MAX_DISCLOSURE_AGE_DAYS = 7         # older disclosures are logged but never traded (no backfill on first run)
 PENDING_SIGNAL_TTL_DAYS = 5         # approved buys waiting for an open market expire after this
 ALLOWED_ASSET_TYPES = {"Stock"}     # options, bonds, funds etc. are not mirrored
@@ -194,7 +217,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-02.1"  # $1,001-$15,000 buys by members/spouses ($50 size) + one-time Congress catch-up
+RULES_VERSION = "2026-12-03.1"  # score test: Congress passes at 6; size x0.5 at 6, x1.5 at 8+ (all sleeves)
+# Previous: "2026-12-02.1" $1,001-$15,000 buys by members/spouses ($50 size) + one-time Congress catch-up
 # Previous: "2026-11-27.1" filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
 
 # --- One-time Congress catch-up (2026-12-02) -----------------------------------------------
