@@ -47,6 +47,10 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "SCREEN_MODEL", "")
     # The fake broker fills at $200 against $100 fake closes, which would trip the circuit breaker in every test.
     monkeypatch.setattr(config, "BREAKER_MIN_INVESTED", float("inf"))
+    # Score-scaled sizing (2026-12-03) is tested in test_score_test.py; elsewhere sizes are the evidence-based ones.
+    monkeypatch.setattr(config, "SCORE_SIZE_MULTIPLIER", [(0, 1.0)])
+    from src import score_test
+    monkeypatch.setattr(score_test, "REPORT_PATH", tmp_path / "score_test.md")
     from src import sectors
     monkeypatch.setattr(sectors, "sector", lambda ticker: None)  # no SEC lookups in tests unless a test sets one  # single-model scoring unless a test turns the screen on
     broker.set_trading_client(None)

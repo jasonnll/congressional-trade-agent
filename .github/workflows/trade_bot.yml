@@ -50,4 +50,5 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ledger.db logs/trade_journal.md
+          git add reports/score_test.md 2>/dev/null || true
           git diff --staged --quiet || (git commit -m "auto: update database ledger and trade journal" && git push)

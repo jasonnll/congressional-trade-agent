@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, database as db, performance
+from src import broker, config, database as db, performance, score_test
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -499,6 +499,8 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
         size = steps[i]
     else:
         size = config.TIERS[tier]["notional"]
+    # Score test (2026-12-03): the AI score scales the evidence-based size (x0.5 at 6, x1 at 7, x1.5 at 8+).
+    size = round(size * config.score_multiplier(row.get("confidence_score")), 2)
     return min(size, config.MAX_NOTIONAL_PER_TRADE)
 
 
@@ -744,6 +746,10 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
         except Exception as e:  # tracking must never block trading
             logger.warning("Performance update failed: %s", e)
             log.append(f"- Performance not updated: {e}")
+        try:  # score test read-out (2026-12-03); a report, so it must never block trading
+            score_test.write(now)
+        except Exception as e:
+            logger.warning("Score test report not written: %s", e)
 
     log.append(f"- **AI usage this run**: {usage_line()}")
     generate_trade_journal(stats, log, now)

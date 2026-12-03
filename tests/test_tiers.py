@@ -163,9 +163,14 @@ def test_small_buy_with_committee_match_steps_up_and_cluster_is_never_small():
     assert position_size(cluster, "STANDARD") == 100
 
 
-def test_small_buy_still_needs_ai_score_of_7():
-    fb, row = run(congress_buy(uid="s6", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(6, False))
+def test_small_buy_still_needs_the_congress_pass_mark():
+    fb, row = run(congress_buy(uid="s5", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(5, False))
     assert row["execution_status"] == "REJECTED" and not fb.orders
+
+
+def test_congress_score_6_trades_during_the_score_test():
+    fb, row = run(congress_buy(uid="s6", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(6, False))
+    assert row["execution_status"] == "EXECUTED" and row["signal_tier"] == "STANDARD" and len(fb.orders) == 1
 
 
 def test_three_member_cluster_lowers_minimum_and_includes_non_targets():

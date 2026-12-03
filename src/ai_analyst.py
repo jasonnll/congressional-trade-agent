@@ -65,7 +65,7 @@ Each request is one disclosed BUY from one of three filer types. Return a recomm
 
 Rules for every filer type:
 1. EXCLUSIONS: Broad index ETFs, money market funds, and Treasury bills are not signals. Set `is_index_or_cash` to true and `should_trade` to false.
-2. THRESHOLD: `should_trade` is true only if confidence_score >= 7.
+2. THRESHOLD: `should_trade` is true only if confidence_score reaches the passing score for the filer type, given as "Passing Score" in each request (6 for CONGRESS, 7 for CORPORATE INSIDER and EXECUTIVE BRANCH). The passing score only decides yes or no: score every trade on the same scale with the same rules below whatever its passing score is, never nudging a score up or down to clear it.
 3. Keep the rationale to two sentences, naming the factors that moved the score.
 
 CONGRESS (STOCK Act periodic transaction reports, filed up to 45 days after the trade, amounts in ranges):
@@ -125,7 +125,8 @@ def _context(filing: Dict[str, Any]) -> Dict[str, Any]:
 def build_user_payload(filing: Dict[str, Any]) -> str:
     filer_type = filing.get("filer_type") or "congress"
     ctx = _context(filing)
-    lines = [f"Filer Type: {_FILER_LABELS.get(filer_type, filer_type)}"]
+    lines = [f"Filer Type: {_FILER_LABELS.get(filer_type, filer_type)}",
+             f"Passing Score: {config.min_confidence(filer_type)}"]
     if filing.get("watchlist_group"):
         who = ctx.get("watchlist_label") or filing["member_name"]
         lines.append(f"Watchlist: {filing['watchlist_group']} ({who})")
@@ -189,7 +190,7 @@ def enforce_rules(filing: Dict[str, Any], ev: TradeEvaluation) -> TradeEvaluatio
         and not ev.is_index_or_cash
         and filing["action"] == "BUY"
         and filing["ticker"].upper() not in config.INDEX_ETFS_AND_CASH
-        and score >= config.MIN_CONFIDENCE_TO_TRADE
+        and score >= config.min_confidence(filing.get("filer_type"))
     )
     return ev.model_copy(update={"should_trade": should, "confidence_score": score})
 
@@ -217,7 +218,7 @@ def evaluate_filing_signal(filing: Dict[str, Any], client: Optional[Any] = None)
         except AnalystUnavailable as e:  # the screen is a cost saver; if it's down, the main model decides
             logger.warning("Screening model unavailable, using %s directly: %s", config.ANTHROPIC_MODEL, e)
             screen = None
-        if screen is not None and screen.confidence_score < config.SCREEN_PASS_SCORE:
+        if screen is not None and screen.confidence_score < config.min_confidence(filing.get("filer_type")) - config.SCREEN_MARGIN:
             screen.rationale = f"[screened out by {screen_model}] {screen.rationale}"
             return enforce_rules(filing, screen)
     return enforce_rules(filing, _score(client, config.ANTHROPIC_MODEL, filing))

@@ -31,7 +31,7 @@ def main() -> None:
             results.append((row, None, None, None, f"error: {e}"[:120]))
             continue
         tier, note = assign_tier(row, ev.committee_match, ev.confidence_score) if ev.should_trade else (None, "")
-        scored = dict(row, committee_match=int(ev.committee_match))
+        scored = dict(row, committee_match=int(ev.committee_match), confidence_score=ev.confidence_score)
         size = position_size(scored, tier) if tier else None
         results.append((row, ev, tier, size, ev.rationale.replace("|", "/").replace("\n", " ")))
     results.sort(key=lambda r: (-(r[1].confidence_score if r[1] else -1), -_amount_low(r[0])))
