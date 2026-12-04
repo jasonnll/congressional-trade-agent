@@ -183,14 +183,31 @@ def _existing_buy(client: TradingClient, ticker: str, trade_uid: str, notional: 
                        filled_qty=float(order.filled_qty or 0), reason="recovered earlier order")
 
 
+# An order is done filling once it is filled, or once it stopped (e.g. a DAY order expired) after a partial fill.
+# Until then filled_qty is a moving number: reading it early recorded partial share counts (fixed 2026-12-04).
+FINAL_FILL_STATUSES = {"filled"} | DEAD_ORDER_STATUSES
+
+
+def _order_status(order: Any) -> str:
+    status = getattr(order, "status", None)
+    return str(getattr(status, "value", status) or "").lower()
+
+
+def fill_is_final(order: Any) -> bool:
+    return _order_status(order) in FINAL_FILL_STATUSES
+
+
 def get_filled_qty(order_id: str) -> float:
+    """Shares filled, or 0 while the order is still filling (a partial count must never be recorded)."""
     order = with_retry(lambda: get_trading_client().get_order_by_id(order_id), "order lookup")
-    return float(order.filled_qty or 0)
+    return float(order.filled_qty or 0) if fill_is_final(order) else 0.0
 
 
 def get_order_fill(order_id: str) -> Optional[Dict[str, Any]]:
-    """Average fill price, quantity and time, or None while the order has not filled."""
+    """Average fill price, quantity and time once the order is done filling; None while it is still filling."""
     order = with_retry(lambda: get_trading_client().get_order_by_id(order_id), "order lookup")
+    if not fill_is_final(order):
+        return None
     qty = float(order.filled_qty or 0)
     price = float(order.filled_avg_price or 0)
     if qty <= 0 or price <= 0:

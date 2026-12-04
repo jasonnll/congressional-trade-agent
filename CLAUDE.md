@@ -93,6 +93,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 
 ## Performance tracking (`src/performance.py`)
 - Runs at the end of every pipeline run that scores or trades (never blocks trading if it fails). Needs Alpaca keys; market data is the free IEX feed, split/dividend-adjusted daily closes.
+- Fills (price and share count) are recorded only once Alpaca reports the order done (`broker.FINAL_FILL_STATUSES`); until then the order is re-read each run (`fill_final` / `exit_fill_final`). Before 2026-12-04 a mid-fill read could store a partial share count; existing rows are re-read once and logged as *Fill corrected*.
 - Position returns use the broker's average fill price (entry and exit), never disclosure prices. Positions closed outside the bot (`MANUAL_CLOSE`) are priced from the daily close and flagged `exit_price_estimated`.
 - Benchmark = the same dollars in SPY over the same dates (entry fill day -> exit day or today). Win rate counts closed positions only.
 - `performance_snapshots` is rebuilt from daily closes every run, so missed runs don't distort the history.

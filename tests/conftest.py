@@ -124,7 +124,8 @@ class FakeBroker:
     fill_price = "200.00"
 
     def get_order_by_id(self, order_id):
-        return SimpleNamespace(filled_qty="0.5", filled_avg_price=self.fill_price, filled_at=None)
+        return SimpleNamespace(filled_qty="0.5", filled_avg_price=self.fill_price, filled_at=None,
+                               status=SimpleNamespace(value="filled"))
 
     def get_open_position(self, symbol):
         from alpaca.common.exceptions import APIError

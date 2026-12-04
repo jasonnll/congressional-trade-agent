@@ -147,6 +147,10 @@ MIGRATIONS = {
         "exit_qty": "REAL",
         "exit_filled_at": "TEXT",
         "exit_price_estimated": "INTEGER DEFAULT 0",  # 1 when closed outside the bot and priced from the daily close
+        # 1 once the entry / exit fill was read from an order Alpaca reports as finished. Before 2026-12-04 a fill
+        # could be read mid-fill and the partial share count stuck; rows at 0 are re-read once and corrected.
+        "fill_final": "INTEGER DEFAULT 0",
+        "exit_fill_final": "INTEGER DEFAULT 0",
         "realized_pnl": "REAL",
         "last_price": "REAL",
         "last_price_date": "TEXT",

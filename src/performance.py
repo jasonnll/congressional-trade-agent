@@ -129,22 +129,32 @@ def _day(ts: Optional[str]) -> Optional[str]:
 
 # --- 1. fills -------------------------------------------------------------------------
 
+def _note_correction(log: List[str], ticker: str, side: str, old: Optional[float], new: float) -> None:
+    if old and abs(old - new) > 1e-6:
+        log.append(f"  - *Fill corrected*: {ticker} {side} {new:g} shares (ledger had {old:g})")
+
+
 def reconcile_fills(log: List[str]) -> None:
     from src import broker
 
     for p in db.positions_with_filings():
         try:
-            if p["entry_price"] is None and p["entry_order_id"]:
+            # Read until the order is done filling (fill_final), so a mid-fill share count is corrected.
+            if p["entry_order_id"] and (p["entry_price"] is None or not p.get("fill_final")):
                 fill = broker.get_order_fill(p["entry_order_id"])
                 if fill:
+                    _note_correction(log, p["ticker"], "bought", p["filled_qty"], fill["qty"])
                     db.update_position(p["id"], entry_price=fill["price"], filled_qty=fill["qty"],
-                                       filled_at=fill["filled_at"] or p["opened_at"])
-            if (p["status"] == "CLOSED" and p["exit_price"] is None and p["exit_order_id"]
-                    and p["exit_order_id"] != "MANUAL_CLOSE"):
+                                       filled_at=fill["filled_at"] or p["filled_at"] or p["opened_at"],
+                                       fill_final=1)
+            if (p["status"] == "CLOSED" and p["exit_order_id"] and p["exit_order_id"] != "MANUAL_CLOSE"
+                    and (p["exit_price"] is None or not p.get("exit_fill_final"))):
                 fill = broker.get_order_fill(p["exit_order_id"])
                 if fill:
+                    _note_correction(log, p["ticker"], "sold", p["exit_qty"], fill["qty"])
                     db.update_position(p["id"], exit_price=fill["price"], exit_qty=fill["qty"],
-                                       exit_filled_at=fill["filled_at"] or p["closed_at"])
+                                       exit_filled_at=fill["filled_at"] or p["exit_filled_at"] or p["closed_at"],
+                                       exit_fill_final=1)
         except broker.BrokerUnavailable:
             raise
         except Exception as e:
