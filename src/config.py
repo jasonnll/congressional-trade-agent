@@ -84,7 +84,9 @@ MAX_SLEEVE_EXPOSURE = 5000.00       # USD open mirror capital per sleeve (sum of
 # own budget, so their fast, frequent filings can't use up the Congress sleeves' money (and each source gets a
 # clean scorecard). Set 2026-11-25: the existing positions (almost all insider buys) and the $5,000 budget became
 # the INSIDER sleeve; Congress starts fresh in STANDARD/HIGH. Reviewed weekly, separately from Congress.
-INSIDER_SLEEVE_EXPOSURE = 5000.00
+# Raised $5,000 -> $7,500 on 2026-12-04 (weekly budget review): beat same-dollar SPY since 11-25 and over 7 days,
+# 47 positions held 5+ trading days or closed, and the sleeve was full all week (95 exposure-cap deferrals, 7 rotations).
+INSIDER_SLEEVE_EXPOSURE = 7500.00
 # When a sleeve is full, an approved buy scored at least this high replaces the sleeve's weakest open position
 # (lower score; never one opened today, so no same-day round trip). Keeps the budget in the best-rated trades.
 ROTATION_MIN_SCORE = 8
