@@ -300,6 +300,10 @@
         <div id="review"></div>
       </section>
       <section class="card">
+        <h2>New &amp; outgoing members <span class="count" id="mcCount"></span></h2>
+        <div id="memberChanges"></div>
+      </section>
+      <section class="card">
         <h2>Watchlist <span class="count">public filings only</span></h2>
         <div id="watchlist"></div>
       </section>
@@ -779,12 +783,37 @@ function renderWatchlist(s) {
       <div class="muted" style="font-size:12px">Spouse and dependent-child trades from STOCK Act reports · ${sweep}</div></div>`;
 }
 
+function renderMemberChanges(mc) {
+  const box = $("memberChanges");
+  if (!mc || !mc.available) {
+    $("mcCount").textContent = "";
+    box.innerHTML = `<div class="empty">Member list not loaded yet</div>`;
+    return;
+  }
+  $("mcCount").textContent = `${mc.new.length} new · ${mc.outgoing.length} outgoing`;
+  const person = (r, when) => {
+    const trades = r.trades.map((t) => `<span class="tk" style="color:var(--${t.action === "BUY" ? "buy" : "sell"})" title="${esc(t.action)} ${esc(t.amount_range || "")} · traded ${esc(t.transaction_date)} · disclosed ${esc(t.disclosure_date)}">${esc(t.ticker || "?")}</span>`).join(" ");
+    const held = r.open_positions.map((p) => `<span class="tk">${esc(p.ticker)}</span>`).join(" ");
+    return `<div class="wl-person" style="flex-wrap:wrap">
+      <span>${r.party ? `<span class="party ${esc(r.party)}">${esc(r.party)}</span>` : ""}${esc(r.name)} <span class="muted">${esc(r.chamber || "")} ${esc(r.seat)}</span></span>
+      <span class="muted nowrap">${when}</span>
+      <span class="muted" style="flex-basis:100%;font-size:12px">${r.buys} buys · ${r.sells} sells filed${trades ? ` · ${trades}` : ""}${held ? ` · <b>open mirror positions:</b> ${held}` : ""}</span>
+    </div>`;
+  };
+  const group = (title, rows, empty, fn) => `<div class="wl-group"><h3>${title}</h3>${rows.map(fn).join("") || `<div class="empty">${empty}</div>`}</div>`;
+  box.innerHTML =
+    group(`New <span class="count">took office in the last ${mc.new_window_days} days</span>`, mc.new, "No new members", (r) => person(r, `since ${esc(r.since)}`)) +
+    group(`Outgoing <span class="count">left in the last ${mc.outgoing_window_days} days</span>`, mc.outgoing, "No departures", (r) => person(r, `last listed ${esc(r.last_seen || "?")}`)) +
+    `<div class="muted" style="font-size:12px">Departed members stop filing trade reports, so a position mirrored from one usually sells at the end of its holding period.</div>`;
+}
+
 function renderSide() {
   const s = state.summary, g = s.guardrails;
   $("members").innerHTML = barRows(s.stats.by_member, (m) =>
     `${m.filer_type && m.filer_type !== "congress" ? typeBadge(m.filer_type) : ""}${m.party ? `<span class="party ${esc(m.party)}">${esc(m.party)}</span>` : ""}${esc(m.member_name)}`);
   renderHealth(s);
   renderWatchlist(s);
+  renderMemberChanges(s.member_changes);
   $("clusterCard").hidden = !s.sources.insider;
   $("clusters").innerHTML = (s.clusters || []).map((c) => {
     const mix = c.seniority_mix || {};

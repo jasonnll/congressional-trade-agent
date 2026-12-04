@@ -237,6 +237,9 @@ SENATE_POLL_PER_RUN_ANONYMOUS = 25
 # Members who leave Congress (election, resignation) keep being monitored this long after they drop off the
 # current-member list, so late filings and sales of positions we mirror from them are still caught.
 OUTGOING_MEMBER_MONITOR_DAYS = 90
+# Reporting only (src/member_changes.py, never a trading rule): members whose current stint in their chamber
+# began within this many days are listed as new on the dashboard and in the journal.
+NEW_MEMBER_WINDOW_DAYS = 90
 
 # --- Portfolio risk limits ------------------------------------------------------------------
 # No sector may hold more than this share of the total budget (sum of SLEEVE_CAPS), across all sleeves.

@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 
 from src import config, database as db
 from src.manual_filings import manual_transcription
+from src.member_changes import member_changes
 
 
 def build_summary(clusters: List[Dict[str, Any]], account: Dict[str, Any], view_only: bool) -> Dict[str, Any]:
@@ -32,6 +33,7 @@ def build_summary(clusters: List[Dict[str, Any]], account: Dict[str, Any], view_
         "mirror_all_members": config.CONGRESS_MIRROR_ALL_MEMBERS,
         "tracefour_key": bool(config.TRACEFOUR_API_KEY),
         "congress_family_sweep_at": db.get_meta("congress_full_poll_at"),
+        "member_changes": member_changes(),
         "open_positions": len(open_positions),
         "open_exposure": db.get_open_exposure(),
         "sleeve_exposure": {k: db.get_open_exposure(k) for k in config.TIERS},

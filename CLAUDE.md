@@ -55,6 +55,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 - Every current senator is polled from Tracefour (`ingestion.poll_senate`): all of them each run with `TRACEFOUR_API_KEY`, otherwise `SENATE_POLL_PER_RUN_ANONYMOUS` per run in rotation. Senators who left within `OUTGOING_MEMBER_MONITOR_DAYS` (90) stay on the roster (`meta.senate_roster`).
 - House members come from every PTR in the Clerk index; `house_clerk.remember_members` keeps departed members in `meta.member_history` for 90 days so their later filings keep the same slug.
 - Member lists, leaders and committee assignments refresh daily from unitedstates/congress-legislators and Tracefour, so the January 2027 changeover needs no code change.
+- New and outgoing members (`src/member_changes.py`, reporting only): members whose current chamber stint (`legislators_v2` field `since`, `house_clerk.chamber_since`) began within `NEW_MEMBER_WINDOW_DAYS` (90), and members in `meta.member_history` no longer on the current list, with the trades they filed since and open positions mirrored from them. Shown in the dashboard card "New & outgoing members" (`summary.member_changes`) and as a `**Member changes**` journal line when there is anything to report. Changes no trading rule.
 
 ## Backtest
 - `python -m src.backtest` (or the "Backtest" GitHub workflow) replays every Congress buy in the ledger through the deterministic rules and writes `reports/backtest.md` / `.json`. It cannot replay the AI score or committee match.

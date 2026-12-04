@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, database as db, performance, score_test
+from src import broker, config, database as db, member_changes, performance, score_test
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -750,6 +750,12 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
             score_test.write(now)
         except Exception as e:
             logger.warning("Score test report not written: %s", e)
+    try:  # new and outgoing members (reporting only, never blocks a run)
+        line = member_changes.journal_line(member_changes.member_changes(today))
+        if line:
+            log.append(line)
+    except Exception as e:
+        logger.warning("Member changes not reported: %s", e)
 
     log.append(f"- **AI usage this run**: {usage_line()}")
     generate_trade_journal(stats, log, now)

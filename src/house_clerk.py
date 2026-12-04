@@ -216,6 +216,21 @@ def slugify(*parts: str) -> str:
     return text.strip("-")
 
 
+def chamber_since(terms: List[Dict[str, Any]]) -> Optional[str]:
+    """Start date of the member's latest consecutive terms in their current chamber (YYYY-MM-DD).
+
+    A House member who moves to the Senate counts as new to the Senate on the day the Senate term starts.
+    """
+    if not terms:
+        return None
+    kind, since = terms[-1].get("type"), terms[-1].get("start")
+    for term in reversed(terms[:-1]):
+        if term.get("type") != kind:
+            break
+        since = term.get("start") or since
+    return since
+
+
 def load_legislators() -> Dict[str, Dict[str, Any]]:
     """{"house:HI01": {...}, "senate:RI:whitehouse": {...}}, refreshed at most daily, cached in the ledger."""
     cached = db.get_meta("legislators_v2")
@@ -236,7 +251,8 @@ def load_legislators() -> Dict[str, Dict[str, Any]]:
         entry = {"slug": slugify(first, name["last"]), "last": slugify(name["last"]),
                  "name": name.get("official_full") or f"{first} {name['last']}",
                  "party": PARTY.get(term.get("party"), term.get("party")), "state": term["state"],
-                 "district": term.get("district"), "chamber": "House" if term["type"] == "rep" else "Senate"}
+                 "district": term.get("district"), "chamber": "House" if term["type"] == "rep" else "Senate",
+                 "since": chamber_since(leg["terms"])}
         if term["type"] == "rep":
             members[f"house:{term['state']}{int(term.get('district') or 0):02d}"] = entry
         else:
