@@ -1128,3 +1128,30 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 14,184 in / 2,217 out tokens; claude-sonnet-5-5: 5 calls, 11,816 in / 1,409 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-04 13:17:40 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5237 (new: 20, stale: 0, sells: 0, skipped: 12, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 8
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+- **EVALUATED**: JBS (Batista Joesley Mendonca) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FUN (JAFFER REHAN) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FBDT (BASOLIS ELBERT G JR) | Score: 6 | Should Trade: False
+- **EVALUATED**: CGON (Kuan Arthur) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FIVN (Ramakrishna Sudhakar) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ABTC (Busch Richard) | Score: 6 | Should Trade: False
+- **EVALUATED**: LEE (Hoffmann David Henry) | Score: 5 | Should Trade: False
+- **EVALUATED**: ADEA (MOLONEY DANIEL M) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2122 of 2160 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $5,000 open; P&L $+1.34 (+0.89%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **Performance (Insiders & executive)**: 59 positions, $5,000 / $5,000 open; P&L $+265.12 (+4.28%) vs SPY $+107.20 (+1.73%); closed win rate 58%
+- **AI usage this run**: claude-haiku-5-5: 8 calls, 18,906 in / 2,816 out tokens; claude-sonnet-5-5: 7 calls, 16,542 in / 1,845 out tokens
+
+---
