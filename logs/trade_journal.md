@@ -1240,3 +1240,29 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-04 22:17:39 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5269 (new: 18, stale: 0, sells: 1, skipped: 11, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+- *Insider sale noted, position kept*: BETA (Slattery John S.); insider sales carry no signal, the position rides to its holding period
+- **EVALUATED**: XRN (Fitzgerald Charles) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: HSIC (DANIEL WILLIAM K) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PNNT (PENN ARTHUR H) | Score: 5 | Should Trade: False
+- **EVALUATED**: PFLT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NBBK (CAMPANELLI JOSEPH P) | Score: 6 | Should Trade: False
+- **EVALUATED**: ECVT (Althoff Donald L.) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2153 of 2192 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $5,000 open; P&L $-4.41 (-2.94%) vs SPY $-2.22 (-1.48%); closed win rate –%
+- **Performance (Insiders & executive)**: 61 positions, $4,950 / $5,000 open; P&L $+153.36 (+2.38%) vs SPY $+32.14 (+0.50%); closed win rate 60%
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,160 in / 2,031 out tokens; claude-sonnet-5-5: 5 calls, 11,793 in / 1,136 out tokens
+
+---
