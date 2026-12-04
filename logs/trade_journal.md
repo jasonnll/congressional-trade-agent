@@ -1155,3 +1155,50 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 8 calls, 18,906 in / 2,816 out tokens; claude-sonnet-5-5: 7 calls, 16,542 in / 1,845 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-04 15:17:41 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5247 (new: 10, stale: 0, sells: 7, skipped: 0, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 2
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-03.1
+- **EVALUATED**: PEP (Harriet M. Hageman) | Score: 4 | Should Trade: False
+- **EVALUATED**: PEP (Harriet M. Hageman) | Score: 4 | Should Trade: False
+- **EVALUATED**: LLY (Harriet M. Hageman) | Score: 4 | Should Trade: False
+  - *Buy skipped*: FUN (JAFFER REHAN): INSIDER sleeve already holds it
+- **EXIT (ROTATED_OUT)**: HOS (score 7) to make room for CGON (score 8) in the INSIDER sleeve
+- **EXIT (ROTATED_OUT)**: KYN (score 7) to make room for CGON (score 8) in the INSIDER sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on CGON (Kuan Arthur), hold up to 180d
+- **EXIT (ROTATED_OUT)**: TMS (score 7) to make room for URSB (score 8) in the INSIDER sleeve
+  - *Buy skipped*: URSB (URSB not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LRN (Haggart Dylan G.), hold up to 180d
+  - *Buy deferred* (INSIDER sleeve): JBS (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): ABTC (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NAT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): LAB (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): KRT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): NLY (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BKD (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy skipped*: FIVN (Ramakrishna Sudhakar): INSIDER sleeve already holds it
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BPRN (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): INR (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PFLT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): PNNT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): YUMC (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): FCPT (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): FLNC (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): GPRE (exposure cap: $4950.00 open + $100.00 > $5000.00)
+  - *Buy deferred* (INSIDER sleeve): BANC (exposure cap: $4950.00 open + $100.00 > $5000.00)
+- Price since trade updated for 2132 of 2170 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $5,000 open; P&L $-1.78 (-1.19%) vs SPY $-1.54 (-1.03%); closed win rate –%
+- **Performance (Insiders & executive)**: 61 positions, $4,950 / $5,000 open; P&L $+156.19 (+2.42%) vs SPY $+54.98 (+0.85%); closed win rate 60%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,586 in / 1,314 out tokens; claude-sonnet-5-5: 3 calls, 7,586 in / 563 out tokens
+
+---
