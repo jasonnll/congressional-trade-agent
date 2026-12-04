@@ -1,609 +1,796 @@
 {
- "generated_at": "2026-11-26T03:45:59.827985+00:00",
- "rules_version": "2026-11-25.2",
- "congress_buys_in_ledger": 2567,
- "tickers_priced": 591,
+ "generated_at": "2026-12-04T22:46:40.861863+00:00",
+ "rules_version": "2026-12-03.1",
+ "congress_buys_in_ledger": 3450,
+ "tickers_priced": 762,
  "period": [
-  "2014-01-24",
-  "2026-11-23"
+  "2013-04-29",
+  "2026-12-03"
  ],
  "scenarios": {
   "Current rules (sized, rule-based holds)": {
-   "trades": 272,
-   "open": 12,
-   "avg_return_pct": 10.41,
-   "avg_spy_pct": 9.4,
-   "avg_excess_pct": 1.01,
-   "median_excess_pct": -0.66,
-   "win_rate_pct": 71,
-   "beat_spy_pct": 46,
-   "sized_return_pct": 11.38,
-   "sized_spy_pct": 10.08,
-   "member_sale_exits": 2,
+   "trades": 805,
+   "open": 27,
+   "avg_return_pct": 12.26,
+   "avg_spy_pct": 9.66,
+   "avg_excess_pct": 2.6,
+   "median_excess_pct": 0.0,
+   "win_rate_pct": 72,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 13.73,
+   "sized_spy_pct": 10.65,
+   "member_sale_exits": 5,
    "excess_ci95_pct": [
-    -1.63,
-    3.54
+    1.06,
+    4.08
    ],
-   "candidates": 276
+   "candidates": 848
   },
   "Every Congress stock buy, 90-day hold": {
-   "trades": 2485,
-   "open": 424,
-   "avg_return_pct": 5.07,
-   "avg_spy_pct": 3.87,
-   "avg_excess_pct": 1.2,
-   "median_excess_pct": 0.05,
-   "win_rate_pct": 63,
+   "trades": 3290,
+   "open": 449,
+   "avg_return_pct": 5.54,
+   "avg_spy_pct": 4.4,
+   "avg_excess_pct": 1.14,
+   "median_excess_pct": 0.04,
+   "win_rate_pct": 64,
    "beat_spy_pct": 50,
-   "sized_return_pct": 5.07,
-   "sized_spy_pct": 3.87,
-   "member_sale_exits": 17,
+   "sized_return_pct": 5.54,
+   "sized_spy_pct": 4.4,
+   "member_sale_exits": 30,
    "excess_ci95_pct": [
-    0.59,
-    1.81
-   ],
-   "candidates": 2564
-  },
-  "Hold 30 days (current entry rules)": {
-   "trades": 272,
-   "open": 1,
-   "avg_return_pct": 5.67,
-   "avg_spy_pct": 3.61,
-   "avg_excess_pct": 2.06,
-   "median_excess_pct": 2.01,
-   "win_rate_pct": 73,
-   "beat_spy_pct": 59,
-   "sized_return_pct": 5.67,
-   "sized_spy_pct": 3.61,
-   "member_sale_exits": 1,
-   "excess_ci95_pct": [
-    0.86,
-    3.28
-   ],
-   "candidates": 276
-  },
-  "Hold 60 days (current entry rules)": {
-   "trades": 272,
-   "open": 8,
-   "avg_return_pct": 1.74,
-   "avg_spy_pct": 1.39,
-   "avg_excess_pct": 0.35,
-   "median_excess_pct": 0.06,
-   "win_rate_pct": 56,
-   "beat_spy_pct": 51,
-   "sized_return_pct": 1.74,
-   "sized_spy_pct": 1.39,
-   "member_sale_exits": 1,
-   "excess_ci95_pct": [
-    -1.13,
-    1.75
-   ],
-   "candidates": 276
-  },
-  "Hold 90 days (current entry rules)": {
-   "trades": 272,
-   "open": 10,
-   "avg_return_pct": 5.44,
-   "avg_spy_pct": 5.32,
-   "avg_excess_pct": 0.12,
-   "median_excess_pct": -0.56,
-   "win_rate_pct": 68,
-   "beat_spy_pct": 45,
-   "sized_return_pct": 5.44,
-   "sized_spy_pct": 5.32,
-   "member_sale_exits": 1,
-   "excess_ci95_pct": [
-    -1.64,
-    1.81
-   ],
-   "candidates": 276
-  },
-  "Hold 180 days (current entry rules)": {
-   "trades": 272,
-   "open": 12,
-   "avg_return_pct": 16.23,
-   "avg_spy_pct": 13.2,
-   "avg_excess_pct": 3.03,
-   "median_excess_pct": -1.89,
-   "win_rate_pct": 76,
-   "beat_spy_pct": 46,
-   "sized_return_pct": 16.23,
-   "sized_spy_pct": 13.2,
-   "member_sale_exits": 2,
-   "excess_ci95_pct": [
-    -0.5,
-    6.34
-   ],
-   "candidates": 276
-  },
-  "Hold 180 days, ignore member sales": {
-   "trades": 272,
-   "open": 12,
-   "avg_return_pct": 16.22,
-   "avg_spy_pct": 13.22,
-   "avg_excess_pct": 3.0,
-   "median_excess_pct": -1.89,
-   "win_rate_pct": 76,
-   "beat_spy_pct": 46,
-   "sized_return_pct": 16.22,
-   "sized_spy_pct": 13.22,
-   "member_sale_exits": 0,
-   "excess_ci95_pct": [
-    -0.53,
-    6.29
-   ],
-   "candidates": 276
-  },
-  "Leaders & committee chairs only": {
-   "trades": 17,
-   "open": 5,
-   "avg_return_pct": 14.44,
-   "avg_spy_pct": 8.84,
-   "avg_excess_pct": 5.6,
-   "median_excess_pct": 4.16,
-   "win_rate_pct": 65,
-   "beat_spy_pct": 59,
-   "sized_return_pct": 14.44,
-   "sized_spy_pct": 8.84,
-   "member_sale_exits": 0,
-   "excess_ci95_pct": [
-    -3.44,
-    14.63
-   ],
-   "candidates": 18
-  },
-  "Rank-and-file members only": {
-   "trades": 255,
-   "open": 6,
-   "avg_return_pct": 5.34,
-   "avg_spy_pct": 5.47,
-   "avg_excess_pct": -0.13,
-   "median_excess_pct": -0.74,
-   "win_rate_pct": 67,
-   "beat_spy_pct": 44,
-   "sized_return_pct": 5.34,
-   "sized_spy_pct": 5.47,
-   "member_sale_exits": 1,
-   "excess_ci95_pct": [
-    -2.02,
+    0.58,
     1.73
    ],
-   "candidates": 258
+   "candidates": 3447
+  },
+  "Hold 30 days (current entry rules)": {
+   "trades": 805,
+   "open": 3,
+   "avg_return_pct": 4.43,
+   "avg_spy_pct": 4.25,
+   "avg_excess_pct": 0.18,
+   "median_excess_pct": -0.26,
+   "win_rate_pct": 66,
+   "beat_spy_pct": 49,
+   "sized_return_pct": 4.43,
+   "sized_spy_pct": 4.25,
+   "member_sale_exits": 2,
+   "excess_ci95_pct": [
+    -0.52,
+    0.94
+   ],
+   "candidates": 848
+  },
+  "Hold 60 days (current entry rules)": {
+   "trades": 805,
+   "open": 20,
+   "avg_return_pct": 1.32,
+   "avg_spy_pct": 1.7,
+   "avg_excess_pct": -0.39,
+   "median_excess_pct": -0.73,
+   "win_rate_pct": 53,
+   "beat_spy_pct": 46,
+   "sized_return_pct": 1.32,
+   "sized_spy_pct": 1.7,
+   "member_sale_exits": 3,
+   "excess_ci95_pct": [
+    -1.36,
+    0.5
+   ],
+   "candidates": 848
+  },
+  "Hold 90 days (current entry rules)": {
+   "trades": 805,
+   "open": 22,
+   "avg_return_pct": 6.39,
+   "avg_spy_pct": 5.57,
+   "avg_excess_pct": 0.82,
+   "median_excess_pct": -0.36,
+   "win_rate_pct": 67,
+   "beat_spy_pct": 48,
+   "sized_return_pct": 6.39,
+   "sized_spy_pct": 5.57,
+   "member_sale_exits": 4,
+   "excess_ci95_pct": [
+    -0.42,
+    2.0
+   ],
+   "candidates": 848
+  },
+  "Hold 180 days (current entry rules)": {
+   "trades": 805,
+   "open": 35,
+   "avg_return_pct": 18.03,
+   "avg_spy_pct": 13.6,
+   "avg_excess_pct": 4.43,
+   "median_excess_pct": 0.0,
+   "win_rate_pct": 77,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 18.03,
+   "sized_spy_pct": 13.6,
+   "member_sale_exits": 11,
+   "excess_ci95_pct": [
+    2.45,
+    6.41
+   ],
+   "candidates": 848
+  },
+  "Hold 180 days, ignore member sales": {
+   "trades": 805,
+   "open": 35,
+   "avg_return_pct": 18.08,
+   "avg_spy_pct": 13.66,
+   "avg_excess_pct": 4.43,
+   "median_excess_pct": 0.0,
+   "win_rate_pct": 77,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 18.08,
+   "sized_spy_pct": 13.66,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    2.43,
+    6.38
+   ],
+   "candidates": 848
+  },
+  "Leaders & committee chairs only": {
+   "trades": 22,
+   "open": 5,
+   "avg_return_pct": 18.11,
+   "avg_spy_pct": 10.38,
+   "avg_excess_pct": 7.73,
+   "median_excess_pct": 4.09,
+   "win_rate_pct": 73,
+   "beat_spy_pct": 68,
+   "sized_return_pct": 18.11,
+   "sized_spy_pct": 10.38,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    0.73,
+    15.08
+   ],
+   "candidates": 23
+  },
+  "Rank-and-file members only": {
+   "trades": 783,
+   "open": 18,
+   "avg_return_pct": 6.36,
+   "avg_spy_pct": 5.62,
+   "avg_excess_pct": 0.75,
+   "median_excess_pct": -0.55,
+   "win_rate_pct": 67,
+   "beat_spy_pct": 48,
+   "sized_return_pct": 6.36,
+   "sized_spy_pct": 5.62,
+   "member_sale_exits": 4,
+   "excess_ci95_pct": [
+    -0.46,
+    2.0
+   ],
+   "candidates": 825
   },
   "Batch-filing buys only (what the filter removes)": {
-   "trades": 47,
+   "trades": 84,
    "open": 33,
-   "avg_return_pct": 1.91,
-   "avg_spy_pct": -0.48,
-   "avg_excess_pct": 2.39,
-   "median_excess_pct": 2.66,
-   "win_rate_pct": 64,
-   "beat_spy_pct": 62,
-   "sized_return_pct": 1.91,
-   "sized_spy_pct": -0.48,
-   "member_sale_exits": 0,
+   "avg_return_pct": 1.82,
+   "avg_spy_pct": 2.42,
+   "avg_excess_pct": -0.6,
+   "median_excess_pct": 0.12,
+   "win_rate_pct": 58,
+   "beat_spy_pct": 51,
+   "sized_return_pct": 1.82,
+   "sized_spy_pct": 2.42,
+   "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -0.54,
-    5.14
+    -3.31,
+    1.97
    ],
-   "candidates": 49
+   "candidates": 91
   },
   "$15k-$50k disclosed": {
-   "trades": 131,
-   "open": 7,
-   "avg_return_pct": 6.35,
-   "avg_spy_pct": 5.39,
-   "avg_excess_pct": 0.96,
-   "median_excess_pct": -0.57,
-   "win_rate_pct": 70,
-   "beat_spy_pct": 43,
-   "sized_return_pct": 6.35,
-   "sized_spy_pct": 5.39,
-   "member_sale_exits": 1,
+   "trades": 439,
+   "open": 19,
+   "avg_return_pct": 6.75,
+   "avg_spy_pct": 5.43,
+   "avg_excess_pct": 1.31,
+   "median_excess_pct": -0.21,
+   "win_rate_pct": 69,
+   "beat_spy_pct": 48,
+   "sized_return_pct": 6.75,
+   "sized_spy_pct": 5.43,
+   "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -1.1,
-    2.98
+    -0.31,
+    3.0
    ],
-   "candidates": 134
+   "candidates": 462
   },
   "$50k-$250k disclosed": {
-   "trades": 101,
+   "trades": 300,
    "open": 3,
-   "avg_return_pct": 4.78,
-   "avg_spy_pct": 5.81,
-   "avg_excess_pct": -1.03,
-   "median_excess_pct": -0.36,
-   "win_rate_pct": 69,
-   "beat_spy_pct": 47,
-   "sized_return_pct": 4.78,
-   "sized_spy_pct": 5.81,
-   "member_sale_exits": 0,
+   "avg_return_pct": 6.77,
+   "avg_spy_pct": 6.42,
+   "avg_excess_pct": 0.36,
+   "median_excess_pct": 0.13,
+   "win_rate_pct": 67,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 6.77,
+   "sized_spy_pct": 6.42,
+   "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -3.79,
-    1.78
+    -1.47,
+    2.19
    ],
-   "candidates": 102
+   "candidates": 319
   },
   "$250k+ disclosed": {
-   "trades": 40,
+   "trades": 66,
    "open": 0,
-   "avg_return_pct": 4.12,
-   "avg_spy_pct": 3.85,
-   "avg_excess_pct": 0.27,
-   "median_excess_pct": -0.7,
-   "win_rate_pct": 58,
-   "beat_spy_pct": 50,
-   "sized_return_pct": 4.12,
-   "sized_spy_pct": 3.85,
+   "avg_return_pct": 2.31,
+   "avg_spy_pct": 2.62,
+   "avg_excess_pct": -0.31,
+   "median_excess_pct": -2.45,
+   "win_rate_pct": 52,
+   "beat_spy_pct": 42,
+   "sized_return_pct": 2.31,
+   "sized_spy_pct": 2.62,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -5.71,
-    7.22
+    -4.98,
+    4.69
    ],
-   "candidates": 40
+   "candidates": 67
   },
   "Filed within 15 days": {
-   "trades": 172,
+   "trades": 314,
    "open": 3,
-   "avg_return_pct": 6.39,
-   "avg_spy_pct": 5.38,
-   "avg_excess_pct": 1.02,
-   "median_excess_pct": -0.74,
-   "win_rate_pct": 72,
-   "beat_spy_pct": 44,
-   "sized_return_pct": 6.39,
-   "sized_spy_pct": 5.38,
+   "avg_return_pct": 6.9,
+   "avg_spy_pct": 5.83,
+   "avg_excess_pct": 1.07,
+   "median_excess_pct": -0.56,
+   "win_rate_pct": 69,
+   "beat_spy_pct": 47,
+   "sized_return_pct": 6.9,
+   "sized_spy_pct": 5.83,
    "member_sale_exits": 1,
    "excess_ci95_pct": [
-    -0.9,
-    2.8
+    -0.49,
+    2.67
    ],
-   "candidates": 174
+   "candidates": 332
   },
   "Filed 16-30 days after trade": {
-   "trades": 260,
-   "open": 10,
-   "avg_return_pct": 6.66,
-   "avg_spy_pct": 5.33,
-   "avg_excess_pct": 1.33,
-   "median_excess_pct": 0.12,
+   "trades": 380,
+   "open": 12,
+   "avg_return_pct": 7.11,
+   "avg_spy_pct": 5.87,
+   "avg_excess_pct": 1.24,
+   "median_excess_pct": 0.31,
    "win_rate_pct": 68,
    "beat_spy_pct": 52,
-   "sized_return_pct": 6.66,
-   "sized_spy_pct": 5.33,
-   "member_sale_exits": 0,
+   "sized_return_pct": 7.11,
+   "sized_spy_pct": 5.87,
+   "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -0.7,
-    3.49
+    -0.59,
+    3.09
    ],
-   "candidates": 268
+   "candidates": 395
   },
   "Filed 31+ days after trade": {
-   "trades": 133,
+   "trades": 194,
    "open": 13,
-   "avg_return_pct": 2.94,
-   "avg_spy_pct": 3.94,
-   "avg_excess_pct": -0.99,
+   "avg_return_pct": 3.07,
+   "avg_spy_pct": 4.57,
+   "avg_excess_pct": -1.5,
    "median_excess_pct": -2.48,
-   "win_rate_pct": 56,
-   "beat_spy_pct": 44,
-   "sized_return_pct": 2.94,
-   "sized_spy_pct": 3.94,
-   "member_sale_exits": 1,
+   "win_rate_pct": 58,
+   "beat_spy_pct": 39,
+   "sized_return_pct": 3.07,
+   "sized_spy_pct": 4.57,
+   "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -3.71,
-    1.75
+    -4.11,
+    1.25
    ],
-   "candidates": 144
+   "candidates": 210
   }
  },
  "by_member": {
-  "Charles Patrick Roberts": {
-   "trades": 54,
+  "Ashley Brooke Moody": {
+   "trades": 14,
    "open": 0,
-   "avg_return_pct": 11.3,
-   "avg_spy_pct": 10.64,
-   "avg_excess_pct": 0.66,
-   "median_excess_pct": -2.22,
+   "avg_return_pct": 21.66,
+   "avg_spy_pct": 12.69,
+   "avg_excess_pct": 8.98,
+   "median_excess_pct": 2.49,
+   "win_rate_pct": 64,
+   "beat_spy_pct": 57,
+   "sized_return_pct": 21.66,
+   "sized_spy_pct": 12.69,
+   "member_sale_exits": 1,
+   "excess_ci95_pct": [
+    -4.3,
+    24.0
+   ]
+  },
+  "Charles Patrick Roberts": {
+   "trades": 98,
+   "open": 0,
+   "avg_return_pct": 10.63,
+   "avg_spy_pct": 9.1,
+   "avg_excess_pct": 1.52,
+   "median_excess_pct": -1.51,
    "win_rate_pct": 69,
-   "beat_spy_pct": 39,
-   "sized_return_pct": 11.3,
-   "sized_spy_pct": 10.64,
+   "beat_spy_pct": 42,
+   "sized_return_pct": 10.63,
+   "sized_spy_pct": 9.1,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -3.98,
-    5.81
+    -1.46,
+    4.83
+   ]
+  },
+  "James Mountain Inhofe": {
+   "trades": 66,
+   "open": 2,
+   "avg_return_pct": 19.12,
+   "avg_spy_pct": 13.32,
+   "avg_excess_pct": 5.8,
+   "median_excess_pct": 2.41,
+   "win_rate_pct": 86,
+   "beat_spy_pct": 59,
+   "sized_return_pct": 19.12,
+   "sized_spy_pct": 13.32,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    0.17,
+    11.58
+   ]
+  },
+  "John Hoeven": {
+   "trades": 110,
+   "open": 0,
+   "avg_return_pct": 26.18,
+   "avg_spy_pct": 18.79,
+   "avg_excess_pct": 7.39,
+   "median_excess_pct": 2.3,
+   "win_rate_pct": 85,
+   "beat_spy_pct": 53,
+   "sized_return_pct": 26.18,
+   "sized_spy_pct": 18.79,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    2.67,
+    12.58
    ]
   },
   "John Wright Hickenlooper": {
-   "trades": 17,
+   "trades": 26,
    "open": 0,
-   "avg_return_pct": -12.66,
-   "avg_spy_pct": 10.65,
-   "avg_excess_pct": -23.31,
-   "median_excess_pct": -16.88,
-   "win_rate_pct": 29,
-   "beat_spy_pct": 24,
-   "sized_return_pct": -12.66,
-   "sized_spy_pct": 10.65,
+   "avg_return_pct": -9.45,
+   "avg_spy_pct": 9.22,
+   "avg_excess_pct": -18.67,
+   "median_excess_pct": -15.83,
+   "win_rate_pct": 35,
+   "beat_spy_pct": 27,
+   "sized_return_pct": -9.45,
+   "sized_spy_pct": 9.22,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -36.1,
-    -10.2
+    -29.03,
+    -8.56
+   ]
+  },
+  "Kelly Loeffler": {
+   "trades": 28,
+   "open": 0,
+   "avg_return_pct": 19.92,
+   "avg_spy_pct": 17.25,
+   "avg_excess_pct": 2.67,
+   "median_excess_pct": 1.37,
+   "win_rate_pct": 89,
+   "beat_spy_pct": 54,
+   "sized_return_pct": 19.92,
+   "sized_spy_pct": 17.25,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -3.73,
+    9.06
    ]
   },
   "Marjorie Taylor Greene": {
-   "trades": 12,
+   "trades": 13,
    "open": 0,
-   "avg_return_pct": 1.53,
-   "avg_spy_pct": 3.32,
-   "avg_excess_pct": -1.79,
-   "median_excess_pct": -0.14,
-   "win_rate_pct": 67,
-   "beat_spy_pct": 42,
-   "sized_return_pct": 1.53,
-   "sized_spy_pct": 3.32,
+   "avg_return_pct": 2.51,
+   "avg_spy_pct": 3.45,
+   "avg_excess_pct": -0.94,
+   "median_excess_pct": -0.02,
+   "win_rate_pct": 69,
+   "beat_spy_pct": 46,
+   "sized_return_pct": 2.51,
+   "sized_spy_pct": 3.45,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -7.83,
-    4.24
+    -7.12,
+    4.65
+   ]
+  },
+  "Markwayne Mullin": {
+   "trades": 65,
+   "open": 0,
+   "avg_return_pct": 4.85,
+   "avg_spy_pct": 5.13,
+   "avg_excess_pct": -0.29,
+   "median_excess_pct": -1.87,
+   "win_rate_pct": 55,
+   "beat_spy_pct": 42,
+   "sized_return_pct": 4.85,
+   "sized_spy_pct": 5.13,
+   "member_sale_exits": 1,
+   "excess_ci95_pct": [
+    -5.15,
+    4.49
+   ]
+  },
+  "Michael McCaul": {
+   "trades": 10,
+   "open": 0,
+   "avg_return_pct": 3.29,
+   "avg_spy_pct": 4.12,
+   "avg_excess_pct": -0.83,
+   "median_excess_pct": -5.38,
+   "win_rate_pct": 50,
+   "beat_spy_pct": 20,
+   "sized_return_pct": 3.29,
+   "sized_spy_pct": 4.12,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -7.91,
+    9.13
    ]
   },
   "Michael T. McCaul": {
-   "trades": 17,
+   "trades": 64,
    "open": 1,
-   "avg_return_pct": 3.61,
-   "avg_spy_pct": 7.25,
-   "avg_excess_pct": -3.64,
-   "median_excess_pct": -3.81,
-   "win_rate_pct": 59,
-   "beat_spy_pct": 35,
-   "sized_return_pct": 3.61,
-   "sized_spy_pct": 7.25,
-   "member_sale_exits": 2,
+   "avg_return_pct": 6.15,
+   "avg_spy_pct": 6.35,
+   "avg_excess_pct": -0.2,
+   "median_excess_pct": -2.69,
+   "win_rate_pct": 61,
+   "beat_spy_pct": 47,
+   "sized_return_pct": 6.15,
+   "sized_spy_pct": 6.35,
+   "member_sale_exits": 3,
    "excess_ci95_pct": [
-    -10.84,
-    3.44
+    -4.7,
+    4.51
    ]
   },
   "Nancy Pelosi": {
-   "trades": 37,
-   "open": 1,
-   "avg_return_pct": 12.21,
-   "avg_spy_pct": 7.79,
-   "avg_excess_pct": 4.42,
-   "median_excess_pct": 2.23,
-   "win_rate_pct": 73,
-   "beat_spy_pct": 54,
-   "sized_return_pct": 12.21,
-   "sized_spy_pct": 7.79,
+   "trades": 52,
+   "open": 3,
+   "avg_return_pct": 11.99,
+   "avg_spy_pct": 5.42,
+   "avg_excess_pct": 6.57,
+   "median_excess_pct": 3.17,
+   "win_rate_pct": 63,
+   "beat_spy_pct": 60,
+   "sized_return_pct": 11.99,
+   "sized_spy_pct": 5.42,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -4.38,
-    15.4
+    -1.32,
+    16.49
+   ]
+  },
+  "Richard Blumenthal": {
+   "trades": 10,
+   "open": 0,
+   "avg_return_pct": 10.06,
+   "avg_spy_pct": -0.37,
+   "avg_excess_pct": 10.43,
+   "median_excess_pct": 13.53,
+   "win_rate_pct": 60,
+   "beat_spy_pct": 60,
+   "sized_return_pct": 10.06,
+   "sized_spy_pct": -0.37,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -1.9,
+    21.95
    ]
   },
   "Ronald Lee Wyden": {
-   "trades": 90,
+   "trades": 137,
    "open": 0,
-   "avg_return_pct": 15.58,
-   "avg_spy_pct": 10.85,
-   "avg_excess_pct": 4.74,
-   "median_excess_pct": 1.88,
-   "win_rate_pct": 83,
-   "beat_spy_pct": 52,
-   "sized_return_pct": 15.58,
-   "sized_spy_pct": 10.85,
+   "avg_return_pct": 13.97,
+   "avg_spy_pct": 9.28,
+   "avg_excess_pct": 4.69,
+   "median_excess_pct": 1.77,
+   "win_rate_pct": 85,
+   "beat_spy_pct": 55,
+   "sized_return_pct": 13.97,
+   "sized_spy_pct": 9.28,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    1.7,
-    7.86
+    2.38,
+    7.14
    ]
   },
   "Sheldon Whitehouse": {
-   "trades": 13,
+   "trades": 14,
    "open": 1,
-   "avg_return_pct": 18.77,
-   "avg_spy_pct": 13.94,
-   "avg_excess_pct": 4.83,
-   "median_excess_pct": 3.12,
-   "win_rate_pct": 69,
-   "beat_spy_pct": 54,
-   "sized_return_pct": 18.77,
-   "sized_spy_pct": 13.94,
+   "avg_return_pct": 21.02,
+   "avg_spy_pct": 14.44,
+   "avg_excess_pct": 6.58,
+   "median_excess_pct": 3.64,
+   "win_rate_pct": 71,
+   "beat_spy_pct": 57,
+   "sized_return_pct": 21.02,
+   "sized_spy_pct": 14.44,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -6.14,
-    16.37
+    -3.07,
+    16.48
+   ]
+  },
+  "Susan Margaret Collins": {
+   "trades": 26,
+   "open": 0,
+   "avg_return_pct": 4.43,
+   "avg_spy_pct": 5.14,
+   "avg_excess_pct": -0.71,
+   "median_excess_pct": 0.07,
+   "win_rate_pct": 73,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 4.43,
+   "sized_spy_pct": 5.14,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -6.07,
+    5.06
+   ]
+  },
+  "Thomas Hawley Tuberville": {
+   "trades": 15,
+   "open": 0,
+   "avg_return_pct": -1.75,
+   "avg_spy_pct": 11.57,
+   "avg_excess_pct": -13.32,
+   "median_excess_pct": -10.89,
+   "win_rate_pct": 53,
+   "beat_spy_pct": 27,
+   "sized_return_pct": -1.75,
+   "sized_spy_pct": 11.57,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -35.55,
+    12.07
    ]
   }
  },
  "by_year": {
   "2014": {
-   "trades": 9,
+   "trades": 36,
    "open": 0,
-   "avg_return_pct": 29.12,
-   "avg_spy_pct": 10.03,
-   "avg_excess_pct": 19.08,
-   "median_excess_pct": 8.24,
+   "avg_return_pct": 20.09,
+   "avg_spy_pct": 14.05,
+   "avg_excess_pct": 6.04,
+   "median_excess_pct": 0.99,
    "win_rate_pct": 78,
-   "beat_spy_pct": 56,
-   "sized_return_pct": 29.12,
-   "sized_spy_pct": 10.03,
+   "beat_spy_pct": 53,
+   "sized_return_pct": 20.09,
+   "sized_spy_pct": 14.05,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -0.44,
-    42.8
+    -0.28,
+    14.0
    ]
   },
   "2015": {
-   "trades": 5,
+   "trades": 27,
    "open": 0,
-   "avg_return_pct": 8.48,
-   "avg_spy_pct": 12.17,
-   "avg_excess_pct": -3.69,
-   "median_excess_pct": -3.7,
-   "win_rate_pct": 80,
-   "beat_spy_pct": 40,
-   "sized_return_pct": 8.48,
-   "sized_spy_pct": 12.17,
+   "avg_return_pct": 14.07,
+   "avg_spy_pct": 12.33,
+   "avg_excess_pct": 1.75,
+   "median_excess_pct": 1.43,
+   "win_rate_pct": 74,
+   "beat_spy_pct": 56,
+   "sized_return_pct": 14.07,
+   "sized_spy_pct": 12.33,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -9.97,
-    2.59
+    -6.42,
+    9.18
+   ]
+  },
+  "2016": {
+   "trades": 34,
+   "open": 1,
+   "avg_return_pct": 19.42,
+   "avg_spy_pct": 16.32,
+   "avg_excess_pct": 3.1,
+   "median_excess_pct": -0.98,
+   "win_rate_pct": 88,
+   "beat_spy_pct": 47,
+   "sized_return_pct": 19.42,
+   "sized_spy_pct": 16.32,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    -5.49,
+    12.29
    ]
   },
   "2017": {
-   "trades": 12,
-   "open": 0,
-   "avg_return_pct": 24.91,
-   "avg_spy_pct": 14.38,
-   "avg_excess_pct": 10.53,
-   "median_excess_pct": 8.44,
-   "win_rate_pct": 83,
-   "beat_spy_pct": 83,
-   "sized_return_pct": 24.91,
-   "sized_spy_pct": 14.38,
+   "trades": 67,
+   "open": 1,
+   "avg_return_pct": 22.63,
+   "avg_spy_pct": 15.02,
+   "avg_excess_pct": 7.61,
+   "median_excess_pct": 0.96,
+   "win_rate_pct": 84,
+   "beat_spy_pct": 54,
+   "sized_return_pct": 22.63,
+   "sized_spy_pct": 15.02,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    0.17,
-    20.96
+    1.9,
+    14.35
    ]
   },
   "2018": {
-   "trades": 12,
+   "trades": 57,
    "open": 0,
-   "avg_return_pct": 7.91,
-   "avg_spy_pct": 13.38,
-   "avg_excess_pct": -5.47,
-   "median_excess_pct": -7.95,
-   "win_rate_pct": 67,
-   "beat_spy_pct": 25,
-   "sized_return_pct": 7.91,
-   "sized_spy_pct": 13.38,
+   "avg_return_pct": 17.7,
+   "avg_spy_pct": 13.91,
+   "avg_excess_pct": 3.79,
+   "median_excess_pct": 0.71,
+   "win_rate_pct": 84,
+   "beat_spy_pct": 54,
+   "sized_return_pct": 17.7,
+   "sized_spy_pct": 13.91,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -11.06,
-    0.8
+    -0.33,
+    7.95
+   ]
+  },
+  "2019": {
+   "trades": 36,
+   "open": 0,
+   "avg_return_pct": 24.94,
+   "avg_spy_pct": 15.18,
+   "avg_excess_pct": 9.76,
+   "median_excess_pct": 1.16,
+   "win_rate_pct": 83,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 24.94,
+   "sized_spy_pct": 15.18,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    2.1,
+    18.49
    ]
   },
   "2020": {
-   "trades": 122,
+   "trades": 226,
    "open": 0,
-   "avg_return_pct": 14.37,
-   "avg_spy_pct": 11.15,
-   "avg_excess_pct": 3.22,
-   "median_excess_pct": -0.55,
-   "win_rate_pct": 81,
-   "beat_spy_pct": 46,
-   "sized_return_pct": 14.37,
-   "sized_spy_pct": 11.15,
+   "avg_return_pct": 14.17,
+   "avg_spy_pct": 10.54,
+   "avg_excess_pct": 3.63,
+   "median_excess_pct": 0.12,
+   "win_rate_pct": 82,
+   "beat_spy_pct": 52,
+   "sized_return_pct": 14.17,
+   "sized_spy_pct": 10.54,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    0.63,
-    5.9
+    1.68,
+    5.71
    ]
   },
   "2021": {
-   "trades": 10,
+   "trades": 19,
    "open": 0,
-   "avg_return_pct": 8.06,
-   "avg_spy_pct": 9.17,
-   "avg_excess_pct": -1.11,
-   "median_excess_pct": 7.18,
-   "win_rate_pct": 70,
-   "beat_spy_pct": 60,
-   "sized_return_pct": 8.06,
-   "sized_spy_pct": 9.17,
+   "avg_return_pct": 2.04,
+   "avg_spy_pct": 6.11,
+   "avg_excess_pct": -4.07,
+   "median_excess_pct": 1.27,
+   "win_rate_pct": 68,
+   "beat_spy_pct": 53,
+   "sized_return_pct": 2.04,
+   "sized_spy_pct": 6.11,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -13.71,
-    10.6
+    -14.72,
+    5.54
    ]
   },
   "2022": {
-   "trades": 17,
+   "trades": 42,
    "open": 0,
-   "avg_return_pct": 3.95,
-   "avg_spy_pct": 5.09,
-   "avg_excess_pct": -1.13,
-   "median_excess_pct": -0.02,
-   "win_rate_pct": 59,
-   "beat_spy_pct": 47,
-   "sized_return_pct": 3.95,
-   "sized_spy_pct": 5.09,
+   "avg_return_pct": -0.29,
+   "avg_spy_pct": -0.41,
+   "avg_excess_pct": 0.13,
+   "median_excess_pct": 0.74,
+   "win_rate_pct": 48,
+   "beat_spy_pct": 52,
+   "sized_return_pct": -0.29,
+   "sized_spy_pct": -0.41,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -8.53,
-    6.48
+    -4.45,
+    4.83
    ]
   },
   "2023": {
-   "trades": 9,
+   "trades": 12,
    "open": 0,
-   "avg_return_pct": 40.83,
-   "avg_spy_pct": 14.19,
-   "avg_excess_pct": 26.64,
-   "median_excess_pct": 4.27,
-   "win_rate_pct": 89,
-   "beat_spy_pct": 67,
-   "sized_return_pct": 40.83,
-   "sized_spy_pct": 14.19,
+   "avg_return_pct": 30.21,
+   "avg_spy_pct": 12.67,
+   "avg_excess_pct": 17.53,
+   "median_excess_pct": -0.95,
+   "win_rate_pct": 75,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 30.21,
+   "sized_spy_pct": 12.67,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -1.7,
-    64.17
+    -5.01,
+    47.68
    ]
   },
   "2024": {
-   "trades": 13,
+   "trades": 39,
    "open": 0,
-   "avg_return_pct": 11.01,
-   "avg_spy_pct": 6.45,
-   "avg_excess_pct": 4.56,
-   "median_excess_pct": 3.12,
-   "win_rate_pct": 77,
-   "beat_spy_pct": 69,
-   "sized_return_pct": 11.01,
-   "sized_spy_pct": 6.45,
+   "avg_return_pct": 6.95,
+   "avg_spy_pct": 7.6,
+   "avg_excess_pct": -0.64,
+   "median_excess_pct": -0.23,
+   "win_rate_pct": 62,
+   "beat_spy_pct": 46,
+   "sized_return_pct": 6.95,
+   "sized_spy_pct": 7.6,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -5.0,
-    12.84
+    -12.22,
+    12.72
    ]
   },
   "2025": {
-   "trades": 23,
+   "trades": 100,
    "open": 0,
-   "avg_return_pct": -6.15,
-   "avg_spy_pct": 7.4,
-   "avg_excess_pct": -13.55,
+   "avg_return_pct": 0.78,
+   "avg_spy_pct": 5.5,
+   "avg_excess_pct": -4.73,
    "median_excess_pct": -3.81,
-   "win_rate_pct": 43,
-   "beat_spy_pct": 39,
-   "sized_return_pct": -6.15,
-   "sized_spy_pct": 7.4,
-   "member_sale_exits": 2,
+   "win_rate_pct": 48,
+   "beat_spy_pct": 41,
+   "sized_return_pct": 0.78,
+   "sized_spy_pct": 5.5,
+   "member_sale_exits": 4,
    "excess_ci95_pct": [
-    -25.31,
-    -2.67
+    -9.3,
+    -0.35
    ]
   },
   "2026": {
-   "trades": 36,
-   "open": 12,
-   "avg_return_pct": -4.57,
-   "avg_spy_pct": 3.25,
-   "avg_excess_pct": -7.83,
-   "median_excess_pct": -10.25,
-   "win_rate_pct": 44,
-   "beat_spy_pct": 28,
-   "sized_return_pct": -4.57,
-   "sized_spy_pct": 3.25,
-   "member_sale_exits": 0,
+   "trades": 110,
+   "open": 25,
+   "avg_return_pct": 6.73,
+   "avg_spy_pct": 5.08,
+   "avg_excess_pct": 1.65,
+   "median_excess_pct": -0.84,
+   "win_rate_pct": 61,
+   "beat_spy_pct": 47,
+   "sized_return_pct": 6.73,
+   "sized_spy_pct": 5.08,
+   "member_sale_exits": 1,
    "excess_ci95_pct": [
-    -13.19,
-    -2.37
+    -1.95,
+    5.6
    ]
   }
  }
