@@ -6,7 +6,7 @@ patterns (clusters, CEO/CFO buys, small companies, buying after a drop, big hold
   python -m src.insider_backtest     writes reports/insider_backtest.md and reports/insider_backtest.json
 
 Data: the SEC's quarterly "Insider Transactions Data Sets" (Form 3/4/5 structured data,
-https://www.sec.gov/files/structureddata/data/form-345-data-sets/{year}q{n}_form345.zip), INSIDER_BACKTEST_QUARTERS
+https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets), INSIDER_BACKTEST_QUARTERS
 quarters back. Tracefour (the live feed) keeps only 365 days and 500 rows per request, too little for a backtest.
 
 How a trade is simulated (same conventions as src/backtest.py):
@@ -43,7 +43,9 @@ from src.backtest import bootstrap_ci
 logger = logging.getLogger("INSIDER_BACKTEST")
 REPORT_DIR = Path(__file__).resolve().parent.parent / "reports"
 CACHE_DIR = Path(os.getenv("INSIDER_BACKTEST_CACHE", str(Path(__file__).resolve().parent.parent / ".cache" / "form345")))
-SEC_URL = "https://www.sec.gov/files/structureddata/data/form-345-data-sets/{y}q{q}_form345.zip"
+# The SEC moved newer quarters to a second folder (2026Q2 on), so both are tried.
+SEC_URLS = ["https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip",
+            "https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/{y}q{q}_form345.zip"]
 SEC_HEADERS = {"User-Agent": "congressional-trade-agent research jason@nashvilleluxurylist.com"}
 QUARTERS = int(os.getenv("INSIDER_BACKTEST_QUARTERS", "12"))
 CLUSTER_MIN_VALUE = 10_000.00     # purchases that count toward a cluster (the live clusters feed uses $10k+)
@@ -72,13 +74,15 @@ def _download(y: int, q: int) -> Optional[bytes]:
     path = CACHE_DIR / f"{y}q{q}_form345.zip"
     if path.exists() and path.stat().st_size > 0:
         return path.read_bytes()
-    resp = requests.get(SEC_URL.format(y=y, q=q), headers=SEC_HEADERS, timeout=120)
-    if resp.status_code == 404:
-        logger.info("No SEC data set for %sQ%s yet", y, q)
-        return None
-    resp.raise_for_status()
-    path.write_bytes(resp.content)
-    return resp.content
+    for url in SEC_URLS:
+        resp = requests.get(url.format(y=y, q=q), headers=SEC_HEADERS, timeout=180)
+        if resp.status_code == 404:
+            continue
+        resp.raise_for_status()
+        path.write_bytes(resp.content)
+        return resp.content
+    logger.info("No SEC data set for %sQ%s yet", y, q)
+    return None
 
 
 def _rows(zf: zipfile.ZipFile, name: str) -> Iterable[Dict[str, str]]:
