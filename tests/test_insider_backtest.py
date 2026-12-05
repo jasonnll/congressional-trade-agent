@@ -32,14 +32,15 @@ def dataset(filings):
 
 
 class Bars:
-    """Every stock rises 0.1% a day from $10; SPY is flat. ZZZ has no prices."""
+    """Every stock rises 0.1% a day from $10; SPY, RSP and IWM are flat. ZZZ has no prices."""
     def daily_bars(self, symbols, start):
         days = [(start + timedelta(days=i)).isoformat() for i in range(600)]
         out = {}
         for s in symbols:
             if s == "ZZZ":
                 continue
-            out[s] = [(d, 100.0 if s == "SPY" else 10.0 * 1.001 ** i, 1000.0) for i, d in enumerate(days)]
+            flat = s in ("SPY", "RSP", "IWM")
+            out[s] = [(d, 100.0 if flat else 10.0 * 1.001 ** i, 1000.0) for i, d in enumerate(days)]
         return out
 
 
@@ -78,6 +79,8 @@ def test_report_applies_bot_rules_and_one_position_per_stock(tmp_path, monkeypat
     assert wide["trades"] == 2                        # adds EPSI
     assert report["scenarios"]["CEO or CFO bought"]["trades"] == 1
     assert "Cluster" in (tmp_path / "insider_backtest.md").read_text()
+    assert base["avg_excess_ew_pct"] == base["avg_excess_pct"]  # flat RSP/IWM like SPY in the fake prices
+    assert "Vs equal-weight (RSP)" in (tmp_path / "insider_backtest.md").read_text()
 
 
 def test_quarters_back():

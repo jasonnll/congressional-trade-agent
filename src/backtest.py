@@ -32,6 +32,21 @@ from src.house_clerk import NON_DISCRETIONARY, load_leaders
 
 logger = logging.getLogger("BACKTEST")
 REPORT_DIR = Path(__file__).resolve().parent.parent / "reports"
+# Equal-weight S&P 500 fund (2026-12-05): a fairer yardstick than SPY when a handful of giant companies lead the
+# market, since mirrored trades spread money evenly. Reported next to the SPY numbers; SPY stays the main benchmark.
+EQUAL_WEIGHT = "RSP"
+
+
+def benchmark_return(closes: Dict[str, "Series"], symbol: str, start_day: str, end_day: str) -> Optional[float]:
+    """Return of `symbol` from its close on/before start_day to its close on/before end_day."""
+    series = closes.get(symbol)
+    if not series:
+        return None
+    i = bisect_right(series, (start_day, float("inf"))) - 1
+    j = bisect_right(series, (end_day, float("inf"))) - 1
+    if i < 0 or j < 0 or series[i][1] <= 0:
+        return None
+    return series[j][1] / series[i][1] - 1
 Series = List[Tuple[str, float]]
 
 
@@ -116,9 +131,10 @@ def simulate(buy: Dict[str, Any], hold_days: int, sales: Dict[Tuple[str, str], L
         return None
     ret = exit_px[1] / entry[1] - 1
     spy_ret = spy_exit[1] / spy_entry[1] - 1
+    ew = benchmark_return(closes, EQUAL_WEIGHT, entry[0], exit_px[0])
     return {"ticker": buy["ticker"], "member": buy["member_slug"], "entry_date": entry[0], "exit_date": exit_px[0],
             "return": ret, "spy_return": spy_ret, "excess": ret - spy_ret, "open": still_open, "exit": reason,
-            "amount": buy["amount"], "lag": buy["lag"]}
+            "amount": buy["amount"], "lag": buy["lag"], "ew_excess": ret - ew if ew is not None else None}
 
 
 def size_of(buy: Dict[str, Any], leaders: Dict[str, List[str]]) -> float:
@@ -158,7 +174,17 @@ def summarize(results: List[Dict[str, Any]], sizes: Optional[List[float]] = None
         "sized_spy_pct": round(spy_pnl / invested * 100, 2),
         "member_sale_exits": sum(1 for r in results if r["exit"] == "member_sale"),
         "excess_ci95_pct": [round(x * 100, 2) for x in bootstrap_ci(excess)] if len(excess) >= 5 else None,
+        **equal_weight_stats(results),
     }
+
+
+def equal_weight_stats(results: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Average excess over the equal-weight S&P 500 (RSP), when it was priced for every trade."""
+    ew = [r.get("ew_excess") for r in results]
+    if not ew or any(e is None for e in ew):
+        return {}
+    return {"avg_excess_ew_pct": round(statistics.mean(ew) * 100, 2),
+            "excess_ew_ci95_pct": [round(x * 100, 2) for x in bootstrap_ci(ew)] if len(ew) >= 5 else None}
 
 
 def current_rules(buy: Dict[str, Any], leaders: Dict[str, List[str]]) -> bool:
@@ -187,7 +213,7 @@ def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, 
     leaders = leaders if leaders is not None else load_leaders()
     if closes is None:
         start = date.fromisoformat(min(t["disclosure_date"] for t in buys)) - timedelta(days=7) if buys else date.today()
-        closes = performance._prices().daily_closes(sorted({t["ticker"] for t in buys} | {"SPY"}), start)
+        closes = performance._prices().daily_closes(sorted({t["ticker"] for t in buys} | {"SPY", EQUAL_WEIGHT}), start)
 
     def scenario(select: Callable[[Dict[str, Any]], bool], hold: Callable[[Dict[str, Any]], int],
                  sized: bool = False, follow_sales: bool = True) -> Dict[str, Any]:
@@ -275,11 +301,16 @@ def render_markdown(report: Dict[str, Any]) -> str:
                      f"{s['avg_excess_pct']:+.2f} pts | {s['median_excess_pct']:+.2f} pts | {s['win_rate_pct']}% | "
                      f"{s['beat_spy_pct']}% | {s['sized_return_pct']:+.2f}% vs {s['sized_spy_pct']:+.2f}% |")
     lines += ["", "**95% range for the average excess** (bootstrap): if the range includes 0, the scenario hasn't "
-              "shown it beats SPY yet.", "", "| Scenario | Avg excess | 95% range |", "|---|---|---|"]
+              "shown it beats SPY yet. The last two columns measure against the equal-weight S&P 500 (RSP) instead, a fairer "
+              "yardstick when a few giant companies lead the market.", "",
+              "| Scenario | Avg excess | 95% range | Vs equal-weight (RSP) | RSP 95% range |", "|---|---|---|---|---|"]
     for name, s in report["scenarios"].items():
         if s.get("excess_ci95_pct"):
             lo, hi = s["excess_ci95_pct"]
-            lines.append(f"| {name} | {s['avg_excess_pct']:+.2f} pts | {lo:+.2f} to {hi:+.2f} |")
+            ew, ew_ci = s.get("avg_excess_ew_pct"), s.get("excess_ew_ci95_pct")
+            lines.append(f"| {name} | {s['avg_excess_pct']:+.2f} pts | {lo:+.2f} to {hi:+.2f} | "
+                         f"{f'{ew:+.2f} pts' if ew is not None else '–'} | "
+                         f"{f'{ew_ci[0]:+.2f} to {ew_ci[1]:+.2f}' if ew_ci else '–'} |")
     for title, key in (("By member (current rules, 10+ trades)", "by_member"), ("By year disclosed (current rules)", "by_year")):
         rows = report.get(key) or {}
         if rows:

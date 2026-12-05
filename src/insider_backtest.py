@@ -55,6 +55,8 @@ HOLDING_INCREASE = 0.10           # "raised holdings": the purchase added 10%+ t
 BIG_PURCHASE_USD = 1_000_000.00
 C_SUITE = re.compile(r"\b(CEO|CFO|CHIEF\s+EXECUTIVE|CHIEF\s+FINANCIAL)\b", re.I)
 Bar = Tuple[str, float, float]    # (date, close, volume)
+# Fairer yardsticks next to SPY (2026-12-05): equal-weight S&P 500 and the Russell 2000 small caps.
+BENCHMARKS = {"ew": "RSP", "small": "IWM"}
 
 
 # --- 1. SEC data ------------------------------------------------------------------------
@@ -292,8 +294,13 @@ def simulate(p: Dict[str, Any], hold_days: int, bars: Dict[str, List[Bar]]) -> O
     if m is None:
         return None
     ret, spy_ret = px[k][1] / entry[1] - 1, spy[m][1] / spy[j][1] - 1
-    return {"ticker": p["ticker"], "entry_date": entry[0], "exit_date": px[k][0], "return": ret,
-            "spy_return": spy_ret, "excess": ret - spy_ret, "open": still_open}
+    out = {"ticker": p["ticker"], "entry_date": entry[0], "exit_date": px[k][0], "return": ret,
+           "spy_return": spy_ret, "excess": ret - spy_ret, "open": still_open}
+    for key, sym in BENCHMARKS.items():
+        b = bars.get(sym) or []
+        bi, bj = _on_or_before(b, entry[0]), _on_or_before(b, px[k][0])
+        out[f"{key}_excess"] = (ret - (b[bj][1] / b[bi][1] - 1)) if bi is not None and bj is not None and b[bi][1] > 0 else None
+    return out
 
 
 def run_scenario(purchases: List[Dict[str, Any]], keep: Callable[[Dict[str, Any]], bool], hold_days: int,
@@ -327,7 +334,25 @@ def summarize(results: List[Dict[str, Any]]) -> Dict[str, Any]:
         "win_rate_pct": round(100 * sum(1 for r in rets if r > 0) / len(rets)),
         "beat_spy_pct": round(100 * sum(1 for e in excess if e > 0) / len(excess)),
         "excess_ci95_pct": [round(x * 100, 2) for x in bootstrap_ci(excess)] if len(excess) >= 5 else None,
+        **_benchmark_stats(results),
     }
+
+
+def _benchmark_stats(results: List[Dict[str, Any]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for key in BENCHMARKS:
+        xs = [r.get(f"{key}_excess") for r in results]
+        if xs and all(x is not None for x in xs):
+            out[f"avg_excess_{key}_pct"] = round(statistics.mean(xs) * 100, 2)
+            out[f"excess_{key}_ci95_pct"] = [round(x * 100, 2) for x in bootstrap_ci(xs)] if len(xs) >= 5 else None
+    return out
+
+
+def _vs(s: Dict[str, Any], key: str) -> str:
+    avg, ci = s.get(f"avg_excess_{key}_pct"), s.get(f"excess_{key}_ci95_pct")
+    if avg is None:
+        return "–"
+    return f"{avg:+.2f} ({ci[0]:+.2f} to {ci[1]:+.2f})" if ci else f"{avg:+.2f}"
 
 
 def scenarios(small_cut: float, large_cut: float) -> Dict[str, Tuple[Callable[[Dict[str, Any]], bool], int]]:
@@ -381,7 +406,7 @@ def run(today: Optional[date] = None, quarters: int = QUARTERS, source: Optional
     purchases, notes = load_purchases(today, quarters, fetch)
     wide = [p for p in purchases if (p["officer"] or p["director"]) and not p["plan"]
             and p["value"] >= CLUSTER_MIN_VALUE]
-    tickers = sorted({p["ticker"] for p in wide} | {"SPY"})
+    tickers = sorted({p["ticker"] for p in wide} | {"SPY", *BENCHMARKS.values()})
     start = (min((date.fromisoformat(p["filed"]) for p in wide), default=today) - timedelta(days=45))
     logger.info("%d purchase filings (%d officer/director $10k+ non-plan), %d tickers to price",
                 len(purchases), len(wide), len(tickers))
@@ -429,7 +454,9 @@ def render_markdown(report: Dict[str, Any]) -> str:
         f"{report['tickers_priced']} of {report['tickers']} tickers had prices "
         f"({report['bot_rule_signals_unpriced']} bot-rule signals had none and are left out).", "",
         "Entry is the first close after the filing date; exit after the hold (180 days unless stated). One position "
-        "per stock at a time. Excess = return minus the same dollars in SPY over the same dates.", "",
+        "per stock at a time. Excess = return minus the same dollars in SPY over the same dates. The last two "
+        "columns measure against the equal-weight S&P 500 (RSP) and small caps (IWM) instead, with 95% ranges: "
+        "fairer yardsticks when a few giant companies lead the market.", "",
         "**Not included:** the AI score; stocks that no longer trade (they have no prices, which flatters the "
         "results); costs and taxes. \"Small\"/\"large\" use IEX dollar volume as the size measure "
         f"(cutoffs {_usd(report['size_cutoffs_iex_dollar_volume'][0])} / "
@@ -437,23 +464,26 @@ def render_markdown(report: Dict[str, Any]) -> str:
     ]
     if report["data_notes"]:
         lines += ["Data notes: " + "; ".join(report["data_notes"]), ""]
-    lines += ["| Scenario | Trades (open) | Avg return | Avg SPY | Avg excess | Median excess | Beat SPY | 95% range |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += ["| Scenario | Trades (open) | Avg return | Avg SPY | Avg excess | Median excess | Beat SPY | 95% range "
+              "| Vs equal-weight (RSP) | Vs small caps (IWM) |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for name, s in report["scenarios"].items():
         if not s.get("trades"):
-            lines.append(f"| {name} | 0 | – | – | – | – | – | – |")
+            lines.append(f"| {name} | 0 | – | – | – | – | – | – | – | – |")
             continue
         ci = s.get("excess_ci95_pct")
         lines.append(f"| {name} | {s['trades']} ({s['open']}) | {s['avg_return_pct']:+.2f}% | {s['avg_spy_pct']:+.2f}% | "
                      f"{s['avg_excess_pct']:+.2f} pts | {s['median_excess_pct']:+.2f} pts | {s['beat_spy_pct']}% | "
-                     f"{f'{ci[0]:+.2f} to {ci[1]:+.2f}' if ci else '–'} |")
+                     f"{f'{ci[0]:+.2f} to {ci[1]:+.2f}' if ci else '–'} | {_vs(s, 'ew')} | {_vs(s, 'small')} |")
     if report["by_year"]:
-        lines += ["", "## By year filed (bot's rules)", "", "| | Trades | Avg excess | 95% range | Beat SPY |",
-                  "|---|---|---|---|---|"]
+        lines += ["", "## By year filed (bot's rules)", "",
+                  "| | Trades | Avg excess | 95% range | Beat SPY | Vs equal-weight (RSP) | Vs small caps (IWM) |",
+                  "|---|---|---|---|---|---|---|"]
         for y, s in report["by_year"].items():
             ci = s.get("excess_ci95_pct")
             lines.append(f"| {y} | {s['trades']} | {s['avg_excess_pct']:+.2f} pts | "
-                         f"{f'{ci[0]:+.2f} to {ci[1]:+.2f}' if ci else '–'} | {s['beat_spy_pct']}% |")
+                         f"{f'{ci[0]:+.2f} to {ci[1]:+.2f}' if ci else '–'} | {s['beat_spy_pct']}% | "
+                         f"{_vs(s, 'ew')} | {_vs(s, 'small')} |")
     lines += ["", "A pattern is worth turning on only if its 95% range sits clearly above the bot's rules and above "
               "zero, on enough trades (a few hundred). Small groups are noise."]
     return "\n".join(lines) + "\n"

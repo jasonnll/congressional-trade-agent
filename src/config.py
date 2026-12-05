@@ -194,10 +194,10 @@ MIN_CONFIDENCE_TO_TRADE = 7         # AI score threshold, enforced in code after
 # Score test (2026-12-03 to about SCORE_TEST_REVIEW, at the owner's request): Congress buys trade from score 6 so the
 # bot has Congress trades to measure, sized down at 6 and up at 8+; insiders and executive still need 7. The scoring
 # rubric itself is unchanged, so a 6 means the same thing it did before; only the pass mark and the size moved.
-# 2026-12-05 (owner's request): corporate insiders also pass at 6 (half size), so the AI score sizes insider buys
-# instead of blocking them: in the first 246 scored signals, rejected insider buys beat SPY about as often as
-# approved ones. Executive branch still needs 7.
-MIN_CONFIDENCE_BY_FILER = {"congress": 6, "insider": 6, "executive": MIN_CONFIDENCE_TO_TRADE}
+# Insiders passed at 6 briefly (2026-12-05.2); rolled back the same day (2026-12-05.3) after the insider backtest
+# showed the bot's insider rules lagged SPY over 2024-2026 (-3.0 pts per trade, 95% range -4.6 to -1.3), so buying
+# more of them isn't wanted. Insiders and executive need 7.
+MIN_CONFIDENCE_BY_FILER = {"congress": 6, "insider": MIN_CONFIDENCE_TO_TRADE, "executive": MIN_CONFIDENCE_TO_TRADE}
 # Size multiplier by AI score (highest floor first), applied to the evidence-based size of every sleeve and still
 # capped at MAX_NOTIONAL_PER_TRADE: a 6 buys half, a 7 the normal size, an 8+ one and a half times.
 SCORE_SIZE_MULTIPLIER = [(8, 1.5), (7, 1.0), (0, 0.5)]
@@ -258,7 +258,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-05.2"  # insiders pass at AI score 6 (half size), like Congress in the score test
+RULES_VERSION = "2026-12-05.3"  # insiders back to AI score 7 (the insider backtest lagged SPY)
+# 2026-12-05.2: insiders passed at AI score 6 (half size), same day only
 # 2026-12-05.1: track-record rule (Congress members clearly behind SPY in the backtest get no size boost)
 # 2026-12-04.1: new DANELFIN sleeve (Danelfin AI Score 10 picks, $200 each, $5k cap, 90-day hold)
 # Previous: "2026-12-03.1" score test: Congress passes at 6; size x0.5 at 6, x1.5 at 8+ (all sleeves)

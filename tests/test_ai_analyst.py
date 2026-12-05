@@ -35,10 +35,9 @@ def test_high_confidence_buy_passes():
 def test_llm_cannot_force_trade_below_threshold():
     assert not enforce_rules(make_filing(), good_eval(5)).should_trade  # Congress passes at 6
     assert enforce_rules(make_filing(), good_eval(6)).should_trade
-    assert not enforce_rules(make_filing(filer_type="insider"), good_eval(5)).should_trade  # insiders: 6 since 2026-12-05
-    assert enforce_rules(make_filing(filer_type="insider"), good_eval(6)).should_trade
-    assert not enforce_rules(make_filing(filer_type="executive"), good_eval(6)).should_trade  # executive still needs 7
-    assert enforce_rules(make_filing(filer_type="executive"), good_eval(7)).should_trade
+    for filer in ("insider", "executive"):  # insiders and executive need 7
+        assert not enforce_rules(make_filing(filer_type=filer), good_eval(6)).should_trade
+        assert enforce_rules(make_filing(filer_type=filer), good_eval(7)).should_trade
 
 
 def test_model_no_is_still_final():
@@ -49,7 +48,7 @@ def test_model_no_is_still_final():
 def test_payload_states_the_pass_mark_for_the_filer_type():
     from src.ai_analyst import build_user_payload
     assert "Passing Score: 6" in build_user_payload(make_filing())
-    assert "Passing Score: 6" in build_user_payload(make_filing(filer_type="insider", filer_role="CEO"))
+    assert "Passing Score: 7" in build_user_payload(make_filing(filer_type="insider", filer_role="CEO"))
     assert "Passing Score: 7" in build_user_payload(make_filing(filer_type="executive"))
 
 
