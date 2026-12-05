@@ -48,7 +48,8 @@ def test_missing_score_keeps_normal_size():
 
 def test_pass_marks():
     assert config.min_confidence("congress") == 6
-    assert config.min_confidence("insider") == config.min_confidence("executive") == 7
+    assert config.min_confidence("insider") == 6  # since 2026-12-05
+    assert config.min_confidence("executive") == 7
     assert config.min_confidence(None) == 6  # rows without a filer type are Congress rows
 
 
