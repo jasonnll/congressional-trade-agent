@@ -668,6 +668,47 @@ def process_buys(today: date, log: List[str]) -> int:
     return opened
 
 
+LEDGER_QTY_TOLERANCE = 0.001  # shares; fractional quantities are stored to 9 decimals on both sides
+
+
+def check_ledger_vs_broker(log: List[str]) -> Dict[str, Any]:
+    """Compares the ledger's open positions with what Alpaca actually holds (2026-12-05).
+
+    Catches wrong share counts, positions only one side knows about and leftover shares after a sell. Tickers with an
+    order still filling (entry or exit not final yet) are skipped until it settles. Never changes anything.
+    """
+    try:
+        held = broker.get_positions()
+    except broker.BrokerUnavailable:
+        raise
+    except Exception as e:
+        return {"ok": False, "items": 0, "errors": [f"could not read broker positions: {type(e).__name__}: {e}"]}
+    ledger: Dict[str, float] = {}
+    unsettled = set()
+    for p in db.get_all_open_positions():
+        if p["entry_price"] is None or not p.get("fill_final"):
+            unsettled.add(p["ticker"])
+        else:
+            ledger[p["ticker"]] = ledger.get(p["ticker"], 0.0) + float(p["filled_qty"] or 0)
+    for p in db._rows("SELECT ticker FROM active_positions WHERE status = 'CLOSED' AND exit_order_id IS NOT NULL "
+                      "AND exit_order_id != 'MANUAL_CLOSE' AND COALESCE(exit_fill_final, 0) = 0"):
+        unsettled.add(p["ticker"])
+    problems = []
+    for ticker in sorted((set(ledger) | set(held)) - unsettled):
+        mine, theirs = ledger.get(ticker, 0.0), held.get(ticker, 0.0)
+        if abs(mine - theirs) <= LEDGER_QTY_TOLERANCE:
+            continue
+        if not mine:
+            problems.append(f"{ticker}: Alpaca holds {theirs:g} shares the ledger doesn't track")
+        elif not theirs:
+            problems.append(f"{ticker}: ledger has {mine:g} shares open, Alpaca holds none")
+        else:
+            problems.append(f"{ticker}: ledger has {mine:g} shares, Alpaca holds {theirs:g}")
+    for line in problems:
+        log.append(f"- **LEDGER MISMATCH**: {line}")
+    return {"ok": not problems, "items": len((set(ledger) | set(held)) - unsettled), "errors": problems[:5]}
+
+
 def broker_phase(now: datetime, stats: Dict[str, Any], log: List[str],
                  health: Optional[Dict[str, Dict[str, Any]]] = None) -> None:
     health = health if health is not None else {}
@@ -675,6 +716,7 @@ def broker_phase(now: datetime, stats: Dict[str, Any], log: List[str],
         market_open = broker.is_market_open()
         health["alpaca"] = {"ok": True, "items": 0, "errors": []}
         reconcile_fills()
+        health["broker_reconcile"] = check_ledger_vs_broker(log)  # before any order this run
         queue_time_stops(now, log)
         queue_duplicate_exits(log)
         if not market_open:

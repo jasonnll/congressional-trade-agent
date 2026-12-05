@@ -72,6 +72,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 - Scanned (image-only) House PTRs are read by Claude (`src/pdf_reader.py`, `PDF_READER_MODEL`) once each when they arrive: at most `MAX_PDF_TRANSCRIPTIONS_PER_RUN` per run and `MAX_PDF_TRANSCRIPTION_ATTEMPTS` tries per document. Rows marked unreadable, without a printed ticker, or not common stock are dropped. Status becomes `AI_READ` (still listed for review); a manual transcription in `data/manual_filings/` always overrides it.
 
 ## Data accuracy rules
+- **Ledger vs broker check** (since 2026-12-05, `main.check_ledger_vs_broker`): at the start of every broker phase, before any order, the ledger's open share counts per ticker are compared with Alpaca's positions. Wrong counts, positions only one side has, and leftover shares are logged as **LEDGER MISMATCH** and recorded as `broker_reconcile` in `meta.source_health` (so the journal shows SOURCE FAILED and the dashboard a red banner). Tickers with an entry or exit order not yet final are skipped. Read-only.
 - A source that cannot be read must never look like "no new trades". Every fetch failure goes into `ingestion.failures`; `poll_all_sources` records per-source health in `meta.source_health`, the journal logs it, and the dashboard shows a red banner.
 - Congressional trades are deduplicated across sources and amendments by `database.dedupe_key` (member last name, ticker, trade date, action, amount).
 - Parser changes must keep `tests/test_house_clerk.py` passing against the real PDFs in `tests/fixtures/`.

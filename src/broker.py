@@ -197,6 +197,12 @@ def fill_is_final(order: Any) -> bool:
     return _order_status(order) in FINAL_FILL_STATUSES
 
 
+def get_positions() -> Dict[str, float]:
+    """Shares held at the broker per ticker."""
+    positions = with_retry(lambda: get_trading_client().get_all_positions(), "positions")
+    return {str(p.symbol): float(p.qty or 0) for p in positions}
+
+
 def get_filled_qty(order_id: str) -> float:
     """Shares filled, or 0 while the order is still filling (a partial count must never be recorded)."""
     order = with_retry(lambda: get_trading_client().get_order_by_id(order_id), "order lookup")

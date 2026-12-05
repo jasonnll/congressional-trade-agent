@@ -128,6 +128,9 @@ class FakeBroker:
         return SimpleNamespace(filled_qty="0.5", filled_avg_price=self.fill_price, filled_at=None,
                                status=SimpleNamespace(value="filled"))
 
+    def get_all_positions(self):
+        return [SimpleNamespace(symbol=s, qty=str(q)) for s, q in self.positions.items()]
+
     def get_open_position(self, symbol):
         from alpaca.common.exceptions import APIError
         if symbol not in self.positions:
