@@ -1,6 +1,6 @@
 # Backtest: mirroring Congress buys (rules 2026-12-05.3)
 
-Generated 2026-12-05T05:42 UTC from 3450 Congress stock buys in the ledger (2013-04-29 to 2026-12-03); 762 tickers had price data.
+Generated 2026-12-05T05:46 UTC from 3450 Congress stock buys in the ledger (2013-04-29 to 2026-12-03); 762 tickers had price data.
 
 Entry is the first close after the disclosure date; exit is the holding period or the member's next full, non-batch sale. Excess = return minus the same dollars in SPY over the same dates. Trades still inside their hold are marked to the latest close.
 
@@ -27,24 +27,24 @@ Entry is the first close after the disclosure date; exit is the holding period o
 
 **95% range for the average excess** (bootstrap): if the range includes 0, the scenario hasn't shown it beats SPY yet. The last two columns measure against the equal-weight S&P 500 (RSP) instead, a fairer yardstick when a few giant companies lead the market.
 
-| Scenario | Avg excess | 95% range | Vs equal-weight (RSP) | RSP 95% range |
-|---|---|---|---|---|
-| Current rules (sized, rule-based holds) | +2.60 pts | +1.06 to +4.08 | – | – |
-| Every Congress stock buy, 90-day hold | +1.14 pts | +0.58 to +1.73 | – | – |
-| Hold 30 days (current entry rules) | +0.18 pts | -0.52 to +0.94 | – | – |
-| Hold 60 days (current entry rules) | -0.39 pts | -1.36 to +0.50 | – | – |
-| Hold 90 days (current entry rules) | +0.82 pts | -0.42 to +2.00 | – | – |
-| Hold 180 days (current entry rules) | +4.43 pts | +2.45 to +6.41 | – | – |
-| Hold 180 days, ignore member sales | +4.43 pts | +2.43 to +6.38 | – | – |
-| Leaders & committee chairs only | +7.73 pts | +0.73 to +15.08 | – | – |
-| Rank-and-file members only | +0.75 pts | -0.46 to +2.00 | – | – |
-| Batch-filing buys only (what the filter removes) | -0.60 pts | -3.31 to +1.97 | -1.87 pts | -4.36 to +0.56 |
-| $15k-$50k disclosed | +1.31 pts | -0.31 to +3.00 | – | – |
-| $50k-$250k disclosed | +0.36 pts | -1.47 to +2.19 | – | – |
-| $250k+ disclosed | -0.31 pts | -4.98 to +4.69 | -1.05 pts | -5.89 to +4.15 |
-| Filed within 15 days | +1.07 pts | -0.49 to +2.67 | – | – |
-| Filed 16-30 days after trade | +1.24 pts | -0.59 to +3.09 | – | – |
-| Filed 31+ days after trade | -1.50 pts | -4.11 to +1.25 | – | – |
+| Scenario | Avg excess | 95% range | Vs equal-weight (RSP) | RSP 95% range | Trades with RSP prices |
+|---|---|---|---|---|---|
+| Current rules (sized, rule-based holds) | +2.60 pts | +1.06 to +4.08 | +1.01 pts | -0.50 to +2.57 | 803 |
+| Every Congress stock buy, 90-day hold | +1.14 pts | +0.58 to +1.73 | +0.80 pts | +0.21 to +1.34 | 3283 |
+| Hold 30 days (current entry rules) | +0.18 pts | -0.52 to +0.94 | +1.87 pts | +1.13 to +2.58 | 803 |
+| Hold 60 days (current entry rules) | -0.39 pts | -1.36 to +0.50 | +0.09 pts | -0.89 to +1.05 | 803 |
+| Hold 90 days (current entry rules) | +0.82 pts | -0.42 to +2.00 | +0.45 pts | -0.77 to +1.64 | 803 |
+| Hold 180 days (current entry rules) | +4.43 pts | +2.45 to +6.41 | +1.46 pts | -0.52 to +3.43 | 803 |
+| Hold 180 days, ignore member sales | +4.43 pts | +2.43 to +6.38 | +1.48 pts | -0.48 to +3.44 | 803 |
+| Leaders & committee chairs only | +7.73 pts | +0.73 to +15.08 | +3.73 pts | -3.50 to +10.83 | 21 |
+| Rank-and-file members only | +0.75 pts | -0.46 to +2.00 | +0.40 pts | -0.82 to +1.63 | 782 |
+| Batch-filing buys only (what the filter removes) | -0.60 pts | -3.31 to +1.97 | -1.87 pts | -4.36 to +0.56 | 84 |
+| $15k-$50k disclosed | +1.31 pts | -0.31 to +3.00 | +0.84 pts | -0.75 to +2.55 | 438 |
+| $50k-$250k disclosed | +0.36 pts | -1.47 to +2.19 | +0.20 pts | -1.67 to +2.16 | 299 |
+| $250k+ disclosed | -0.31 pts | -4.98 to +4.69 | -1.05 pts | -5.89 to +4.15 | 66 |
+| Filed within 15 days | +1.07 pts | -0.49 to +2.67 | +0.52 pts | -1.14 to +2.14 | 313 |
+| Filed 16-30 days after trade | +1.24 pts | -0.59 to +3.09 | +1.03 pts | -0.67 to +2.93 | 379 |
+| Filed 31+ days after trade | -1.50 pts | -4.11 to +1.25 | -1.55 pts | -4.15 to +1.29 | 193 |
 
 ## By member (current rules, 10+ trades)
 

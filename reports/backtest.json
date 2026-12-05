@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T05:42:34.740476+00:00",
+ "generated_at": "2026-12-05T05:46:54.697209+00:00",
  "rules_version": "2026-12-05.3",
  "congress_buys_in_ledger": 3450,
  "tickers_priced": 762,
@@ -24,6 +24,12 @@
     1.06,
     4.08
    ],
+   "avg_excess_ew_pct": 1.01,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    -0.5,
+    2.57
+   ],
    "candidates": 848
   },
   "Every Congress stock buy, 90-day hold": {
@@ -41,6 +47,12 @@
    "excess_ci95_pct": [
     0.58,
     1.73
+   ],
+   "avg_excess_ew_pct": 0.8,
+   "ew_trades": 3283,
+   "excess_ew_ci95_pct": [
+    0.21,
+    1.34
    ],
    "candidates": 3447
   },
@@ -60,6 +72,12 @@
     -0.52,
     0.94
    ],
+   "avg_excess_ew_pct": 1.87,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    1.13,
+    2.58
+   ],
    "candidates": 848
   },
   "Hold 60 days (current entry rules)": {
@@ -77,6 +95,12 @@
    "excess_ci95_pct": [
     -1.36,
     0.5
+   ],
+   "avg_excess_ew_pct": 0.09,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    -0.89,
+    1.05
    ],
    "candidates": 848
   },
@@ -96,6 +120,12 @@
     -0.42,
     2.0
    ],
+   "avg_excess_ew_pct": 0.45,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    -0.77,
+    1.64
+   ],
    "candidates": 848
   },
   "Hold 180 days (current entry rules)": {
@@ -113,6 +143,12 @@
    "excess_ci95_pct": [
     2.45,
     6.41
+   ],
+   "avg_excess_ew_pct": 1.46,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    -0.52,
+    3.43
    ],
    "candidates": 848
   },
@@ -132,6 +168,12 @@
     2.43,
     6.38
    ],
+   "avg_excess_ew_pct": 1.48,
+   "ew_trades": 803,
+   "excess_ew_ci95_pct": [
+    -0.48,
+    3.44
+   ],
    "candidates": 848
   },
   "Leaders & committee chairs only": {
@@ -150,6 +192,12 @@
     0.73,
     15.08
    ],
+   "avg_excess_ew_pct": 3.73,
+   "ew_trades": 21,
+   "excess_ew_ci95_pct": [
+    -3.5,
+    10.83
+   ],
    "candidates": 23
   },
   "Rank-and-file members only": {
@@ -167,6 +215,12 @@
    "excess_ci95_pct": [
     -0.46,
     2.0
+   ],
+   "avg_excess_ew_pct": 0.4,
+   "ew_trades": 782,
+   "excess_ew_ci95_pct": [
+    -0.82,
+    1.63
    ],
    "candidates": 825
   },
@@ -187,6 +241,7 @@
     1.97
    ],
    "avg_excess_ew_pct": -1.87,
+   "ew_trades": 84,
    "excess_ew_ci95_pct": [
     -4.36,
     0.56
@@ -209,6 +264,12 @@
     -0.31,
     3.0
    ],
+   "avg_excess_ew_pct": 0.84,
+   "ew_trades": 438,
+   "excess_ew_ci95_pct": [
+    -0.75,
+    2.55
+   ],
    "candidates": 462
   },
   "$50k-$250k disclosed": {
@@ -226,6 +287,12 @@
    "excess_ci95_pct": [
     -1.47,
     2.19
+   ],
+   "avg_excess_ew_pct": 0.2,
+   "ew_trades": 299,
+   "excess_ew_ci95_pct": [
+    -1.67,
+    2.16
    ],
    "candidates": 319
   },
@@ -246,6 +313,7 @@
     4.69
    ],
    "avg_excess_ew_pct": -1.05,
+   "ew_trades": 66,
    "excess_ew_ci95_pct": [
     -5.89,
     4.15
@@ -268,6 +336,12 @@
     -0.49,
     2.67
    ],
+   "avg_excess_ew_pct": 0.52,
+   "ew_trades": 313,
+   "excess_ew_ci95_pct": [
+    -1.14,
+    2.14
+   ],
    "candidates": 332
   },
   "Filed 16-30 days after trade": {
@@ -286,6 +360,12 @@
     -0.59,
     3.09
    ],
+   "avg_excess_ew_pct": 1.03,
+   "ew_trades": 379,
+   "excess_ew_ci95_pct": [
+    -0.67,
+    2.93
+   ],
    "candidates": 395
   },
   "Filed 31+ days after trade": {
@@ -303,6 +383,12 @@
    "excess_ci95_pct": [
     -4.11,
     1.25
+   ],
+   "avg_excess_ew_pct": -1.55,
+   "ew_trades": 193,
+   "excess_ew_ci95_pct": [
+    -4.15,
+    1.29
    ],
    "candidates": 210
   }
@@ -325,6 +411,7 @@
     24.0
    ],
    "avg_excess_ew_pct": 13.98,
+   "ew_trades": 14,
    "excess_ew_ci95_pct": [
     -0.42,
     30.35
@@ -347,6 +434,7 @@
     4.83
    ],
    "avg_excess_ew_pct": -0.79,
+   "ew_trades": 98,
    "excess_ew_ci95_pct": [
     -4.06,
     2.66
@@ -369,6 +457,7 @@
     11.58
    ],
    "avg_excess_ew_pct": 3.01,
+   "ew_trades": 66,
    "excess_ew_ci95_pct": [
     -2.45,
     8.61
@@ -389,6 +478,12 @@
    "excess_ci95_pct": [
     2.67,
     12.58
+   ],
+   "avg_excess_ew_pct": 2.8,
+   "ew_trades": 109,
+   "excess_ew_ci95_pct": [
+    -2.0,
+    7.84
    ]
   },
   "John Wright Hickenlooper": {
@@ -408,6 +503,7 @@
     -8.56
    ],
    "avg_excess_ew_pct": -15.08,
+   "ew_trades": 26,
    "excess_ew_ci95_pct": [
     -25.41,
     -5.26
@@ -430,6 +526,7 @@
     9.06
    ],
    "avg_excess_ew_pct": -1.48,
+   "ew_trades": 28,
    "excess_ew_ci95_pct": [
     -7.82,
     4.86
@@ -452,6 +549,7 @@
     4.65
    ],
    "avg_excess_ew_pct": -1.7,
+   "ew_trades": 13,
    "excess_ew_ci95_pct": [
     -9.05,
     4.84
@@ -474,6 +572,7 @@
     4.49
    ],
    "avg_excess_ew_pct": 2.54,
+   "ew_trades": 65,
    "excess_ew_ci95_pct": [
     -2.31,
     7.48
@@ -496,6 +595,7 @@
     9.13
    ],
    "avg_excess_ew_pct": -2.57,
+   "ew_trades": 10,
    "excess_ew_ci95_pct": [
     -10.02,
     6.62
@@ -518,6 +618,7 @@
     4.51
    ],
    "avg_excess_ew_pct": 0.37,
+   "ew_trades": 64,
    "excess_ew_ci95_pct": [
     -4.04,
     5.09
@@ -540,6 +641,7 @@
     16.49
    ],
    "avg_excess_ew_pct": 6.46,
+   "ew_trades": 52,
    "excess_ew_ci95_pct": [
     -2.13,
     17.0
@@ -562,6 +664,7 @@
     21.95
    ],
    "avg_excess_ew_pct": 8.81,
+   "ew_trades": 10,
    "excess_ew_ci95_pct": [
     -3.11,
     20.13
@@ -584,6 +687,7 @@
     7.14
    ],
    "avg_excess_ew_pct": 1.5,
+   "ew_trades": 137,
    "excess_ew_ci95_pct": [
     -0.98,
     4.12
@@ -604,6 +708,12 @@
    "excess_ci95_pct": [
     -3.07,
     16.48
+   ],
+   "avg_excess_ew_pct": 3.88,
+   "ew_trades": 13,
+   "excess_ew_ci95_pct": [
+    -6.45,
+    14.65
    ]
   },
   "Susan Margaret Collins": {
@@ -623,6 +733,7 @@
     5.06
    ],
    "avg_excess_ew_pct": -1.24,
+   "ew_trades": 26,
    "excess_ew_ci95_pct": [
     -6.64,
     4.61
@@ -645,6 +756,7 @@
     12.07
    ],
    "avg_excess_ew_pct": -8.65,
+   "ew_trades": 15,
    "excess_ew_ci95_pct": [
     -31.57,
     17.13
@@ -669,6 +781,7 @@
     24.0
    ],
    "avg_excess_ew_pct": 13.98,
+   "ew_trades": 14,
    "excess_ew_ci95_pct": [
     -0.42,
     30.35
@@ -692,6 +805,7 @@
     4.83
    ],
    "avg_excess_ew_pct": -0.79,
+   "ew_trades": 98,
    "excess_ew_ci95_pct": [
     -4.06,
     2.66
@@ -715,6 +829,7 @@
     11.58
    ],
    "avg_excess_ew_pct": 3.01,
+   "ew_trades": 66,
    "excess_ew_ci95_pct": [
     -2.45,
     8.61
@@ -737,6 +852,12 @@
     2.67,
     12.58
    ],
+   "avg_excess_ew_pct": 2.8,
+   "ew_trades": 109,
+   "excess_ew_ci95_pct": [
+    -2.0,
+    7.84
+   ],
    "name": "John Hoeven"
   },
   "john-w-hickenlooper": {
@@ -756,6 +877,7 @@
     -8.56
    ],
    "avg_excess_ew_pct": -15.08,
+   "ew_trades": 26,
    "excess_ew_ci95_pct": [
     -25.41,
     -5.26
@@ -779,6 +901,7 @@
     9.06
    ],
    "avg_excess_ew_pct": -1.48,
+   "ew_trades": 28,
    "excess_ew_ci95_pct": [
     -7.82,
     4.86
@@ -802,6 +925,7 @@
     4.65
    ],
    "avg_excess_ew_pct": -1.7,
+   "ew_trades": 13,
    "excess_ew_ci95_pct": [
     -9.05,
     4.84
@@ -825,6 +949,7 @@
     4.49
    ],
    "avg_excess_ew_pct": 2.54,
+   "ew_trades": 65,
    "excess_ew_ci95_pct": [
     -2.31,
     7.48
@@ -848,6 +973,7 @@
     4.12
    ],
    "avg_excess_ew_pct": -0.03,
+   "ew_trades": 74,
    "excess_ew_ci95_pct": [
     -4.22,
     4.36
@@ -871,6 +997,7 @@
     16.49
    ],
    "avg_excess_ew_pct": 6.46,
+   "ew_trades": 52,
    "excess_ew_ci95_pct": [
     -2.13,
     17.0
@@ -894,6 +1021,7 @@
     21.95
    ],
    "avg_excess_ew_pct": 8.81,
+   "ew_trades": 10,
    "excess_ew_ci95_pct": [
     -3.11,
     20.13
@@ -917,6 +1045,7 @@
     7.14
    ],
    "avg_excess_ew_pct": 1.5,
+   "ew_trades": 137,
    "excess_ew_ci95_pct": [
     -0.98,
     4.12
@@ -939,6 +1068,12 @@
     -3.07,
     16.48
    ],
+   "avg_excess_ew_pct": 3.88,
+   "ew_trades": 13,
+   "excess_ew_ci95_pct": [
+    -6.45,
+    14.65
+   ],
    "name": "Sheldon Whitehouse"
   },
   "susan-margaret-collins": {
@@ -958,6 +1093,7 @@
     5.06
    ],
    "avg_excess_ew_pct": -1.24,
+   "ew_trades": 26,
    "excess_ew_ci95_pct": [
     -6.64,
     4.61
@@ -981,6 +1117,7 @@
     12.07
    ],
    "avg_excess_ew_pct": -8.65,
+   "ew_trades": 15,
    "excess_ew_ci95_pct": [
     -31.57,
     17.13
@@ -1006,6 +1143,7 @@
     14.0
    ],
    "avg_excess_ew_pct": 3.35,
+   "ew_trades": 36,
    "excess_ew_ci95_pct": [
     -2.7,
     11.19
@@ -1028,6 +1166,7 @@
     9.18
    ],
    "avg_excess_ew_pct": -0.7,
+   "ew_trades": 27,
    "excess_ew_ci95_pct": [
     -8.29,
     6.29
@@ -1050,6 +1189,7 @@
     12.29
    ],
    "avg_excess_ew_pct": -0.72,
+   "ew_trades": 34,
    "excess_ew_ci95_pct": [
     -9.31,
     8.48
@@ -1070,6 +1210,12 @@
    "excess_ci95_pct": [
     1.9,
     14.35
+   ],
+   "avg_excess_ew_pct": 4.47,
+   "ew_trades": 66,
+   "excess_ew_ci95_pct": [
+    -1.72,
+    11.39
    ]
   },
   "2018": {
@@ -1089,6 +1235,7 @@
     7.95
    ],
    "avg_excess_ew_pct": 1.16,
+   "ew_trades": 57,
    "excess_ew_ci95_pct": [
     -3.0,
     5.35
@@ -1109,6 +1256,12 @@
    "excess_ci95_pct": [
     2.1,
     18.49
+   ],
+   "avg_excess_ew_pct": 6.72,
+   "ew_trades": 35,
+   "excess_ew_ci95_pct": [
+    -0.91,
+    15.36
    ]
   },
   "2020": {
@@ -1128,6 +1281,7 @@
     5.71
    ],
    "avg_excess_ew_pct": 0.16,
+   "ew_trades": 226,
    "excess_ew_ci95_pct": [
     -1.87,
     2.33
@@ -1150,6 +1304,7 @@
     5.54
    ],
    "avg_excess_ew_pct": -3.18,
+   "ew_trades": 19,
    "excess_ew_ci95_pct": [
     -14.45,
     6.85
@@ -1172,6 +1327,7 @@
     4.83
    ],
    "avg_excess_ew_pct": -0.12,
+   "ew_trades": 42,
    "excess_ew_ci95_pct": [
     -4.6,
     4.44
@@ -1194,6 +1350,7 @@
     47.68
    ],
    "avg_excess_ew_pct": 21.41,
+   "ew_trades": 12,
    "excess_ew_ci95_pct": [
     -1.47,
     52.5
@@ -1216,6 +1373,7 @@
     12.72
    ],
    "avg_excess_ew_pct": 2.11,
+   "ew_trades": 39,
    "excess_ew_ci95_pct": [
     -9.79,
     15.58
@@ -1238,6 +1396,7 @@
     -0.35
    ],
    "avg_excess_ew_pct": -3.38,
+   "ew_trades": 100,
    "excess_ew_ci95_pct": [
     -7.95,
     1.18
@@ -1260,6 +1419,7 @@
     5.6
    ],
    "avg_excess_ew_pct": 1.5,
+   "ew_trades": 110,
    "excess_ew_ci95_pct": [
     -2.24,
     5.41
