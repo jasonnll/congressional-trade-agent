@@ -1,0 +1,93 @@
+{
+ "generated_at": "2026-12-05T05:27:27.902250+00:00",
+ "rules_version": "2026-12-05.1",
+ "period": [
+  null,
+  null
+ ],
+ "quarters": 12,
+ "data_notes": [
+  "2026Q4: not published yet",
+  "2026Q3: not published yet",
+  "2026Q2: not published yet",
+  "2026Q1: not published yet",
+  "2025Q4: not published yet",
+  "2025Q3: not published yet",
+  "2025Q2: not published yet",
+  "2025Q1: not published yet",
+  "2024Q4: not published yet",
+  "2024Q3: not published yet",
+  "2024Q2: not published yet",
+  "2024Q1: not published yet"
+ ],
+ "purchase_filings": 0,
+ "eligible_wide": 0,
+ "eligible_bot_rules": 0,
+ "tickers_priced": 1,
+ "tickers": 1,
+ "bot_rule_signals_unpriced": 0,
+ "size_cutoffs_iex_dollar_volume": [
+  null,
+  null
+ ],
+ "scenarios": {
+  "Bot's insider rules (officer/director, no 10b5-1, $100k+)": {
+   "trades": 0
+  },
+  "Wider net: officer/director buys $10k+": {
+   "trades": 0
+  },
+  "Hold 90 days": {
+   "trades": 0
+  },
+  "Hold 365 days": {
+   "trades": 0
+  },
+  "Cluster: 2+ insiders within 14 days": {
+   "trades": 0
+  },
+  "Single insider (no cluster)": {
+   "trades": 0
+  },
+  "Cluster: 3+ insiders": {
+   "trades": 0
+  },
+  "CEO or CFO bought": {
+   "trades": 0
+  },
+  "Other officers and directors": {
+   "trades": 0
+  },
+  "Smallest third by trading volume": {
+   "trades": 0
+  },
+  "Largest third by trading volume": {
+   "trades": 0
+  },
+  "Bought after a 10%+ drop (20 days)": {
+   "trades": 0
+  },
+  "No prior drop": {
+   "trades": 0
+  },
+  "Raised holdings 10%+": {
+   "trades": 0
+  },
+  "Raised holdings under 10%": {
+   "trades": 0
+  },
+  "$1M+ purchase": {
+   "trades": 0
+  },
+  "2+ of the patterns (cluster, CEO/CFO, small, drop, raised 10%+)": {
+   "trades": 0
+  },
+  "3+ of the patterns": {
+   "trades": 0
+  },
+  "None of the patterns": {
+   "trades": 0
+  }
+ },
+ "by_year": {}
+}
