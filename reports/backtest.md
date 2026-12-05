@@ -1,6 +1,6 @@
-# Backtest: mirroring Congress buys (rules 2026-12-03.1)
+# Backtest: mirroring Congress buys (rules 2026-12-05.1)
 
-Generated 2026-12-04T22:46 UTC from 3450 Congress stock buys in the ledger (2013-04-29 to 2026-12-03); 762 tickers had price data.
+Generated 2026-12-05T05:03 UTC from 3450 Congress stock buys in the ledger (2013-04-29 to 2026-12-03); 762 tickers had price data.
 
 Entry is the first close after the disclosure date; exit is the holding period or the member's next full, non-batch sale. Excess = return minus the same dollars in SPY over the same dates. Trades still inside their hold are marked to the latest close.
 
@@ -84,5 +84,11 @@ Entry is the first close after the disclosure date; exit is the holding period o
 | 2024 | 39 | +6.95% | -0.64 pts | -12.22 to +12.72 | 46% |
 | 2025 | 100 | +0.78% | -4.73 pts | -9.30 to -0.35 | 41% |
 | 2026 | 110 | +6.73% | +1.65 pts | -1.95 to +5.60 | 47% |
+
+## Track-record rule
+
+Members with 10+ buys whose whole 95% range is below SPY get no size boost (never HIGH, smallest Congress size):
+
+- John Wright Hickenlooper (`john-w-hickenlooper`): 26 buys, -18.67 pts, 95% range -29.03 to -8.56
 
 Small samples (under ~30 trades) are noise; read them as hints, not results.
