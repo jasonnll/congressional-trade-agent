@@ -373,6 +373,13 @@ def update_signal_context(trade_uid: str, ctx: Dict[str, Any]) -> None:
         conn.execute("UPDATE processed_filings SET signal_context = ? WHERE trade_uid = ?", (json.dumps(ctx), trade_uid))
 
 
+def set_signal_tier(trade_uid: str, tier: str) -> None:
+    """Puts a signal that needs no AI decision (an outside picker's pick) in its sleeve, stamped with the rules."""
+    with get_db_connection() as conn:
+        conn.execute("UPDATE processed_filings SET signal_tier = ?, rules_version = ? WHERE trade_uid = ?",
+                     (tier, config.RULES_VERSION, trade_uid))
+
+
 def set_execution_status(trade_uid: str, status: str, note: str = "") -> None:
     with get_db_connection() as conn:
         conn.execute(

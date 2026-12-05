@@ -400,7 +400,8 @@ def _group_stats(items: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
-SOURCE_LABELS = {"congress": "Congress", "insider": "Corporate insiders", "executive": "Executive branch"}
+SOURCE_LABELS = {"congress": "Congress", "insider": "Corporate insiders", "executive": "Executive branch",
+                 "danelfin": "Danelfin AI"}
 
 
 def _totals(metrics: List[Dict[str, Any]], raw: List[Dict[str, Any]]) -> Dict[str, Any]:
