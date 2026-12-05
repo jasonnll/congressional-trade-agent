@@ -9,6 +9,7 @@ the environment and nothing the LLM returns can change them.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
@@ -168,6 +169,14 @@ SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "IN
                "DANELFIN": DANELFIN_SLEEVE_EXPOSURE}
 HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
+# Track-record rule (2026-12-05, owner's request): a Congress member whose past buys clearly trailed SPY in the
+# backtest gets no size boost. "Clearly" = at least TRACK_RECORD_MIN_TRADES backtested buys under the current rules
+# and the whole 95% range of their average excess return below zero (one bad stretch is not enough). Such a member
+# never goes HIGH (not even a leader) and is bought at the smallest Congress size, before the score multiplier.
+# Members without enough history are neutral. Data: reports/backtest.json "by_member_slug", refreshed by the
+# monthly Backtest workflow.
+TRACK_RECORD_PATH = os.getenv("TRACK_RECORD_PATH", str(Path(__file__).resolve().parent.parent / "reports" / "backtest.json"))
+TRACK_RECORD_MIN_TRADES = 10
 CONGRESS_MIN_AMOUNT_USD = 15_001.00         # buys in the $1,001-$15,000 bucket are not signals...
 # ...unless the member or spouse bought it (2026-12-02): owner Self, Joint or Spouse; not a dependent or an "Other"
 # (trust / managed) account. They go to the AI like any buy (Congress pass mark still required) and trade in STANDARD at the
@@ -243,7 +252,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-04.1"  # new DANELFIN sleeve: Danelfin AI Score 10 picks, $200 each, $5k cap, 90-day hold
+RULES_VERSION = "2026-12-05.1"  # track-record rule: Congress members clearly behind SPY in the backtest get no size boost
+# 2026-12-04.1: new DANELFIN sleeve (Danelfin AI Score 10 picks, $200 each, $5k cap, 90-day hold)
 # Previous: "2026-12-03.1" score test: Congress passes at 6; size x0.5 at 6, x1.5 at 8+ (all sleeves)
 # Previous: "2026-12-02.1" $1,001-$15,000 buys by members/spouses ($50 size) + one-time Congress catch-up
 # Previous: "2026-11-27.1" filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline

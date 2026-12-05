@@ -236,12 +236,17 @@ def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, 
         return out
 
     by_member = breakdown(lambda b: b["member_name"] or b["member_slug"])
+    # Keyed by slug for the track-record rule (src/track_record.py): names vary between filings, slugs don't.
+    names = {b["member_slug"]: b["member_name"] or b["member_slug"] for b in buys}
+    by_member_slug = {slug: dict(s, name=names.get(slug, slug))
+                      for slug, s in breakdown(lambda b: b["member_slug"]).items()}
     by_year = breakdown(lambda b: b["disclosure_date"][:4], min_trades=5)
     span = (min(t["transaction_date"] for t in buys), max(t["disclosure_date"] for t in buys)) if buys else (None, None)
     report = {"generated_at": datetime.now(timezone.utc).isoformat(), "rules_version": config.RULES_VERSION,
               "congress_buys_in_ledger": len(buys), "tickers_priced": sum(1 for t in {b["ticker"] for b in buys}
                                                                          if t in closes),
-              "period": span, "scenarios": scenarios, "by_member": by_member, "by_year": by_year}
+              "period": span, "scenarios": scenarios, "by_member": by_member,
+              "by_member_slug": by_member_slug, "by_year": by_year}
     if write:
         REPORT_DIR.mkdir(exist_ok=True)
         (REPORT_DIR / "backtest.json").write_text(json.dumps(report, indent=1))
@@ -284,6 +289,14 @@ def render_markdown(report: Dict[str, Any]) -> str:
                 ci = s.get("excess_ci95_pct")
                 lines.append(f"| {name} | {s['trades']} | {s['avg_return_pct']:+.2f}% | {s['avg_excess_pct']:+.2f} pts | "
                              f"{f'{ci[0]:+.2f} to {ci[1]:+.2f}' if ci else '–'} | {s['beat_spy_pct']}% |")
+    lagging = [(slug, s) for slug, s in (report.get("by_member_slug") or {}).items()
+               if s["trades"] >= config.TRACK_RECORD_MIN_TRADES and s.get("excess_ci95_pct")
+               and s["excess_ci95_pct"][1] < 0]
+    lines += ["", "## Track-record rule", "",
+              f"Members with {config.TRACK_RECORD_MIN_TRADES}+ buys whose whole 95% range is below SPY get no size "
+              "boost (never HIGH, smallest Congress size):", ""]
+    lines += [f"- {s['name']} (`{slug}`): {s['trades']} buys, {s['avg_excess_pct']:+.2f} pts, 95% range "
+              f"{s['excess_ci95_pct'][0]:+.2f} to {s['excess_ci95_pct'][1]:+.2f}" for slug, s in lagging] or ["- none"]
     lines += ["", "Small samples (under ~30 trades) are noise; read them as hints, not results."]
     return "\n".join(lines) + "\n"
 

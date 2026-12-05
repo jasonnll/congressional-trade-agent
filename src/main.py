@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, danelfin, database as db, performance, score_test
+from src import broker, config, danelfin, database as db, performance, score_test, track_record
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -201,6 +201,11 @@ def assign_tier(row: Dict[str, Any], committee_match: bool, score: int) -> tuple
     if (row.get("filer_type") or "congress") != "congress":
         return "INSIDER", ""  # insiders and executive branch have their own sleeve and budget
     lag, amount = _lag_days(row), _amount_low(row)
+    laggard = track_record.lagging_spy(row.get("member_slug"))
+    if laggard:  # clearly behind SPY in the backtest: never HIGH, smallest size (position_size)
+        if lag <= config.TIERS["STANDARD"]["max_lag_days"]:
+            return "STANDARD", track_record.describe(laggard)
+        return None, f"filing lag {lag}d; {track_record.describe(laggard)}"
     high = config.TIERS["HIGH"]
     if is_leader(row) and lag <= high["max_lag_days"] and amount >= config.CONGRESS_MIN_AMOUNT_USD:
         return "HIGH", ""
@@ -492,6 +497,8 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
             size = config.EXECUTIVE_NOTIONAL
         else:
             size = config.INSIDER_CLUSTER_NOTIONAL if insider_cluster(row) else config.TIERS["INSIDER"]["notional"]
+    elif tier in ("STANDARD", "HIGH") and track_record.lagging_spy(row.get("member_slug")):
+        size = config.CONGRESS_SIZE_BY_AMOUNT[-1][1]  # track-record rule: smallest Congress size, no boosts
     elif tier == "STANDARD":
         amount = _amount_low(row)
         if _is_cluster(_ctx(row)):

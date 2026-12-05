@@ -28,6 +28,7 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", str(tmp_path / "ledger.db"))
     monkeypatch.setattr(config, "JOURNAL_PATH", str(tmp_path / "trade_journal.md"))
     monkeypatch.setattr(config, "COMMITTEES_PATH", str(tmp_path / "committees.json"))
+    monkeypatch.setattr(config, "TRACK_RECORD_PATH", str(tmp_path / "backtest.json"))  # no member lags unless a test says so
     monkeypatch.setattr(config, "ALPACA_API_KEY", "test-key")
     monkeypatch.setattr(config, "ALPACA_SECRET_KEY", "test-secret")
     monkeypatch.setattr(config, "ANTHROPIC_API_KEY", "test-anthropic")
