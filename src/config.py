@@ -79,15 +79,18 @@ MAX_RATE_LIMIT_WAIT_SECONDS = 60   # longer waits fail the source for this run i
 MAX_NOTIONAL_PER_TRADE = 250.00     # hard per-order cap; the broker refuses anything larger
 # Each tier trades as its own sleeve (scenario) in the same paper account, with its own cap, so STANDARD and
 # HIGH can be compared side by side. Every position is tagged with its sleeve (active_positions.signal_tier).
-MAX_SLEEVE_EXPOSURE = 5000.00       # USD open mirror capital per sleeve (sum of that sleeve's open positions).
-                                    # Raised from $2,000 on 2026-11-25 for a test; reviewed weekly.
+MAX_SLEEVE_EXPOSURE = 15000.00      # USD open mirror capital per sleeve (sum of that sleeve's open positions).
+                                    # Raised from $2,000 on 2026-11-25 for a test; $5,000 -> $15,000 on 2026-12-05
+                                    # at the owner's request (paper sandbox: see how trading looks at scale).
+                                    # Reviewed weekly.
 # Corporate insiders (SEC Form 4) and the executive branch (OGE 278-T) trade in their own INSIDER sleeve with its
 # own budget, so their fast, frequent filings can't use up the Congress sleeves' money (and each source gets a
 # clean scorecard). Set 2026-11-25: the existing positions (almost all insider buys) and the $5,000 budget became
 # the INSIDER sleeve; Congress starts fresh in STANDARD/HIGH. Reviewed weekly, separately from Congress.
 # Raised $5,000 -> $7,500 on 2026-12-04 (weekly budget review): beat same-dollar SPY since 11-25 and over 7 days,
 # 47 positions held 5+ trading days or closed, and the sleeve was full all week (95 exposure-cap deferrals, 7 rotations).
-INSIDER_SLEEVE_EXPOSURE = 7500.00
+# Raised $7,500 -> $15,000 on 2026-12-05 at the owner's request (all sleeves to $15,000, paper sandbox).
+INSIDER_SLEEVE_EXPOSURE = 15000.00
 # When a sleeve is full, an approved buy scored at least this high replaces the sleeve's weakest open position
 # (lower score; never one opened today, so no same-day round trip). Keeps the budget in the best-rated trades.
 ROTATION_MIN_SCORE = 8
@@ -116,7 +119,7 @@ SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-convict
 DANELFIN_API_KEY = _secret("DANELFIN_API_KEY")
 DANELFIN_API = "https://apirest.danelfin.com"
 DANELFIN_NOTIONAL = 200.00
-DANELFIN_SLEEVE_EXPOSURE = 5000.00
+DANELFIN_SLEEVE_EXPOSURE = 15000.00   # $5,000 -> $15,000 on 2026-12-05 (owner, all sleeves to $15,000)
 DANELFIN_HOLD_DAYS = 90
 DANELFIN_MIN_AISCORE = 10
 DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall back to the latest of these days

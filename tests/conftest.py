@@ -28,6 +28,11 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", str(tmp_path / "ledger.db"))
     monkeypatch.setattr(config, "JOURNAL_PATH", str(tmp_path / "trade_journal.md"))
     monkeypatch.setattr(config, "COMMITTEES_PATH", str(tmp_path / "committees.json"))
+    # Tests run on fixed budgets so they don't change whenever the weekly review or the owner moves the live ones.
+    monkeypatch.setattr(config, "MAX_SLEEVE_EXPOSURE", 5000.0)
+    monkeypatch.setattr(config, "INSIDER_SLEEVE_EXPOSURE", 7500.0)
+    monkeypatch.setattr(config, "DANELFIN_SLEEVE_EXPOSURE", 5000.0)
+    monkeypatch.setattr(config, "SLEEVE_CAPS", {"STANDARD": 5000.0, "HIGH": 5000.0, "INSIDER": 7500.0, "DANELFIN": 5000.0})
     monkeypatch.setattr(config, "TRACK_RECORD_PATH", str(tmp_path / "backtest.json"))  # no member lags unless a test says so
     monkeypatch.setattr(config, "ALPACA_API_KEY", "test-key")
     monkeypatch.setattr(config, "ALPACA_SECRET_KEY", "test-secret")
