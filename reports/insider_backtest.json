@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T05:32:16.301473+00:00",
- "rules_version": "2026-12-05.2",
+ "generated_at": "2026-12-05T05:44:23.653319+00:00",
+ "rules_version": "2026-12-05.3",
  "period": [
   "2024-01-02",
   "2026-09-30"
@@ -12,8 +12,8 @@
  "purchase_filings": 33118,
  "eligible_wide": 18567,
  "eligible_bot_rules": 8199,
- "tickers_priced": 3159,
- "tickers": 3357,
+ "tickers_priced": 3161,
+ "tickers": 3359,
  "bot_rule_signals_unpriced": 541,
  "size_cutoffs_iex_dollar_volume": [
   163907,
@@ -32,6 +32,16 @@
    "excess_ci95_pct": [
     -4.63,
     -1.33
+   ],
+   "avg_excess_ew_pct": -1.93,
+   "excess_ew_ci95_pct": [
+    -3.53,
+    -0.23
+   ],
+   "avg_excess_small_pct": -2.87,
+   "excess_small_ci95_pct": [
+    -4.44,
+    -1.21
    ]
   },
   "Wider net: officer/director buys $10k+": {
@@ -46,6 +56,16 @@
    "excess_ci95_pct": [
     -3.39,
     0.24
+   ],
+   "avg_excess_ew_pct": -0.34,
+   "excess_ew_ci95_pct": [
+    -2.04,
+    1.55
+   ],
+   "avg_excess_small_pct": -1.28,
+   "excess_small_ci95_pct": [
+    -3.0,
+    0.58
    ]
   },
   "Hold 90 days": {
@@ -60,6 +80,16 @@
    "excess_ci95_pct": [
     -2.69,
     -0.59
+   ],
+   "avg_excess_ew_pct": -0.99,
+   "excess_ew_ci95_pct": [
+    -2.04,
+    0.09
+   ],
+   "avg_excess_small_pct": -1.51,
+   "excess_small_ci95_pct": [
+    -2.53,
+    -0.44
    ]
   },
   "Hold 365 days": {
@@ -74,6 +104,16 @@
    "excess_ci95_pct": [
     -6.93,
     -1.33
+   ],
+   "avg_excess_ew_pct": -3.22,
+   "excess_ew_ci95_pct": [
+    -5.92,
+    -0.36
+   ],
+   "avg_excess_small_pct": -3.37,
+   "excess_small_ci95_pct": [
+    -6.04,
+    -0.45
    ]
   },
   "Cluster: 2+ insiders within 14 days": {
@@ -88,6 +128,16 @@
    "excess_ci95_pct": [
     -6.63,
     -1.1
+   ],
+   "avg_excess_ew_pct": -2.67,
+   "excess_ew_ci95_pct": [
+    -5.44,
+    0.17
+   ],
+   "avg_excess_small_pct": -3.92,
+   "excess_small_ci95_pct": [
+    -6.72,
+    -1.2
    ]
   },
   "Single insider (no cluster)": {
@@ -102,6 +152,16 @@
    "excess_ci95_pct": [
     -3.93,
     -0.48
+   ],
+   "avg_excess_ew_pct": -1.24,
+   "excess_ew_ci95_pct": [
+    -2.91,
+    0.55
+   ],
+   "avg_excess_small_pct": -2.21,
+   "excess_small_ci95_pct": [
+    -3.85,
+    -0.4
    ]
   },
   "Cluster: 3+ insiders": {
@@ -116,6 +176,16 @@
    "excess_ci95_pct": [
     -7.72,
     -0.3
+   ],
+   "avg_excess_ew_pct": -3.07,
+   "excess_ew_ci95_pct": [
+    -6.56,
+    0.81
+   ],
+   "avg_excess_small_pct": -4.2,
+   "excess_small_ci95_pct": [
+    -7.68,
+    -0.26
    ]
   },
   "CEO or CFO bought": {
@@ -130,6 +200,16 @@
    "excess_ci95_pct": [
     -6.52,
     -1.09
+   ],
+   "avg_excess_ew_pct": -2.99,
+   "excess_ew_ci95_pct": [
+    -5.58,
+    -0.1
+   ],
+   "avg_excess_small_pct": -3.83,
+   "excess_small_ci95_pct": [
+    -6.41,
+    -1.0
    ]
   },
   "Other officers and directors": {
@@ -144,6 +224,16 @@
    "excess_ci95_pct": [
     -4.51,
     -0.94
+   ],
+   "avg_excess_ew_pct": -1.63,
+   "excess_ew_ci95_pct": [
+    -3.34,
+    0.2
+   ],
+   "avg_excess_small_pct": -2.67,
+   "excess_small_ci95_pct": [
+    -4.34,
+    -0.86
    ]
   },
   "Smallest third by trading volume": {
@@ -158,6 +248,16 @@
    "excess_ci95_pct": [
     -9.39,
     -2.65
+   ],
+   "avg_excess_ew_pct": -4.97,
+   "excess_ew_ci95_pct": [
+    -8.18,
+    -1.36
+   ],
+   "avg_excess_small_pct": -5.59,
+   "excess_small_ci95_pct": [
+    -8.71,
+    -2.05
    ]
   },
   "Largest third by trading volume": {
@@ -172,6 +272,16 @@
    "excess_ci95_pct": [
     -2.37,
     1.85
+   ],
+   "avg_excess_ew_pct": 0.33,
+   "excess_ew_ci95_pct": [
+    -1.68,
+    2.64
+   ],
+   "avg_excess_small_pct": -0.58,
+   "excess_small_ci95_pct": [
+    -2.57,
+    1.66
    ]
   },
   "Bought after a 10%+ drop (20 days)": {
@@ -186,6 +296,16 @@
    "excess_ci95_pct": [
     -4.8,
     1.28
+   ],
+   "avg_excess_ew_pct": -0.73,
+   "excess_ew_ci95_pct": [
+    -3.74,
+    2.37
+   ],
+   "avg_excess_small_pct": -1.93,
+   "excess_small_ci95_pct": [
+    -4.92,
+    1.18
    ]
   },
   "No prior drop": {
@@ -200,6 +320,16 @@
    "excess_ci95_pct": [
     -4.64,
     -1.08
+   ],
+   "avg_excess_ew_pct": -1.69,
+   "excess_ew_ci95_pct": [
+    -3.48,
+    0.1
+   ],
+   "avg_excess_small_pct": -2.64,
+   "excess_small_ci95_pct": [
+    -4.41,
+    -0.85
    ]
   },
   "Raised holdings 10%+": {
@@ -214,6 +344,16 @@
    "excess_ci95_pct": [
     -4.36,
     -0.23
+   ],
+   "avg_excess_ew_pct": -1.35,
+   "excess_ew_ci95_pct": [
+    -3.34,
+    0.81
+   ],
+   "avg_excess_small_pct": -2.25,
+   "excess_small_ci95_pct": [
+    -4.2,
+    -0.07
    ]
   },
   "Raised holdings under 10%": {
@@ -228,6 +368,16 @@
    "excess_ci95_pct": [
     -3.57,
     1.08
+   ],
+   "avg_excess_ew_pct": -0.25,
+   "excess_ew_ci95_pct": [
+    -2.53,
+    2.09
+   ],
+   "avg_excess_small_pct": -1.29,
+   "excess_small_ci95_pct": [
+    -3.56,
+    1.05
    ]
   },
   "$1M+ purchase": {
@@ -242,6 +392,16 @@
    "excess_ci95_pct": [
     -6.59,
     -1.12
+   ],
+   "avg_excess_ew_pct": -3.09,
+   "excess_ew_ci95_pct": [
+    -5.83,
+    -0.33
+   ],
+   "avg_excess_small_pct": -3.68,
+   "excess_small_ci95_pct": [
+    -6.35,
+    -0.95
    ]
   },
   "2+ of the patterns (cluster, CEO/CFO, small, drop, raised 10%+)": {
@@ -256,6 +416,16 @@
    "excess_ci95_pct": [
     -5.32,
     -0.78
+   ],
+   "avg_excess_ew_pct": -1.95,
+   "excess_ew_ci95_pct": [
+    -4.22,
+    0.37
+   ],
+   "avg_excess_small_pct": -3.03,
+   "excess_small_ci95_pct": [
+    -5.27,
+    -0.71
    ]
   },
   "3+ of the patterns": {
@@ -270,6 +440,16 @@
    "excess_ci95_pct": [
     -7.47,
     -0.49
+   ],
+   "avg_excess_ew_pct": -3.06,
+   "excess_ew_ci95_pct": [
+    -6.46,
+    0.53
+   ],
+   "avg_excess_small_pct": -3.8,
+   "excess_small_ci95_pct": [
+    -7.2,
+    -0.26
    ]
   },
   "None of the patterns": {
@@ -284,6 +464,16 @@
    "excess_ci95_pct": [
     -3.01,
     3.29
+   ],
+   "avg_excess_ew_pct": 0.65,
+   "excess_ew_ci95_pct": [
+    -2.25,
+    4.11
+   ],
+   "avg_excess_small_pct": -0.02,
+   "excess_small_ci95_pct": [
+    -2.9,
+    3.33
    ]
   }
  },
@@ -300,6 +490,16 @@
    "excess_ci95_pct": [
     -6.57,
     -1.12
+   ],
+   "avg_excess_ew_pct": -1.45,
+   "excess_ew_ci95_pct": [
+    -4.14,
+    1.3
+   ],
+   "avg_excess_small_pct": 0.08,
+   "excess_small_ci95_pct": [
+    -2.52,
+    2.9
    ]
   },
   "2025": {
@@ -314,6 +514,16 @@
    "excess_ci95_pct": [
     -2.31,
     3.15
+   ],
+   "avg_excess_ew_pct": 3.44,
+   "excess_ew_ci95_pct": [
+    0.78,
+    6.28
+   ],
+   "avg_excess_small_pct": -3.31,
+   "excess_small_ci95_pct": [
+    -5.96,
+    -0.45
    ]
   },
   "2026": {
@@ -328,6 +538,16 @@
    "excess_ci95_pct": [
     -8.66,
     -3.79
+   ],
+   "avg_excess_ew_pct": -8.29,
+   "excess_ew_ci95_pct": [
+    -10.67,
+    -5.72
+   ],
+   "avg_excess_small_pct": -5.22,
+   "excess_small_ci95_pct": [
+    -7.61,
+    -2.73
    ]
   }
  }
