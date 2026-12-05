@@ -180,10 +180,10 @@ def summarize(results: List[Dict[str, Any]], sizes: Optional[List[float]] = None
 
 def equal_weight_stats(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Average excess over the equal-weight S&P 500 (RSP), when it was priced for every trade."""
-    ew = [r.get("ew_excess") for r in results]
-    if not ew or any(e is None for e in ew):
+    ew = [r["ew_excess"] for r in results if r.get("ew_excess") is not None]
+    if not ew:  # RSP's price history doesn't reach the oldest trades; those are left out of this column
         return {}
-    return {"avg_excess_ew_pct": round(statistics.mean(ew) * 100, 2),
+    return {"avg_excess_ew_pct": round(statistics.mean(ew) * 100, 2), "ew_trades": len(ew),
             "excess_ew_ci95_pct": [round(x * 100, 2) for x in bootstrap_ci(ew)] if len(ew) >= 5 else None}
 
 
@@ -303,14 +303,15 @@ def render_markdown(report: Dict[str, Any]) -> str:
     lines += ["", "**95% range for the average excess** (bootstrap): if the range includes 0, the scenario hasn't "
               "shown it beats SPY yet. The last two columns measure against the equal-weight S&P 500 (RSP) instead, a fairer "
               "yardstick when a few giant companies lead the market.", "",
-              "| Scenario | Avg excess | 95% range | Vs equal-weight (RSP) | RSP 95% range |", "|---|---|---|---|---|"]
+              "| Scenario | Avg excess | 95% range | Vs equal-weight (RSP) | RSP 95% range | Trades with RSP prices |",
+              "|---|---|---|---|---|---|"]
     for name, s in report["scenarios"].items():
         if s.get("excess_ci95_pct"):
             lo, hi = s["excess_ci95_pct"]
             ew, ew_ci = s.get("avg_excess_ew_pct"), s.get("excess_ew_ci95_pct")
             lines.append(f"| {name} | {s['avg_excess_pct']:+.2f} pts | {lo:+.2f} to {hi:+.2f} | "
                          f"{f'{ew:+.2f} pts' if ew is not None else '–'} | "
-                         f"{f'{ew_ci[0]:+.2f} to {ew_ci[1]:+.2f}' if ew_ci else '–'} |")
+                         f"{f'{ew_ci[0]:+.2f} to {ew_ci[1]:+.2f}' if ew_ci else '–'} | {s.get('ew_trades', 0)} |")
     for title, key in (("By member (current rules, 10+ trades)", "by_member"), ("By year disclosed (current rules)", "by_year")):
         rows = report.get(key) or {}
         if rows:
