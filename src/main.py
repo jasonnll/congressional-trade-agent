@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, database as db, performance, score_test
+from src import broker, config, danelfin, database as db, performance, score_test
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -414,7 +414,9 @@ def queue_time_stops(now: datetime, log: List[str]) -> None:
         days_held = (now - _parse_ts(pos["opened_at"])).days
         limit = pos.get("time_stop_days") or config.TIME_STOP_DAYS
         if days_held >= limit and not pos["pending_exit_reason"]:
-            support = still_supported(pos, now)
+            # Outside pickers (DANELFIN) are measured as they pick: no extension from Congress or insider buys.
+            unfiltered = pos.get("signal_tier") in config.UNFILTERED_SLEEVES
+            support = None if unfiltered else still_supported(pos, now)
             new_limit = min(limit + config.TIME_STOP_EXTENSION_DAYS, config.MAX_HOLD_DAYS)
             if support and new_limit > days_held:
                 db.update_position(pos["id"], time_stop_days=new_limit)
@@ -483,6 +485,8 @@ def insider_cluster(row: Dict[str, Any]) -> bool:
 
 def position_size(row: Dict[str, Any], tier: str) -> float:
     """Dollar size of a buy: bigger for stronger evidence, never above MAX_NOTIONAL_PER_TRADE."""
+    if tier == "DANELFIN":  # equal size for every pick, so the sleeve compares pick for pick
+        return min(config.DANELFIN_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
     if tier == "INSIDER":
         if row.get("filer_type") == "executive":
             size = config.EXECUTIVE_NOTIONAL
@@ -580,8 +584,11 @@ def sector_problem(ticker: str, size: float) -> Optional[str]:
     name = sectors.sector(ticker)
     if not name or name == "Other":
         return None
-    limit = config.SECTOR_MAX_SHARE * sum(config.SLEEVE_CAPS.values())
-    held = sum(p["notional_amount"] for p in db.get_all_open_positions() if sectors.sector(p["ticker"]) == name)
+    # Outside-picker sleeves (UNFILTERED_SLEEVES) are neither checked nor counted, so they don't change this cap.
+    limit = config.SECTOR_MAX_SHARE * sum(cap for k, cap in config.SLEEVE_CAPS.items()
+                                          if k not in config.UNFILTERED_SLEEVES)
+    held = sum(p["notional_amount"] for p in db.get_all_open_positions()
+               if p.get("signal_tier") not in config.UNFILTERED_SLEEVES and sectors.sector(p["ticker"]) == name)
     if held + size > limit:
         return f"sector cap: {name} ${held:,.0f} open + ${size:,.0f} > ${limit:,.0f} ({config.SECTOR_MAX_SHARE:.0%} of budget)"
     return None
@@ -599,13 +606,14 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
         db.set_execution_status(row["trade_uid"], "SKIPPED", f"{tier} sleeve already holds {row['ticker']}")
         log.append(f"  - *Buy skipped*: {row['ticker']} ({row['member_name']}): {tier} sleeve already holds it")
         return False
-    illiquid = liquidity_problem(row["ticker"])
+    unfiltered = tier in config.UNFILTERED_SLEEVES  # outside picker: bought exactly as picked
+    illiquid = None if unfiltered else liquidity_problem(row["ticker"])
     if illiquid:
         db.set_execution_status(row["trade_uid"], "SKIPPED", illiquid)
         log.append(f"  - *Buy skipped*: {row['ticker']} ({illiquid})")
         return False
     size = position_size(row, tier)
-    crowded = sector_problem(row["ticker"], size)
+    crowded = None if unfiltered else sector_problem(row["ticker"], size)
     if crowded:  # stays queued: room may open up before the signal expires
         db.set_execution_status(row["trade_uid"], "PENDING", crowded)
         log.append(f"  - *Buy deferred*: {row['ticker']} ({crowded})")
@@ -637,10 +645,10 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
 
 def process_buys(today: date, log: List[str]) -> int:
     opened = 0
-    if breaker_paused(log):
-        return 0
     # Strongest signals first, so a duplicate ticker keeps the highest-conviction filer.
     pending = sorted(db.get_filings_by_status("PENDING"), key=_buy_priority)
+    if breaker_paused(log):  # the breaker holds our own sleeves; outside pickers keep buying as they pick
+        pending = [r for r in pending if r.get("signal_tier") in config.UNFILTERED_SLEEVES]
     for row in pending:
         try:
             opened += _buy_one(row, today, log)
@@ -728,6 +736,12 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
     stats.update(ingest(filings, today, log))
 
     services: Dict[str, Dict[str, Any]] = {}
+    if trade or use_ai:  # Danelfin AI sleeve: queue today's AI Score 10 picks (no Claude call)
+        try:
+            stats["danelfin_queued"] = danelfin.queue_picks(today, log, health=services)
+        except Exception as e:  # an outside data source must never block the rest of the run
+            logger.warning("Danelfin picks not queued: %s", e)
+            log.append(f"- Danelfin picks not queued: {type(e).__name__}: {e}")
     if use_ai:
         congress_catchup(today, log)
         stats["evaluated"] = evaluate_pending(today, log, client=ai_client, health=services)

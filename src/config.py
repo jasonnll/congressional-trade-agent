@@ -102,12 +102,35 @@ TIME_STOP_DAYS = 90                 # default holding period (Congress standard 
 # Filing lag = disclosure date - transaction date.
 BASE_NOTIONAL = 100.00
 SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-conviction",
-                 "INSIDER": "Insiders & executive"}
+                 "INSIDER": "Insiders & executive", "DANELFIN": "Danelfin AI picks"}
+
+# --- Danelfin AI sleeve (2026-12-04, at the owner's request) ----------------------------------------
+# An outside AI stock picker traded pick for pick, as a benchmark for the Congress and insider sleeves. Every
+# stock Danelfin rates AI Score 10 (its top rating: the highest probability of beating the S&P 500 over the next
+# 3 months) is bought for DANELFIN_NOTIONAL in its own DANELFIN sleeve and held DANELFIN_HOLD_DAYS (Danelfin's own
+# 3-month horizon), so the whole test runs on Danelfin's picks alone. No Claude score, no sector cap, no liquidity
+# floor, no circuit breaker, no rotation, no hold extension. The code-level safety rules (paper mode, per-order
+# cap, sleeve cap, cash only, market hours, idempotency, PDT) still apply.
+# Data: the free Danelfin API (500 calls/month): GET /ranking?date=...&aiscore=10, at most once per market day.
+DANELFIN_API_KEY = _secret("DANELFIN_API_KEY")
+DANELFIN_API = "https://apirest.danelfin.com"
+DANELFIN_NOTIONAL = 200.00
+DANELFIN_SLEEVE_EXPOSURE = 5000.00
+DANELFIN_HOLD_DAYS = 90
+DANELFIN_MIN_AISCORE = 10
+DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall back to the latest of these days
+DANELFIN_MAX_CALLS_PER_DAY = 12     # keeps the free tier's 500 calls/month safe even on a bad day
+DANELFIN_TEST_START = "2026-12-04"
+
 TIERS = {
     "STANDARD": {"notional": BASE_NOTIONAL, "max_lag_days": 45, "time_stop_days": TIME_STOP_DAYS},
     "HIGH": {"notional": 250.00, "max_lag_days": 45, "time_stop_days": 180},
     "INSIDER": {"notional": BASE_NOTIONAL, "max_lag_days": None, "time_stop_days": 180},
+    "DANELFIN": {"notional": DANELFIN_NOTIONAL, "max_lag_days": None, "time_stop_days": DANELFIN_HOLD_DAYS},
 }
+# Sleeves whose buys skip the portfolio filters (sector cap, liquidity floor, circuit breaker, rotation, hold
+# extension): outside pickers measured exactly as they pick.
+UNFILTERED_SLEEVES = {"DANELFIN"}
 # Position size by signal strength (all within MAX_NOTIONAL_PER_TRADE):
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
 # Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
@@ -141,7 +164,8 @@ MIN_SHARE_PRICE = 2.00
 MIN_IEX_DOLLAR_VOLUME = 25_000.00
 LIQUIDITY_LOOKBACK_DAYS = 20
 # Budget per sleeve (sum of its open positions). The two Congress sleeves share MAX_SLEEVE_EXPOSURE.
-SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "INSIDER": INSIDER_SLEEVE_EXPOSURE}
+SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "INSIDER": INSIDER_SLEEVE_EXPOSURE,
+               "DANELFIN": DANELFIN_SLEEVE_EXPOSURE}
 HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
 CONGRESS_MIN_AMOUNT_USD = 15_001.00         # buys in the $1,001-$15,000 bucket are not signals...
@@ -219,7 +243,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-03.1"  # score test: Congress passes at 6; size x0.5 at 6, x1.5 at 8+ (all sleeves)
+RULES_VERSION = "2026-12-04.1"  # new DANELFIN sleeve: Danelfin AI Score 10 picks, $200 each, $5k cap, 90-day hold
+# Previous: "2026-12-03.1" score test: Congress passes at 6; size x0.5 at 6, x1.5 at 8+ (all sleeves)
 # Previous: "2026-12-02.1" $1,001-$15,000 buys by members/spouses ($50 size) + one-time Congress catch-up
 # Previous: "2026-11-27.1" filing lag 45 days for STANDARD (was 15) and HIGH (was 30): the STOCK Act deadline
 
