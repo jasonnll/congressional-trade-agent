@@ -1412,3 +1412,27 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,422 in / 488 out tokens; claude-sonnet-5-5: 1 calls, 2,422 in / 367 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-07 22:18:03 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5161 (new: 9, stale: 0, sells: 2, skipped: 4, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-07: 68 stock(s) at AI Score 10, 68 already held or queued, 0 new pick(s) queued
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TISI (Roeder Clinton William) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CUBI (Sidhu Samvir S.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2266 of 2305 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-6.78 (-4.52%) vs SPY $-3.64 (-2.43%); closed win rate –%
+- **Performance (Insiders & executive)**: 73 positions, $6,300 / $15,000 open; P&L $+24.49 (+0.31%) vs SPY $-16.04 (-0.21%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 65 positions, $13,000 / $15,000 open; P&L $-136.83 (-1.05%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,130 in / 1,280 out tokens; claude-sonnet-5-5: 3 calls, 7,130 in / 1,286 out tokens
+
+---
