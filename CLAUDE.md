@@ -68,7 +68,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 - `python -m src.insider_backtest` ("Insider Backtest" workflow) replays SEC Form 4 insider purchases (quarterly SEC data sets, `INSIDER_BACKTEST_QUARTERS`, default 12) through the insider rules and tests patterns (clusters, CEO/CFO, size, prior drop, holding increase, $1M+); writes `reports/insider_backtest.md` / `.json` with SPY, RSP and IWM comparisons. No AI score; delisted stocks drop out. Read-only.
 
 ## Cost controls (2026-11-25)
-- Runs: four a day on market days (8:17, 10:17, 14:17, 17:17 ET), started by Zapier; there is no GitHub cron.
+- Runs: four a day on market days (8:17, 9:35, 14:17, 17:17 ET), started by Zapier; there is no GitHub cron. The 9:35 run (since 2026-12-07, was 10:17) is the first that can trade: five minutes after the open, so the opening auction has printed and spreads have narrowed.
 - Two-step rating (`config.SCREEN_MODEL`, default `claude-haiku-5-5`): every signal is screened by the cheaper model; only those it scores at least the filer type's pass mark minus `SCREEN_MARGIN` (1) get a final score from `ANTHROPIC_MODEL`. If the screen model fails, the main model scores directly. `ANTHROPIC_SCREEN_MODEL=""` turns the screen off.
 - Scanned (image-only) House PTRs are read by Claude (`src/pdf_reader.py`, `PDF_READER_MODEL`) once each when they arrive: at most `MAX_PDF_TRANSCRIPTIONS_PER_RUN` per run and `MAX_PDF_TRANSCRIPTION_ATTEMPTS` tries per document. Rows marked unreadable, without a printed ticker, or not common stock are dropped. Status becomes `AI_READ` (still listed for review); a manual transcription in `data/manual_filings/` always overrides it.
 
