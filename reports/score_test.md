@@ -1,6 +1,6 @@
 # Score test: AI 6 vs 7 vs 8+
 
-Generated 2026-12-04 22:17 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
+Generated 2026-12-07 13:18 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
 
 Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Every sleeve sizes by score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $250 per trade). The scoring rubric did not change.
 
@@ -10,7 +10,7 @@ Real fills, marked to the latest close (open) or exit (closed). SPY = the same d
 | Group | Score | Positions | Invested | Closed | P&L | Return | SPY same $ | vs SPY | Beat SPY |
 |---|---|---|---|---|---|---|---|---|---|
 | Congress | 6 | 2 (too few) | $50.00 | 0 | $-2.83 | -5.66% | -1.48% | -4.18 pts | 0% |
-| Congress | 7 | 2 (too few) | $100.00 | 0 | $-1.58 | -1.58% | -1.48% | -0.10 pts | 50% |
+| Congress | 7 | 2 (too few) | $100.00 | 0 | $-1.62 | -1.62% | -1.48% | -0.14 pts | 50% |
 | Congress | 8+ | 0 | | | | | | | |
 | Insiders & executive | 6 | 0 | | | | | | | |
 | Insiders & executive | 7 | 1 (too few) | $100.00 | 0 | $+0.87 | +0.87% | +0.00% | +0.87 pts | 100% |
@@ -25,9 +25,9 @@ Stock return from the first close on/after the decision date, minus SPY over the
 | Congress | 6 | 2 | 2 | 2 (too few) | -3.26 pts | -3.26 pts | 50% |
 | Congress | 7 | 0 | 0 | 0 | - | - | - |
 | Congress | 8+ | 0 | 0 | 0 | - | - | - |
-| Insiders & executive | 5 or lower (rejected) | 7 | 0 | 5 (too few) | +1.10 pts | +2.60 pts | 60% |
-| Insiders & executive | 6 | 10 | 0 | 3 (too few) | +1.10 pts | +2.03 pts | 67% |
-| Insiders & executive | 7 | 11 | 11 | 6 (too few) | +2.17 pts | +2.67 pts | 67% |
+| Insiders & executive | 5 or lower (rejected) | 13 | 0 | 5 (too few) | +1.10 pts | +2.60 pts | 60% |
+| Insiders & executive | 6 | 11 | 0 | 4 (too few) | +1.19 pts | +1.75 pts | 75% |
+| Insiders & executive | 7 | 14 | 14 | 6 (too few) | +2.17 pts | +2.67 pts | 67% |
 | Insiders & executive | 8+ | 3 | 3 | 0 | - | - | - |
 
 Groups under 20 results are marked *too few*: differences there are noise. Holds run 90-180 days, so early numbers mostly reflect a few weeks of price moves.

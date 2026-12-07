@@ -1266,3 +1266,45 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 14,160 in / 2,031 out tokens; claude-sonnet-5-5: 5 calls, 11,793 in / 1,136 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-07 13:18:13 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5142 (new: 26, stale: 0, sells: 1, skipped: 15, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-07: 68 stock(s) at AI Score 10, 0 already held or queued, 68 new pick(s) queued
+- **EVALUATED**: BHVN (Yetimoglu John) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SFUNY (Mo Tianquan) | Score: 5 | Should Trade: False
+- **EVALUATED**: FUN (JAFFER REHAN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PLBY (Docler Holding S.a r.l.) | Score: 5 | Should Trade: False
+- **EVALUATED**: NTRP (Jiang David T) | Score: 5 | Should Trade: False
+- **EVALUATED**: VANI (Williams Gregg) | Score: 4 | Should Trade: False
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False
+- **EVALUATED**: NTHI (Heshmatpour Amir F) | Score: 5 | Should Trade: False
+- **EVALUATED**: GRAB (TISHMAN STEVEN) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+  - *Fill corrected*: RMIX bought 14.3458 shares (ledger had 5)
+  - *Fill corrected*: ALDX bought 97.0777 shares (ledger had 64)
+  - *Fill corrected*: HSHP bought 6.40962 shares (ledger had 4)
+  - *Fill corrected*: BORR sold 25.5729 shares (ledger had 6)
+  - *Fill corrected*: TMS sold 22.9335 shares (ledger had 19)
+  - *Fill corrected*: SUNS bought 15.4068 shares (ledger had 1)
+  - *Fill corrected*: KDK bought 86.1983 shares (ledger had 70)
+  - *Fill corrected*: MNR bought 12.7864 shares (ledger had 5)
+  - *Fill corrected*: SKYD bought 14.9462 shares (ledger had 6)
+  - *Fill corrected*: OTF bought 10.6941 shares (ledger had 2)
+  - *Fill corrected*: GLXY bought 21.4012 shares (ledger had 18)
+- Price since trade updated for 2246 of 2286 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-4.45 (-2.97%) vs SPY $-2.22 (-1.48%); closed win rate –%
+- **Performance (Insiders & executive)**: 61 positions, $4,950 / $15,000 open; P&L $+153.34 (+2.38%) vs SPY $+32.14 (+0.50%); closed win rate 60%
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 23,679 in / 3,791 out tokens; claude-sonnet-5-5: 6 calls, 14,235 in / 1,664 out tokens
+
+---
