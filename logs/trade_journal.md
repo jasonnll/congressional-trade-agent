@@ -1308,3 +1308,107 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 10 calls, 23,679 in / 3,791 out tokens; claude-sonnet-5-5: 6 calls, 14,235 in / 1,664 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-07 15:17:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5152 (new: 10, stale: 0, sells: 0, skipped: 9, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 77
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-07: 68 stock(s) at AI Score 10, 68 already held or queued, 0 new pick(s) queued
+- **EVALUATED**: TMS (Brown Michael Ashby Sutherland) | Score: 8 | Should Trade: True | Tier: INSIDER
+  - **EXECUTED BUY** (INSIDER sleeve): $250.00 on TMS (Brown Michael Ashby Sutherland), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on JBS (Batista Joesley Mendonca), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ABTC (Mateen Justin), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on BHVN (Yetimoglu John), hold up to 180d
+  - *Buy skipped*: FUN (JAFFER REHAN): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LAB (Casdin Partners Master Fund, L.P.), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on XRN (Fitzgerald Charles), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on KRT (Yu Alan), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on HSIC (DANIEL WILLIAM K), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on PNNT (PENN ARTHUR H), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on PFLT (PENN ARTHUR H), hold up to 180d
+  - *Buy skipped*: BBCI (illiquid: $3,969/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: PFLT (PENN ARTHUR H): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on FCPT (Lenehan William H), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on GPRE (Sweeney Patrick Francis), hold up to 180d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on ASB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on ATLO (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on AVBC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BAC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BBT (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BBVA (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BCS (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BFST (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BMO (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BNS (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BP (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BPOP (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BSVN (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on BUSE (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CAC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CCBG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CFBK (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CHCO (Danelfin AI), hold up to 90d
+  - *Buy skipped*: CLST (CLST not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CM (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on COSO (Danelfin AI), hold up to 90d
+  - *Buy skipped*: CPBI (CPBI not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CVBF (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CZNC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on DAC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on E (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on EWBC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FBIZ (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FBLA (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FCF (Danelfin AI), hold up to 90d
+  - *Buy skipped*: FDSB (FDSB not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FMBH (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FMNB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FRST (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on FSUN (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on GABC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on GSL (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on HAFC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on HBAN (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on IBCP (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on INDB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on ING (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on JMSB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on JPM (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on KB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on LYG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on MBWM (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on MFG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on MUFG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NBBK (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NBHC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NIC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NKSH (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NMM (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NTB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NWFL (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on NWG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on PBAM (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on QCRH (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on RY (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SAN (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SBLK (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SFBC (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SMFG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on STT (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on TOWN (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on UBSI (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on USB (Danelfin AI), hold up to 90d
+- Price since trade updated for 2256 of 2296 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-4.83 (-3.22%) vs SPY $-3.10 (-2.07%); closed win rate –%
+- **Performance (Insiders & executive)**: 73 positions, $6,300 / $15,000 open; P&L $+104.24 (+1.34%) vs SPY $+2.18 (+0.03%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 65 positions, $13,000 / $15,000 open; P&L $-13.02 (-0.10%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,422 in / 488 out tokens; claude-sonnet-5-5: 1 calls, 2,422 in / 367 out tokens
+
+---
