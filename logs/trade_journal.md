@@ -1509,3 +1509,36 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,359 in / 306 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-08 19:17:50 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5189 (new: 15, stale: 8, sells: 3, skipped: 0, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 1
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: AMPX (Stefan Constantin Ionel); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AMPX (RODRIGUEZ RICARDO C.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AMPX (Stepien Thomas M); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AMPX (Sun Kang); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: ASND (PEDERSEN ANNI LOTTE KIRSTINE SONDERBJERG); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: CUBI (Watkins Philip); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: CUBI (Way T Lawrence); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: CUBI (SIDHU JAY S); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-08: 68 stock(s) at AI Score 10, 68 already held or queued, 0 new pick(s) queued
+- **EVALUATED**: CVBF (Borba George A Jr) | Score: 5 | Should Trade: False
+- **EVALUATED**: ESE (Abson Jeremy) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CNOB (Boswell Stephen T.) | Score: 4 | Should Trade: False
+- **EVALUATED**: SPGI (Carol D. Miller) | Score: 4 | Should Trade: False
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ESE (Abson Jeremy), hold up to 180d
+- Price since trade updated for 2334 of 2375 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-5.68 (-3.79%) vs SPY $-2.88 (-1.92%); closed win rate –%
+- **Performance (Insiders & executive)**: 79 positions, $7,050 / $15,000 open; P&L $+27.11 (+0.32%) vs SPY $+16.88 (+0.20%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 72 positions, $14,400 / $15,000 open; P&L $-142.96 (-0.99%) vs SPY $+68.25 (+0.47%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 9,459 in / 1,508 out tokens; claude-sonnet-5-5: 1 calls, 2,362 in / 344 out tokens
+
+---
