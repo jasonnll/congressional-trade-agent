@@ -1436,3 +1436,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,130 in / 1,280 out tokens; claude-sonnet-5-5: 3 calls, 7,130 in / 1,286 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-08 13:18:02 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5171 (new: 45, stale: 0, sells: 1, skipped: 30, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 14
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: HOOD (Verma Shiv); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-08: 68 stock(s) at AI Score 10, 61 already held or queued, 7 new pick(s) queued
+- **EVALUATED**: BHVN (Yetimoglu John) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ABTC (Mateen Justin) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLXY (Novogratz Michael) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TXO (SIMPSON BOB R) | Score: 5 | Should Trade: False
+- **EVALUATED**: LAB (Casdin Partners Master Fund, L.P.) | Score: 5 | Should Trade: False
+- **EVALUATED**: BH (BIGLARI, SARDAR) | Score: 6 | Should Trade: False
+- **EVALUATED**: ASND (BIENAIME JEAN JACQUES) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FRME (Stewart Michael J) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: AMPX (DIXON DONALD R) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GAM (Stark Eugene S) | Score: 5 | Should Trade: False
+- **EVALUATED**: FSBC (Perry-Smith Robert Truxtun) | Score: 5 | Should Trade: False
+- **EVALUATED**: ARQQ (Bers Jennifer) | Score: 5 | Should Trade: False
+- **EVALUATED**: SPE (GOLDSTEIN PHILLIP) | Score: 5 | Should Trade: False
+- **EVALUATED**: TMC (Mallon Liam M) | Score: 5 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2316 of 2357 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-6.78 (-4.52%) vs SPY $-3.64 (-2.43%); closed win rate –%
+- **Performance (Insiders & executive)**: 73 positions, $6,300 / $15,000 open; P&L $+24.49 (+0.31%) vs SPY $-16.04 (-0.21%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 65 positions, $13,000 / $15,000 open; P&L $-140.59 (-1.08%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 14 calls, 33,125 in / 5,426 out tokens; claude-sonnet-5-5: 9 calls, 21,316 in / 3,676 out tokens
+
+---
