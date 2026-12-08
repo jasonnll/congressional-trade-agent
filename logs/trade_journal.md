@@ -1542,3 +1542,30 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,459 in / 1,508 out tokens; claude-sonnet-5-5: 1 calls, 2,362 in / 344 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-08 22:17:57 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5198 (new: 9, stale: 0, sells: 3, skipped: 3, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: WMB (Wilson Terrance Lane); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WMB (Larsen Larry C); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WMB (PICKLE DEBBIE L.); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-08: 68 stock(s) at AI Score 10, 68 already held or queued, 0 new pick(s) queued
+- **EVALUATED**: RIG (Mohn Frederik Wilhelm) | Score: 5 | Should Trade: False
+- **EVALUATED**: AUGO (Sousa Mauad Bruno) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: WHD (Rosenthal Gary L) | Score: 8 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2343 of 2384 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-5.78 (-3.85%) vs SPY $-2.94 (-1.96%); closed win rate –%
+- **Performance (Insiders & executive)**: 79 positions, $7,050 / $15,000 open; P&L $+14.11 (+0.17%) vs SPY $+14.21 (+0.17%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 72 positions, $14,400 / $15,000 open; P&L $-117.70 (-0.82%) vs SPY $+63.05 (+0.44%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,063 in / 1,064 out tokens; claude-sonnet-5-5: 2 calls, 4,704 in / 331 out tokens
+
+---
