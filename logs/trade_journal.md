@@ -1472,3 +1472,40 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 14 calls, 33,125 in / 5,426 out tokens; claude-sonnet-5-5: 9 calls, 21,316 in / 3,676 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-08 14:35:56 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5174 (new: 3, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 12
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-08: 68 stock(s) at AI Score 10, 68 already held or queued, 0 new pick(s) queued
+- **EVALUATED**: VANI (Williams Gregg) | Score: 3 | Should Trade: False
+  - *Buy skipped*: GLXY (Novogratz Michael): INSIDER sleeve already holds it
+  - *Buy skipped*: BHVN (Yetimoglu John): INSIDER sleeve already holds it
+  - *Buy skipped*: ABTC (Mateen Justin): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $250.00 on BPRE (KAMFAR RAMIN), hold up to 180d
+  - *Buy skipped*: TISI (illiquid: $24,264/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ASND (BIENAIME JEAN JACQUES), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on FRME (Stewart Michael J), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on AMPX (DIXON DONALD R), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on CUBI (Sidhu Samvir S.), hold up to 180d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on AROW (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on CNOB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on DB (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on OFG (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SU (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on TTE (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on WTBA (Danelfin AI), hold up to 90d
+- Price since trade updated for 2319 of 2360 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-5.71 (-3.81%) vs SPY $-2.98 (-1.99%); closed win rate –%
+- **Performance (Insiders & executive)**: 78 positions, $6,950 / $15,000 open; P&L $+9.96 (+0.12%) vs SPY $+12.34 (+0.15%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 72 positions, $14,400 / $15,000 open; P&L $-118.49 (-0.82%) vs SPY $+59.15 (+0.41%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,359 in / 306 out tokens
+
+---
