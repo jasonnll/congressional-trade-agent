@@ -1606,3 +1606,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 12 calls, 28,467 in / 3,999 out tokens; claude-sonnet-5-5: 6 calls, 14,306 in / 1,799 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-09 14:35:48 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5245 (new: 8, stale: 0, sells: 0, skipped: 4, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 7
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-09: 68 stock(s) at AI Score 10, 66 already held or queued, 0 new pick(s) queued, 2 wait for room in the sleeve
+- **EVALUATED**: FRHC (Lukyanov Sergey) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CVM (KERSTEN GEERT R) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BBW (Hurt J. Christopher) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LUMN (Johnson Kathleen E) | Score: 6 | Should Trade: False
+  - *Buy skipped*: GLXY (Novogratz Michael): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on WHD (Rosenthal Gary L), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on BBW (Hurt J. Christopher), hold up to 180d
+  - *Buy skipped*: BHVN (Yetimoglu John): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on AUGO (Sousa Mauad Bruno), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on FRHC (Lukyanov Sergey), hold up to 180d
+  - *Buy skipped*: CVM (illiquid: price $1.05 < $2.00)
+  - *Buy skipped*: TMS (Shiiba Kevin Rikio): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on SHEL (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on TRMK (Danelfin AI), hold up to 90d
+  - **EXECUTED BUY** (DANELFIN sleeve): $200.00 on XOM (Danelfin AI), hold up to 90d
+- Price since trade updated for 2399 of 2440 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-5.98 (-3.99%) vs SPY $-2.92 (-1.95%); closed win rate –%
+- **Performance (Insiders & executive)**: 83 positions, $7,550 / $15,000 open; P&L $+80.10 (+0.89%) vs SPY $+15.20 (+0.17%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-119.12 (-0.79%) vs SPY $+64.49 (+0.43%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 9,451 in / 1,567 out tokens; claude-sonnet-5-5: 4 calls, 9,451 in / 1,351 out tokens
+
+---
