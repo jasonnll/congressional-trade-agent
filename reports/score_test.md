@@ -1,6 +1,6 @@
 # Score test: AI 6 vs 7 vs 8+
 
-Generated 2026-12-08 22:17 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
+Generated 2026-12-09 13:17 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
 
 Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Every sleeve sizes by score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $250 per trade). The scoring rubric did not change.
 
@@ -25,9 +25,9 @@ Stock return from the first close on/after the decision date, minus SPY over the
 | Congress | 6 | 2 | 2 | 2 (too few) | -7.13 pts | -7.13 pts | 50% |
 | Congress | 7 | 0 | 0 | 0 | - | - | - |
 | Congress | 8+ | 0 | 0 | 0 | - | - | - |
-| Insiders & executive | 5 or lower (rejected) | 24 | 0 | 11 (too few) | +2.47 pts | +1.96 pts | 73% |
-| Insiders & executive | 6 | 12 | 0 | 10 (too few) | -1.26 pts | -0.11 pts | 50% |
-| Insiders & executive | 7 | 24 | 24 | 17 (too few) | +0.64 pts | -0.33 pts | 47% |
-| Insiders & executive | 8+ | 6 | 6 | 3 (too few) | -4.69 pts | -2.89 pts | 0% |
+| Insiders & executive | 5 or lower (rejected) | 31 | 0 | 12 (too few) | +2.23 pts | +1.71 pts | 67% |
+| Insiders & executive | 6 | 14 | 0 | 10 (too few) | -1.26 pts | -0.11 pts | 50% |
+| Insiders & executive | 7 | 26 | 26 | 17 (too few) | +0.64 pts | -0.33 pts | 47% |
+| Insiders & executive | 8+ | 7 | 7 | 3 (too few) | -4.69 pts | -2.89 pts | 0% |
 
 Groups under 20 results are marked *too few*: differences there are noise. Holds run 90-180 days, so early numbers mostly reflect a few weeks of price moves.

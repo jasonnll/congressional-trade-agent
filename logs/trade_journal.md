@@ -1569,3 +1569,40 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,063 in / 1,064 out tokens; claude-sonnet-5-5: 2 calls, 4,704 in / 331 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-09 13:17:55 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5237 (new: 45, stale: 0, sells: 4, skipped: 29, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 12
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: FIVN (Dignan Andy); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FIVN (Meriweather Tiffany N.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FIVN (Mansharamani Leena); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FIVN (Lee Bryan M); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-09: 68 stock(s) at AI Score 10, 63 already held or queued, 3 new pick(s) queued, 2 wait for room in the sleeve
+- **EVALUATED**: BHVN (Yetimoglu John) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CBIO (Fairmount Funds Management LLC) | Score: 6 | Should Trade: False
+- **EVALUATED**: GLXY (Novogratz Michael) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: DDS (CONNOR ROBERT C) | Score: 5 | Should Trade: False
+- **EVALUATED**: ATCH (Patel Sandip I) | Score: 5 | Should Trade: False
+- **EVALUATED**: LEE (Hoffmann David Henry) | Score: 4 | Should Trade: False
+- **EVALUATED**: FSBC (Perry-Smith Robert Truxtun) | Score: 5 | Should Trade: False
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 6 | Should Trade: False
+- **EVALUATED**: TMS (Shiiba Kevin Rikio) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CCB (HOVDE STEVEN D) | Score: 5 | Should Trade: False
+- **EVALUATED**: NTB (Lynch Mark T) | Score: 5 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2391 of 2432 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-5.78 (-3.85%) vs SPY $-2.94 (-1.96%); closed win rate –%
+- **Performance (Insiders & executive)**: 79 positions, $7,050 / $15,000 open; P&L $+14.11 (+0.17%) vs SPY $+14.21 (+0.17%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 72 positions, $14,400 / $15,000 open; P&L $-117.70 (-0.82%) vs SPY $+63.05 (+0.44%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 12 calls, 28,467 in / 3,999 out tokens; claude-sonnet-5-5: 6 calls, 14,306 in / 1,799 out tokens
+
+---
