@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, danelfin, database as db, performance, score_test, track_record
+from src import broker, config, danelfin, database as db, market, performance, score_test, track_record
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -813,6 +813,11 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
             score_test.write(now)
         except Exception as e:
             logger.warning("Score test report not written: %s", e)
+        try:  # market overview for the dashboard (display only); must never block trading
+            market.update(now, log)
+        except Exception as e:
+            logger.warning("Market overview not updated: %s", e)
+            log.append(f"- Market overview not updated: {type(e).__name__}: {e}")
 
     log.append(f"- **AI usage this run**: {usage_line()}")
     generate_trade_journal(stats, log, now)

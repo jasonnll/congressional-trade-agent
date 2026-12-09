@@ -59,6 +59,12 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setattr(score_test, "REPORT_PATH", tmp_path / "score_test.md")
     from src import sectors
     monkeypatch.setattr(sectors, "sector", lambda ticker: None)  # no SEC lookups in tests unless a test sets one  # single-model scoring unless a test turns the screen on
+    from src import market
+
+    def no_network(*a, **k):
+        raise RuntimeError("no network in tests")
+    monkeypatch.setattr(market, "alpaca_bars", no_network)  # market overview: no Alpaca or Cboe calls in tests
+    monkeypatch.setattr(market, "http_json", no_network)
     broker.set_trading_client(None)
     database.init_db()
     yield
