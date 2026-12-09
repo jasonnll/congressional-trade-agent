@@ -111,6 +111,10 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 ## Dashboard portfolio view (`src/portfolio.py`)
 - `/api/portfolio` (and `api/portfolio.json` on the static site): per-sleeve holdings with shares, average fill, latest close, cost, market value, unrealized and realized gain/loss (from actual fills), budget used vs cap; plus queued buys (PENDING, with expiry and planned size when the trading libraries are installed) and queued sells (`pending_exit_reason`). Read-only; changes no trading rule.
 
+## Dashboard market overview (`src/market.py`, since 2026-12-09)
+- A Markets strip at the top of the dashboard shows the latest regular session (9:30-16:00 ET) for the S&P 500, Dow, Nasdaq-100 and Russell 2000 through their ETFs (SPY, DIA, QQQ, IWM; 5-minute Alpaca IEX bars, change vs the previous session's last bar) and the VIX from Cboe's delayed JSON (`cdn.cboe.com`, ~15 min late). The Alpaca plan has no index data (index endpoint answers 403), hence the ETFs.
+- `market.update` runs at the end of every scoring/trading run (never blocks trading) and stores meta `market_overview`; the static site exports it as `api/market.json`, and the local dashboard with keys refreshes it live every 2 minutes (`/api/market`). A failed source is listed in `errors` and shown as unavailable. Display only: no trading rule reads it, so `RULES_VERSION` is unchanged.
+
 ## Commands
 - Tests: `.venv/bin/python -m pytest -q`
 - Pipeline: `python -m src.main` (`--no-trade`, `--ingest-only`)

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
-from src import broker, config, database as db, performance, portfolio
+from src import broker, config, database as db, market, performance, portfolio
 from src.summary import build_summary
 from src.ingestion import fetch_insider_clusters
 from src.main import run_pipeline
@@ -36,6 +36,7 @@ PORT = int(os.getenv("DASHBOARD_PORT", "8765"))
 _ingest_lock = threading.Lock()
 _account_cache: Tuple[float, Dict[str, Any]] = (0.0, {})
 _cluster_cache: Tuple[float, List[Dict[str, Any]]] = (0.0, [])
+_market_cache: Tuple[float, Dict[str, Any]] = (0.0, {})
 
 SOURCE_DB = Path(config.DB_PATH)
 VIEW_DB = SOURCE_DB.parent / ".dashboard" / SOURCE_DB.name
@@ -117,6 +118,23 @@ def account_info() -> Dict[str, Any]:
     return info
 
 
+def market_overview() -> Dict[str, Any]:
+    """Live (refreshed every 2 minutes) when this machine has Alpaca keys; otherwise the last bot run's snapshot."""
+    global _market_cache
+    if view_only():
+        return market.overview()
+    ts, cached = _market_cache
+    if time.time() - ts < 120 and cached:
+        return cached
+    try:
+        snap = market.snapshot()
+    except Exception as e:
+        logger.warning("Market overview failed: %s", e)
+        snap = market.overview()
+    _market_cache = (time.time(), snap)
+    return snap
+
+
 def summary() -> Dict[str, Any]:
     return build_summary(insider_clusters() if config.ENABLE_INSIDERS else [], account_info(), view_only())
 
@@ -145,6 +163,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/positions": db.all_positions,
             "/api/performance": performance.summary,
             "/api/portfolio": portfolio.portfolio,
+            "/api/market": market_overview,
         }
         if url.path not in routes:
             self._json({"error": "not found"}, 404)
