@@ -1677,3 +1677,46 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 4,721 in / 754 out tokens; claude-sonnet-5-5: 2 calls, 4,721 in / 329 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-09 22:17:41 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5304 (new: 37, stale: 0, sells: 2, skipped: 13, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 22
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-09: 68 stock(s) at AI Score 10, 66 already held or queued, 0 new pick(s) queued, 2 wait for room in the sleeve
+- **EVALUATED**: PAM (Mindlin Marcos Marcelo) | Score: 5 | Should Trade: False
+- **EVALUATED**: PNNT (PENN ARTHUR H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: HTLM (Phua Yong Tat) | Score: 5 | Should Trade: False
+- **EVALUATED**: HTLM (Phua Yong Pin) | Score: 5 | Should Trade: False
+- **EVALUATED**: TEX (OCONNELL MAUREEN) | Score: 6 | Should Trade: False
+- **EVALUATED**: MSFT (John J. McGuire III) | Score: 4 | Should Trade: False
+- **EVALUATED**: MU (John J. McGuire III) | Score: 5 | Should Trade: False
+- **EVALUATED**: AVGO (John J. McGuire III) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: AMZN (John J. McGuire III) | Score: 4 | Should Trade: False
+- **EVALUATED**: GEHC (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: BEP (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: AAPL (Maria Elvira Salazar) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: AMZN (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: GWW (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: PFE (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: NVDA (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: NVDA (Maria Elvira Salazar) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: MSFT (Maria Elvira Salazar) | Score: 5 | Should Trade: False
+- **EVALUATED**: META (Maria Elvira Salazar) | Score: 5 | Should Trade: False
+- **EVALUATED**: META (Maria Elvira Salazar) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: MRVL (Maria Elvira Salazar) | Score: 4 | Should Trade: False
+- **EVALUATED**: MMM (Maria Elvira Salazar) | Score: 3 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2456 of 2500 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-6.33 (-4.22%) vs SPY $-2.94 (-1.96%); closed win rate –%
+- **Performance (Insiders & executive)**: 83 positions, $7,550 / $15,000 open; P&L $+76.92 (+0.85%) vs SPY $+14.64 (+0.16%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-183.18 (-1.22%) vs SPY $+63.77 (+0.43%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 22 calls, 54,520 in / 11,615 out tokens; claude-sonnet-5-5: 16 calls, 45,361 in / 6,734 out tokens
+
+---
