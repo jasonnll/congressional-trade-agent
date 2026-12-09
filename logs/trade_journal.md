@@ -1641,3 +1641,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,451 in / 1,567 out tokens; claude-sonnet-5-5: 4 calls, 9,451 in / 1,351 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-09 19:18:06 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5268 (new: 23, stale: 7, sells: 7, skipped: 7, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FRHC (Yerdessov Azamat); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FRHC (Lee Alexey); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FRHC (Gamble Andrew); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WHD (Bender Joel); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WHD (Bender Scott); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WHD (Bender Scott); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: WHD (Bender Joel); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-09: 68 stock(s) at AI Score 10, 66 already held or queued, 0 new pick(s) queued, 2 wait for room in the sleeve
+- **EVALUATED**: BULL (Wang Anquan) | Score: 6 | Should Trade: False
+- **EVALUATED**: LKFN (WELCH M SCOTT) | Score: 6 | Should Trade: False
+- Price since trade updated for 2422 of 2463 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-7.54 (-5.03%) vs SPY $-4.32 (-2.88%); closed win rate –%
+- **Performance (Insiders & executive)**: 83 positions, $7,550 / $15,000 open; P&L $-20.99 (-0.23%) vs SPY $-52.33 (-0.58%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-277.34 (-1.85%) vs SPY $-73.68 (-0.49%); closed win rate –%
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 4,721 in / 754 out tokens; claude-sonnet-5-5: 2 calls, 4,721 in / 329 out tokens
+
+---
