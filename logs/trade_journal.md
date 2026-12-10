@@ -1720,3 +1720,49 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 22 calls, 54,520 in / 11,615 out tokens; claude-sonnet-5-5: 16 calls, 45,361 in / 6,734 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-10 13:18:00 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5343 (new: 39, stale: 0, sells: 4, skipped: 18, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 17
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: broker_reconcile**: LAB: ledger has 4.87756 shares open, Alpaca holds none; TRLN: Alpaca holds 4.87756 shares the ledger doesn't track
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BSM (Putman Luke Stevens); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Sharma Pankaj); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RELY (Blignaut Ryno); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-10: 67 stock(s) at AI Score 10, 62 already held or queued, 0 new pick(s) queued, 5 wait for room in the sleeve
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: AVTR (MEHRA SANJEEV K) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PLBY (Docler Holding S.a r.l.) | Score: 5 | Should Trade: False
+- **EVALUATED**: DEI (Kaplan Jordan L) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: DEI (Panzer Kenneth M) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SKYD (Cardinale Gerald J.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: IESC (Fouts John Louis) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ECX (Shen Ziyu) | Score: 6 | Should Trade: False
+- **EVALUATED**: CVV (AFRICK ANDREW) | Score: 5 | Should Trade: False
+- **EVALUATED**: QTRX (Flynn Karen) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GBDC (Rival Anita J.) | Score: 4 | Should Trade: False
+- **EVALUATED**: VRTS (MORRIS W HOWARD) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CTRN (Faw Benjamin Taylor) | Score: 6 | Should Trade: False
+- **EVALUATED**: LIF (Hulls Chris) | Score: 6 | Should Trade: False
+- **EVALUATED**: AVTR (LUCIER GREGORY T) | Score: 6 | Should Trade: False
+- **EVALUATED**: REI (Johl Sundip Singh) | Score: 6 | Should Trade: False
+- **EVALUATED**: REI (Petrelli Anthony Benedict) | Score: 5 | Should Trade: False
+- **LEDGER MISMATCH**: LAB: ledger has 4.87756 shares open, Alpaca holds none
+- **LEDGER MISMATCH**: TRLN: Alpaca holds 4.87756 shares the ledger doesn't track
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2494 of 2539 recent filings
+- **Performance (Congress standard)**: 4 positions, $150 / $15,000 open; P&L $-6.33 (-4.22%) vs SPY $-2.94 (-1.96%); closed win rate –%
+- **Performance (Insiders & executive)**: 83 positions, $7,550 / $15,000 open; P&L $+76.92 (+0.85%) vs SPY $+14.64 (+0.16%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-183.18 (-1.22%) vs SPY $+63.77 (+0.43%); closed win rate –%
+- Market overview: SPY +0.01%, DIA +0.04%, QQQ +0.57%, IWM +0.74% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 17 calls, 40,114 in / 6,487 out tokens; claude-sonnet-5-5: 16 calls, 46,622 in / 9,705 out tokens
+
+---
