@@ -44,6 +44,7 @@ def isolated_env(tmp_path, monkeypatch):
     ingestion.key_warnings.clear()
     ingestion._session.headers.pop("Authorization", None)
     monkeypatch.setattr(broker, "_sleep", lambda s: None)
+    monkeypatch.setattr(broker, "_name_change_source", lambda symbols, start: {})  # no corporate-actions calls
     # No network in tests: no member is a congressional leader unless a test says so.
     import src.main as main_module
     monkeypatch.setattr(main_module, "load_leaders", lambda: {})
