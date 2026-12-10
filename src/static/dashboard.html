@@ -181,6 +181,12 @@
 
   <div id="banners"></div>
 
+  <!-- Live quotes straight from TradingView in the viewer's browser (2026-12-10): no bot run, no API key, no AI calls. -->
+  <section class="card" id="liveCard" style="margin-bottom:16px;padding:8px 12px">
+    <div class="tradingview-widget-container" id="tvTape"><div class="tradingview-widget-container__widget"></div></div>
+    <div class="muted" style="font-size:11px;margin-top:4px">Live from <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">TradingView</a>: S&amp;P 500, Nasdaq-100 and Dow index CFDs (FOREX.com), which trade nearly around the clock and can differ slightly from the official index. The Markets panel below is the bot's snapshot.</div>
+  </section>
+
   <section class="card" id="mktCard" style="margin-bottom:16px">
     <div class="mkt-head"><h2>Markets</h2><span class="sub" id="mktAsOf"></span></div>
     <div class="mkt" id="mktTiles"></div>
@@ -943,6 +949,27 @@ window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => { if (state.perf && state.perf.totals.positions) drawChart(state.perf.sleeves); }, 150);
 });
+
+// Live ticker tape (TradingView embed). Its config goes in the script's text, not innerHTML, or the widget won't start.
+(function liveTape() {
+  try {
+    const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const s = document.createElement("script");
+    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
+    s.async = true;
+    s.textContent = JSON.stringify({
+      symbols: [
+        { proName: "FOREXCOM:SPXUSD", title: "S&P 500" },
+        { proName: "FOREXCOM:NSXUSD", title: "Nasdaq-100" },
+        { proName: "FOREXCOM:DJI", title: "Dow 30" },
+      ],
+      showSymbolLogo: true, isTransparent: true, displayMode: "adaptive",
+      colorTheme: dark ? "dark" : "light", locale: "en",
+    });
+    s.onerror = () => { $("liveCard").hidden = true; };  // blocked or offline: hide the empty card
+    $("tvTape").appendChild(s);
+  } catch (e) { $("liveCard").hidden = true; }
+})();
 
 load().catch((e) => { $("banners").innerHTML = `<div class="banner">Could not load dashboard data: ${esc(e.message)}</div>`; });
 setInterval(() => load().catch(() => {}), 60000);
