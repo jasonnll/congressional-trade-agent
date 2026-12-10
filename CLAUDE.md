@@ -114,6 +114,7 @@ These are enforced in code (`src/config.py`, `src/broker.py`, `src/main.py`, `sr
 
 ## Dashboard market overview (`src/market.py`, since 2026-12-09)
 - A Markets strip at the top of the dashboard shows the latest regular session (9:30-16:00 ET) for the S&P 500, Dow, Nasdaq-100 and Russell 2000 through their ETFs (SPY, DIA, QQQ, IWM; 5-minute Alpaca IEX bars, change vs the previous session's last bar) and the VIX from Cboe's delayed JSON (`cdn.cboe.com`, ~15 min late). The Alpaca plan has no index data (index endpoint answers 403), hence the ETFs.
+- **Live ticker tape** (since 2026-12-10): above the Markets strip, a TradingView ticker-tape embed (`embed-widget-ticker-tape.js`, loaded in the viewer's browser; no bot run, key or AI call) streams the S&P 500, Nasdaq-100 and Dow through FOREX.com index CFDs (`FOREXCOM:SPXUSD`, `FOREXCOM:NSXUSD`, `FOREXCOM:DJI`). TradingView widgets show exchange-listed stocks and indexes delayed; CFDs stream live, hence those symbols. Keep the "TradingView" attribution link. If the script can't load, the card hides itself. Display only.
 - `market.update` runs at the end of every scoring/trading run (never blocks trading) and stores meta `market_overview`; the static site exports it as `api/market.json`, and the local dashboard with keys refreshes it live every 2 minutes (`/api/market`). A failed source is listed in `errors` and shown as unavailable. Display only: no trading rule reads it, so `RULES_VERSION` is unchanged.
 
 ## Commands
