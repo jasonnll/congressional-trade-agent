@@ -1804,3 +1804,30 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,359 in / 379 out tokens; claude-sonnet-5-5: 3 calls, 9,737 in / 1,172 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-10 19:18:07 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5353 (new: 8, stale: 0, sells: 0, skipped: 5, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 1
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-10: 67 stock(s) at AI Score 10, 62 already held or queued, 0 new pick(s) queued, 5 wait for room in the sleeve
+- **EVALUATED**: CLF (GONCALVES LOURENCO) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CLF (Goncalves Celso L Jr) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: DLX (McCarthy Barry C) | Score: 6 | Should Trade: False
+- **TICKER RENAMED**: LAB -> TRLN (Alpaca name change processed 2026-12-09); 1 open position(s) moved, 4.87756 shares
+  - **EXECUTED BUY** (INSIDER sleeve): $250.00 on CLF (Goncalves Celso L Jr), hold up to 180d
+  - *Buy skipped*: CLF (GONCALVES LOURENCO): INSIDER sleeve already holds it
+- Price since trade updated for 2503 of 2549 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-14.70 (-6.53%) vs SPY $-6.72 (-2.99%); closed win rate –%
+- **Performance (Insiders & executive)**: 86 positions, $8,150 / $15,000 open; P&L $-82.26 (-0.88%) vs SPY $-180.65 (-1.92%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-423.15 (-2.82%) vs SPY $-325.93 (-2.17%); closed win rate –%
+- Market overview: SPY -2.65%, DIA -2.86%, QQQ -2.95%, IWM -2.81% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,215 in / 1,114 out tokens; claude-sonnet-5-5: 3 calls, 7,215 in / 885 out tokens
+
+---
