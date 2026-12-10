@@ -671,6 +671,65 @@ def process_buys(today: date, log: List[str]) -> int:
 LEDGER_QTY_TOLERANCE = 0.001  # shares; fractional quantities are stored to 9 decimals on both sides
 
 
+TICKER_RENAME_LOOKBACK_DAYS = 120
+
+
+def apply_ticker_renames(log: List[str], today: date) -> int:
+    """Follows ticker renames (2026-12-10; LAB became TRLN on 2026-12-09).
+
+    An open, settled ledger ticker Alpaca no longer holds is looked up in Alpaca's name-change corporate actions. When
+    the new symbol is held at Alpaca with the same share count and the ledger has no open position in it, the open rows
+    move to the new symbol. Anything less certain is left alone for the ledger check to flag. A failed lookup never
+    blocks the run. Data accuracy only: no trading rule changes.
+    """
+    try:
+        held = broker.get_positions()
+    except broker.BrokerUnavailable:
+        raise
+    except Exception as e:
+        logger.warning("Ticker rename check skipped: %s", e)
+        return 0
+    open_rows = db.get_all_open_positions()
+    ledger: Dict[str, float] = {}
+    unsettled = set()
+    for p in open_rows:
+        if p["entry_price"] is None or not p.get("fill_final"):
+            unsettled.add(p["ticker"])
+        else:
+            ledger[p["ticker"]] = ledger.get(p["ticker"], 0.0) + float(p["filled_qty"] or 0)
+    missing = [t for t in ledger if t not in held and t not in unsettled and ledger[t] > 0]
+    if not missing:
+        return 0
+    try:
+        changes = broker.get_name_changes(missing, today - timedelta(days=TICKER_RENAME_LOOKBACK_DAYS))
+    except broker.BrokerUnavailable:
+        raise
+    except Exception as e:
+        logger.warning("Ticker rename lookup failed: %s", e)
+        return 0
+    moved = 0
+    for old in sorted(missing):
+        change = changes.get(old)
+        if not change:
+            continue
+        new = change["new_symbol"]
+        if new in ledger or new in unsettled:
+            log.append(f"- *Possible ticker rename* {old} -> {new}: the ledger already has {new} open; left for review")
+            continue
+        if abs(held.get(new, 0.0) - ledger[old]) > LEDGER_QTY_TOLERANCE:
+            log.append(f"- *Possible ticker rename* {old} -> {new}: ledger has {ledger[old]:g} shares, "
+                       f"Alpaca holds {held.get(new, 0.0):g} of {new}; left for review")
+            continue
+        rows = [p for p in open_rows if p["ticker"] == old]
+        for p in rows:
+            db.update_position(p["id"], ticker=new)
+        moved += len(rows)
+        log.append(f"- **TICKER RENAMED**: {old} -> {new} (Alpaca name change processed "
+                   f"{change.get('process_date') or 'recently'}); {len(rows)} open position(s) moved, "
+                   f"{ledger[old]:g} shares")
+    return moved
+
+
 def check_ledger_vs_broker(log: List[str]) -> Dict[str, Any]:
     """Compares the ledger's open positions with what Alpaca actually holds (2026-12-05).
 
@@ -716,6 +775,7 @@ def broker_phase(now: datetime, stats: Dict[str, Any], log: List[str],
         market_open = broker.is_market_open()
         health["alpaca"] = {"ok": True, "items": 0, "errors": []}
         reconcile_fills()
+        apply_ticker_renames(log, now.astimezone(ET).date())
         health["broker_reconcile"] = check_ledger_vs_broker(log)  # before any order this run
         queue_time_stops(now, log)
         queue_duplicate_exits(log)

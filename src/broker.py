@@ -11,7 +11,8 @@ import hashlib
 import logging
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Optional, TypeVar
+from datetime import date
+from typing import Any, Callable, Dict, List, Optional, TypeVar
 
 from alpaca.common.exceptions import APIError
 from alpaca.trading.client import TradingClient
@@ -201,6 +202,43 @@ def get_positions() -> Dict[str, float]:
     """Shares held at the broker per ticker."""
     positions = with_retry(lambda: get_trading_client().get_all_positions(), "positions")
     return {str(p.symbol): float(p.qty or 0) for p in positions}
+
+
+# Ticker renames (2026-12-10): LAB became TRLN on 2026-12-09 and the ledger kept the old symbol.
+NameChangeSource = Callable[[List[str], date], Dict[str, Dict[str, str]]]
+_name_change_source: Optional[NameChangeSource] = None
+
+
+def set_name_change_source(source: Optional[NameChangeSource]) -> None:
+    """For tests: replaces the Alpaca corporate-actions lookup."""
+    global _name_change_source
+    _name_change_source = source
+
+
+def _alpaca_name_changes(symbols: List[str], start: date) -> Dict[str, Dict[str, str]]:
+    from alpaca.data.enums import CorporateActionsType
+    from alpaca.data.historical.corporate_actions import CorporateActionsClient
+    from alpaca.data.requests import CorporateActionsRequest
+
+    client = CorporateActionsClient(config.ALPACA_API_KEY, config.ALPACA_SECRET_KEY)
+    result = with_retry(lambda: client.get_corporate_actions(CorporateActionsRequest(
+        symbols=symbols, types=[CorporateActionsType.NAME_CHANGE], start=start)), "corporate actions")
+    data = result if isinstance(result, dict) else getattr(result, "data", {}) or {}
+    rows = data.get("name_changes") or data.get("name_change") or []
+    out: Dict[str, Dict[str, str]] = {}
+    for r in rows:
+        get = (lambda k: r.get(k)) if isinstance(r, dict) else (lambda k: getattr(r, k, None))
+        old, new = get("old_symbol"), get("new_symbol")
+        if old and new and old != new:
+            out[str(old)] = {"new_symbol": str(new), "process_date": str(get("process_date") or "")}
+    return out
+
+
+def get_name_changes(symbols: List[str], start: date) -> Dict[str, Dict[str, str]]:
+    """Old symbol -> {new_symbol, process_date} for name changes processed since `start`."""
+    if not symbols:
+        return {}
+    return (_name_change_source or _alpaca_name_changes)(sorted(set(symbols)), start)
 
 
 def get_filled_qty(order_id: str) -> float:
