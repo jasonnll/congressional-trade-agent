@@ -1766,3 +1766,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 17 calls, 40,114 in / 6,487 out tokens; claude-sonnet-5-5: 16 calls, 46,622 in / 9,705 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-10 14:36:01 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5345 (new: 2, stale: 0, sells: 0, skipped: 1, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 6
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: broker_reconcile**: LAB: ledger has 4.87756 shares open, Alpaca holds none; TRLN: Alpaca holds 4.87756 shares the ledger doesn't track
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-10: 67 stock(s) at AI Score 10, 62 already held or queued, 0 new pick(s) queued, 5 wait for room in the sleeve
+- **EVALUATED**: VANI (Williams Gregg) | Score: 5 | Should Trade: False
+- **LEDGER MISMATCH**: LAB: ledger has 4.87756 shares open, Alpaca holds none
+- **LEDGER MISMATCH**: TRLN: Alpaca holds 4.87756 shares the ledger doesn't track
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on AVTR (MEHRA SANJEEV K), hold up to 180d
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on DEI (Panzer Kenneth M), hold up to 180d
+  - *Buy skipped*: DEI (Kaplan Jordan L): INSIDER sleeve already holds it
+  - *Buy skipped*: SKYD (Cardinale Gerald J.): INSIDER sleeve already holds it
+  - *Buy skipped*: IESC (Fouts John Louis): INSIDER sleeve already holds it
+  - *Buy skipped*: PNNT (PENN ARTHUR H): INSIDER sleeve already holds it
+  - *Buy skipped*: QTRX (Flynn Karen): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on VRTS (MORRIS W HOWARD), hold up to 180d
+  - **EXECUTED BUY** (STANDARD sleeve): $25.00 on META (Maria Elvira Salazar), hold up to 90d
+  - *Buy skipped*: NVDA (Maria Elvira Salazar): STANDARD sleeve already holds it
+  - **EXECUTED BUY** (STANDARD sleeve): $25.00 on AAPL (Maria Elvira Salazar), hold up to 90d
+  - **EXECUTED BUY** (STANDARD sleeve): $25.00 on AVGO (John J. McGuire III), hold up to 90d
+- Price since trade updated for 2496 of 2541 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-7.32 (-3.25%) vs SPY $-2.88 (-1.28%); closed win rate –%
+- **Performance (Insiders & executive)**: 86 positions, $7,900 / $15,000 open; P&L $+44.37 (+0.47%) vs SPY $+17.66 (+0.19%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-239.86 (-1.60%) vs SPY $+69.77 (+0.47%); closed win rate –%
+- Market overview: SPY -0.16%, DIA -0.80%, QQQ +0.15%, IWM -1.03% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,359 in / 379 out tokens; claude-sonnet-5-5: 3 calls, 9,737 in / 1,172 out tokens
+
+---
