@@ -1831,3 +1831,32 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,215 in / 1,114 out tokens; claude-sonnet-5-5: 3 calls, 7,215 in / 885 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-10 22:18:10 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5367 (new: 14, stale: 0, sells: 1, skipped: 7, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-10: 67 stock(s) at AI Score 10, 62 already held or queued, 0 new pick(s) queued, 5 wait for room in the sleeve
+- **EVALUATED**: TXO (SIMPSON BOB R) | Score: 5 | Should Trade: False
+- **EVALUATED**: TEN (TSAKOS NIKOLAOS) | Score: 6 | Should Trade: False
+- **EVALUATED**: MTDR (Ward Susan M) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: MGY (LARSON JAMES R) | Score: 6 | Should Trade: False
+- **EVALUATED**: WY (Lewis Sara Grootwassink) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SCM (Ladd Robert T.) | Score: 6 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2517 of 2563 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-15.31 (-6.80%) vs SPY $-7.22 (-3.21%); closed win rate –%
+- **Performance (Insiders & executive)**: 87 positions, $8,150 / $15,000 open; P&L $-145.75 (-1.51%) vs SPY $-205.62 (-2.13%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-510.13 (-3.40%) vs SPY $-376.08 (-2.51%); closed win rate –%
+- Market overview: SPY -2.92%, DIA -3.13%, QQQ -3.27%, IWM -3.04% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,205 in / 2,002 out tokens; claude-sonnet-5-5: 5 calls, 11,845 in / 1,676 out tokens
+
+---
