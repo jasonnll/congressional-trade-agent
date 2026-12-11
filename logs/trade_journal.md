@@ -1897,3 +1897,32 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 14 calls, 33,075 in / 5,195 out tokens; claude-sonnet-5-5: 10 calls, 23,610 in / 2,219 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-11 14:35:38 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5346 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 5
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-11: 68 stock(s) at AI Score 10, 58 already held or queued, 0 new pick(s) queued, 10 wait for room in the sleeve
+  - *Buy skipped*: MTDR (Ward Susan M): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on UTI (Coliseum Capital Management, LLC), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on MELI (Sanders Richard A), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on BKV (MILLER CHARLES C III), hold up to 180d
+  - *Buy skipped*: BKV (Kalnin Christopher P): INSIDER sleeve already holds it
+  - *Buy skipped*: OIG (OIG not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on WY (Lewis Sara Grootwassink), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on CAL (Schmidt John W), hold up to 180d
+- Price since trade updated for 2551 of 2597 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-15.91 (-7.07%) vs SPY $-7.08 (-3.15%); closed win rate –%
+- **Performance (Insiders & executive)**: 91 positions, $8,800 / $15,000 open; P&L $-182.04 (-1.78%) vs SPY $-200.77 (-1.97%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-630.81 (-4.21%) vs SPY $-367.18 (-2.45%); closed win rate –%
+- Market overview: SPY +0.06%, DIA +0.11%, QQQ +0.19%, IWM +0.06% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
