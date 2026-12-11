@@ -1957,3 +1957,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,532 in / 1,282 out tokens; claude-sonnet-5-5: 2 calls, 4,824 in / 543 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-11 22:17:47 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 4880 (new: 28, stale: 0, sells: 0, skipped: 18, monitored only: 0, cross-source duplicates: 1118)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: house_clerk**: ValidationError: 1 validation error for PtrTranscription
+  Invalid JSON: EOF while parsing a string at line 1 column 13502 [type=json_invalid, input_value='{"rows":[{"owner":"DC","...readable":true},{"owner', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_i
+- Rules version 2026-12-05.3
+- Danelfin ranking 2026-12-11: 68 stock(s) at AI Score 10, 58 already held or queued, 0 new pick(s) queued, 10 wait for room in the sleeve
+- **EVALUATED**: SF (KRUSZEWSKI RONALD J) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GAME (Porter Stuart D) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: VYLR (Kalathur Rajesh) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CWGL (STEINBERG JOSEPH S) | Score: 6 | Should Trade: False
+- **EVALUATED**: CWGL (Cumming John D.) | Score: 5 | Should Trade: False
+- **EVALUATED**: QCRH (Griesemer John F) | Score: 6 | Should Trade: False
+- **EVALUATED**: BG (Isman Adrian) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: UEC (Adnani Amir) | Score: 6 | Should Trade: False
+- **EVALUATED**: PNNT (PENN ARTHUR H) | Score: 5 | Should Trade: False
+- **EVALUATED**: TG (PRATT GREGORY A) | Score: 5 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2591 of 2641 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-14.39 (-6.40%) vs SPY $-6.63 (-2.95%); closed win rate –%
+- **Performance (Insiders & executive)**: 92 positions, $8,800 / $15,000 open; P&L $-233.74 (-2.27%) vs SPY $-184.50 (-1.79%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-786.19 (-5.24%) vs SPY $-337.18 (-2.25%); closed win rate –%
+- Market overview: SPY +0.27%, DIA -0.32%, QQQ +1.26%, IWM -0.37% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 23,564 in / 3,301 out tokens; claude-sonnet-5-5: 7 calls, 16,489 in / 1,659 out tokens
+
+---
