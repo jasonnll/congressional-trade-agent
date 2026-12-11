@@ -51,7 +51,8 @@ def test_market_closed_keeps_signal_pending_then_executes():
     assert stats["opened"] == 1 and len(fb.orders) == 1
 
 
-def test_low_score_is_rejected():
+def test_low_score_is_rejected(monkeypatch):
+    monkeypatch.setattr(config, "REJECTED_SLEEVE_ENABLED", False)  # the REJECTED sleeve is tested in test_rejected_sleeve.py
     fb = FakeBroker()
     broker.set_trading_client(fb)
     run_pipeline(filings=[fresh_buy()], ai_client=FakeAI(good_eval(5)), now=NOW)

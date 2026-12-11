@@ -106,7 +106,8 @@ TIME_STOP_DAYS = 90                 # default holding period (Congress standard 
 # Filing lag = disclosure date - transaction date.
 BASE_NOTIONAL = 100.00
 SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-conviction",
-                 "INSIDER": "Insiders & executive", "DANELFIN": "Danelfin AI picks"}
+                 "INSIDER": "Insiders & executive", "DANELFIN": "Danelfin AI picks",
+                 "REJECTED": "AI-rejected signals"}
 
 # --- Danelfin AI sleeve (2026-12-04, at the owner's request) ----------------------------------------
 # An outside AI stock picker traded pick for pick, as a benchmark for the Congress and insider sleeves. Every
@@ -126,15 +127,33 @@ DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall b
 DANELFIN_MAX_CALLS_PER_DAY = 12     # keeps the free tier's 500 calls/month safe even on a bad day
 DANELFIN_TEST_START = "2026-12-04"
 
+# --- AI-rejected sleeve (2026-12-11, at the owner's request) ------------------------------------------
+# AI-rejected signals were beating SPY (and the approved ones) in the AI filter check, so they are now traded too, in
+# their own REJECTED sleeve, to see how they do over time. Every buy the AI scored under its filer type's pass mark,
+# after passing every code rule before the AI (age, minimums, filing lag, batch, 10b5-1, officer/director...), is
+# queued here at a flat REJECTED_NOTIONAL (no evidence or score sizing, so every rejection counts the same).
+# Exits are the approved trades' exits: the same hold as the approved version (Congress 90 days, insiders and
+# executive 180), filer sales, hold extension. Liquidity floor, circuit breaker, PDT, cash-only, market hours and the
+# per-order cap apply. The sector cap neither checks nor counts this sleeve, so it can't crowd out approved buys.
+# Signals the AI approved but code rules refused (e.g. no tier) are NOT rejections and are not bought here.
+REJECTED_SLEEVE_ENABLED = True
+REJECTED_NOTIONAL = 100.00
+REJECTED_SLEEVE_EXPOSURE = 15000.00   # set 2026-12-11 (owner); reviewed weekly like the others
+REJECTED_TEST_START = "2026-12-11"
+
 TIERS = {
     "STANDARD": {"notional": BASE_NOTIONAL, "max_lag_days": 45, "time_stop_days": TIME_STOP_DAYS},
     "HIGH": {"notional": 250.00, "max_lag_days": 45, "time_stop_days": 180},
     "INSIDER": {"notional": BASE_NOTIONAL, "max_lag_days": None, "time_stop_days": 180},
     "DANELFIN": {"notional": DANELFIN_NOTIONAL, "max_lag_days": None, "time_stop_days": DANELFIN_HOLD_DAYS},
+    # Hold shown for the sleeve; each position gets its approved twin's hold (main.hold_days).
+    "REJECTED": {"notional": REJECTED_NOTIONAL, "max_lag_days": None, "time_stop_days": TIME_STOP_DAYS},
 }
 # Sleeves whose buys skip the portfolio filters (sector cap, liquidity floor, circuit breaker, rotation, hold
 # extension): outside pickers measured exactly as they pick.
 UNFILTERED_SLEEVES = {"DANELFIN"}
+# Sleeves the sector cap neither checks nor counts (measurement sleeves that must not crowd out the others).
+SECTOR_CAP_EXEMPT_SLEEVES = UNFILTERED_SLEEVES | {"REJECTED"}
 # Position size by signal strength (all within MAX_NOTIONAL_PER_TRADE):
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
 # Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
@@ -169,7 +188,7 @@ MIN_IEX_DOLLAR_VOLUME = 25_000.00
 LIQUIDITY_LOOKBACK_DAYS = 20
 # Budget per sleeve (sum of its open positions). The two Congress sleeves share MAX_SLEEVE_EXPOSURE.
 SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "INSIDER": INSIDER_SLEEVE_EXPOSURE,
-               "DANELFIN": DANELFIN_SLEEVE_EXPOSURE}
+               "DANELFIN": DANELFIN_SLEEVE_EXPOSURE, "REJECTED": REJECTED_SLEEVE_EXPOSURE}
 HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
 # Track-record rule (2026-12-05, owner's request): a Congress member whose past buys clearly trailed SPY in the
@@ -258,7 +277,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-05.3"  # insiders back to AI score 7 (the insider backtest lagged SPY)
+RULES_VERSION = "2026-12-11.1"  # new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
+# 2026-12-05.3: insiders back to AI score 7 (the insider backtest lagged SPY)
 # 2026-12-05.2: insiders passed at AI score 6 (half size), same day only
 # 2026-12-05.1: track-record rule (Congress members clearly behind SPY in the backtest get no size boost)
 # 2026-12-04.1: new DANELFIN sleeve (Danelfin AI Score 10 picks, $200 each, $5k cap, 90-day hold)

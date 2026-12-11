@@ -122,7 +122,7 @@ def test_danelfin_positions_sell_at_90_days_without_extension(api):
     broker.set_trading_client(FakeBroker(cash=100_000))
     run_pipeline(filings=[], now=NOW, ai_client=FakeAI(good_eval()))
     pos = danelfin_positions()[0]
-    later = NOW + timedelta(days=91)
+    later = main_module._parse_ts(pos["opened_at"]) + timedelta(days=91)  # opened_at is the real clock, not NOW
     # A newer Congress buy of the same stock would extend a Congress position; not this one.
     monkeypatch_support = main_module.still_supported
     try:

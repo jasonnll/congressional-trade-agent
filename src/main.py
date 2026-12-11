@@ -334,6 +334,25 @@ def congress_catchup(today: date, log: List[str]) -> int:
 
 # --- Stage 2: AI evaluation ------------------------------------------------------------
 
+def ai_rejection(row: Dict[str, Any], ev: Any) -> bool:
+    """True when the AI itself said no to a real buy, so the REJECTED sleeve mirrors it (2026-12-11).
+
+    Only real scores count: a refusal fallback (score 0), an index/cash call or a non-BUY is not a rejection to mirror,
+    and a buy the AI approved but a code rule refused (no tier) is not an AI rejection.
+    """
+    return (config.REJECTED_SLEEVE_ENABLED and not ev.should_trade and not ev.is_index_or_cash
+            and row.get("action") == "BUY" and (row.get("filer_type") or "congress") in EXIT_REASONS
+            and row["ticker"].upper() not in config.INDEX_ETFS_AND_CASH and (ev.confidence_score or 0) >= 1)
+
+
+def hold_days(row: Dict[str, Any], tier: str) -> int:
+    """Holding period of a new position. A REJECTED-sleeve buy gets the hold its approved twin would have."""
+    if tier == "REJECTED":
+        filer = row.get("filer_type") or "congress"
+        return config.TIERS["STANDARD" if filer == "congress" else "INSIDER"]["time_stop_days"]
+    return config.TIERS[tier]["time_stop_days"]
+
+
 def _ai_priority(row: Dict[str, Any]) -> tuple:
     """Sort key for the AI queue: the evaluation cap should spend its calls on the strongest-looking signals."""
     return (0 if _is_cluster(_ctx(row)) else 1, -_amount_low(row))
@@ -374,12 +393,21 @@ def evaluate_pending(today: date, log: List[str], client: Optional[Any] = None,
             continue
         tier, tier_note = assign_tier(row, ev.committee_match, ev.confidence_score) if ev.should_trade else (None, "")
         should_trade = ev.should_trade and tier is not None
+        # AI-rejected sleeve (2026-12-11): an AI "no" is still bought, in its own sleeve. should_trade stays False,
+        # so the AI filter check and the score test keep counting it as a rejection.
+        mirror_rejected = ai_rejection(row, ev)
         db.update_ai_evaluation(row["trade_uid"], should_trade, ev.confidence_score, ev.rationale,
-                                committee_match=ev.committee_match, signal_tier=tier)
-        db.set_execution_status(row["trade_uid"], "PENDING" if should_trade else "REJECTED", tier_note)
+                                committee_match=ev.committee_match,
+                                signal_tier="REJECTED" if mirror_rejected else tier)
+        if mirror_rejected:
+            db.set_execution_status(row["trade_uid"], "PENDING",
+                                    f"AI rejected (score {ev.confidence_score}); bought in the REJECTED test sleeve")
+        else:
+            db.set_execution_status(row["trade_uid"], "PENDING" if should_trade else "REJECTED", tier_note)
         evaluated += 1
         log.append(f"- **EVALUATED**: {row['ticker']} ({row['member_name']}) | Score: {ev.confidence_score} "
                    f"| Should Trade: {should_trade}{f' | Tier: {tier}' if should_trade else ''}"
+                   f"{' | Queued in the REJECTED sleeve' if mirror_rejected else ''}"
                    f"{f' ({tier_note})' if tier_note else ''}")
     if evaluated:
         health["anthropic"] = {"ok": True, "items": evaluated,
@@ -492,6 +520,8 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
     """Dollar size of a buy: bigger for stronger evidence, never above MAX_NOTIONAL_PER_TRADE."""
     if tier == "DANELFIN":  # equal size for every pick, so the sleeve compares pick for pick
         return min(config.DANELFIN_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
+    if tier == "REJECTED":  # flat size: every AI rejection counts the same, no evidence or score sizing
+        return min(config.REJECTED_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
     if tier == "INSIDER":
         if row.get("filer_type") == "executive":
             size = config.EXECUTIVE_NOTIONAL
@@ -591,11 +621,12 @@ def sector_problem(ticker: str, size: float) -> Optional[str]:
     name = sectors.sector(ticker)
     if not name or name == "Other":
         return None
-    # Outside-picker sleeves (UNFILTERED_SLEEVES) are neither checked nor counted, so they don't change this cap.
-    limit = config.SECTOR_MAX_SHARE * sum(cap for k, cap in config.SLEEVE_CAPS.items()
-                                          if k not in config.UNFILTERED_SLEEVES)
+    # Measurement sleeves (SECTOR_CAP_EXEMPT_SLEEVES: Danelfin, AI-rejected) are neither checked nor counted, so
+    # they don't change this cap.
+    exempt = config.SECTOR_CAP_EXEMPT_SLEEVES
+    limit = config.SECTOR_MAX_SHARE * sum(cap for k, cap in config.SLEEVE_CAPS.items() if k not in exempt)
     held = sum(p["notional_amount"] for p in db.get_all_open_positions()
-               if p.get("signal_tier") not in config.UNFILTERED_SLEEVES and sectors.sector(p["ticker"]) == name)
+               if p.get("signal_tier") not in exempt and sectors.sector(p["ticker"]) == name)
     if held + size > limit:
         return f"sector cap: {name} ${held:,.0f} open + ${size:,.0f} > ${limit:,.0f} ({config.SECTOR_MAX_SHARE:.0%} of budget)"
     return None
@@ -608,7 +639,7 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
         return False
     # Each tier is its own sleeve: its own $ cap and its own one-position-per-stock rule.
     tier = row.get("signal_tier") if row.get("signal_tier") in config.TIERS else "STANDARD"
-    sizing = config.TIERS[tier]
+    hold = hold_days(row, tier)
     if db.count_open_positions_for_ticker(row["ticker"], tier) >= config.MAX_POSITIONS_PER_TICKER:
         db.set_execution_status(row["trade_uid"], "SKIPPED", f"{tier} sleeve already holds {row['ticker']}")
         log.append(f"  - *Buy skipped*: {row['ticker']} ({row['member_name']}): {tier} sleeve already holds it")
@@ -620,7 +651,7 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
         log.append(f"  - *Buy skipped*: {row['ticker']} ({illiquid})")
         return False
     size = position_size(row, tier)
-    crowded = None if unfiltered else sector_problem(row["ticker"], size)
+    crowded = None if tier in config.SECTOR_CAP_EXEMPT_SLEEVES else sector_problem(row["ticker"], size)
     if crowded:  # stays queued: room may open up before the signal expires
         db.set_execution_status(row["trade_uid"], "PENDING", crowded)
         log.append(f"  - *Buy deferred*: {row['ticker']} ({crowded})")
@@ -636,9 +667,9 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
     if res.ok:
         db.record_position_opened(row["trade_uid"], row["member_slug"], row["ticker"],
                                   res.order_id, res.notional, res.filled_qty,
-                                  signal_tier=tier, time_stop_days=sizing["time_stop_days"])
+                                  signal_tier=tier, time_stop_days=hold)
         log.append(f"  - **EXECUTED BUY** ({tier} sleeve): ${res.notional:.2f} on {row['ticker']} "
-                   f"({row['member_name']}), hold up to {sizing['time_stop_days']}d"
+                   f"({row['member_name']}), hold up to {hold}d"
                    + (f" [{res.reason}]" if res.reason else ""))
         return True
     if res.retryable:

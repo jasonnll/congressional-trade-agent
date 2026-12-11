@@ -13,7 +13,7 @@
     --dem: #2b5fd9; --rep: #d23a3a; --ind: #7c5cc4;
     --accent: #14171c;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #2e9e6b; --series-4: #8a5cd6; --grid: #e2e5ea;
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #2e9e6b; --series-4: #8a5cd6; --series-5: #b8860b; --grid: #e2e5ea;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -22,7 +22,7 @@
       --buy: #3ccf91; --buy-bg: #0f2a1f; --sell: #f2894f; --sell-bg: #2e1a10;
       --warn: #e5b84b; --warn-bg: #2b2310; --info: #7ea2ff; --info-bg: #151f38;
       --dem: #6d95ff; --rep: #ff7070; --ind: #ae94ff; --accent: #e8ebef;
-      --series-1: #3987e5; --series-2: #d95926; --series-3: #3fb27f; --series-4: #a07ce8; --grid: #262b33;
+      --series-1: #3987e5; --series-2: #d95926; --series-3: #3fb27f; --series-4: #a07ce8; --series-5: #d4a72c; --grid: #262b33;
     }
   }
   .perf-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -434,7 +434,7 @@ function renderPerf() {
     <td class="num">${r.win_rate == null ? '<span class="muted">–</span>' : r.win_rate + "%"}</td>
     <td class="num"><span class="${cls(r.pnl)}">${signed(r.pnl)}</span></td></tr>`).join("");
   const ai = perf.ai_filter;
-  $("aiFilter").innerHTML = ["APPROVED", "REJECTED"].map((k) => `<tr><td>${k === "APPROVED" ? "Approved (traded)" : "Rejected (not traded)"}</td>
+  $("aiFilter").innerHTML = ["APPROVED", "REJECTED"].map((k) => `<tr><td>${k === "APPROVED" ? "Approved (traded)" : "Rejected (AI said no)"}</td>
     <td class="num">${ai[k].scored} <span class="muted">/ ${ai[k].signals}</span></td>
     <td class="num">${pctCell(ai[k].avg_return_pct)}</td><td class="num">${pctCell(ai[k].avg_excess_pct)}</td></tr>`).join("");
   const ap = ai.APPROVED.avg_excess_pct, rj = ai.REJECTED.avg_excess_pct;
@@ -445,7 +445,7 @@ function renderPerf() {
   renderSleeves(perf);
 }
 
-const SHORT_SLEEVE = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "Insiders", DANELFIN: "Danelfin AI" };
+const SHORT_SLEEVE = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "Insiders", DANELFIN: "Danelfin AI", REJECTED: "AI-rejected" };
 const gainCell = (g, pct) => g == null ? '<span class="muted">–</span>'
   : `<span class="${g > 0 ? "up" : g < 0 ? "down" : ""}">${signed(g)}</span>${pct == null ? "" : ` <span class="muted">${pctTxt(pct)}</span>`}`;
 const sleeveTag = (k) => `<span class="nowrap"><span style="color:${(SLEEVE_STYLE[k] || {}).color || "var(--muted)"}">━</span> ${esc(SHORT_SLEEVE[k] || k)}</span>`;
@@ -518,7 +518,8 @@ function renderPortfolio() {
 }
 
 const SLEEVE_STYLE = { STANDARD: { color: "var(--series-1)" }, HIGH: { color: "var(--series-2)" },
-                       INSIDER: { color: "var(--series-3)" }, DANELFIN: { color: "var(--series-4)" } };
+                       INSIDER: { color: "var(--series-3)" }, DANELFIN: { color: "var(--series-4)" },
+                       REJECTED: { color: "var(--series-5)" } };
 const pctOf = (num, den) => den ? (num / den) * 100 : null;
 
 function renderSleeves(perf) {
@@ -718,7 +719,7 @@ function renderKpis() {
   const se = s.sleeve_exposure || {}, cap = g.max_sleeve_exposure;
   const caps = g.sleeve_caps || Object.fromEntries(Object.keys(se).map((k) => [k, cap]));
   const totalCap = Object.values(caps).reduce((t, c) => t + c, 0) || cap;
-  const short = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "insiders", DANELFIN: "Danelfin AI" };
+  const short = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "insiders", DANELFIN: "Danelfin AI", REJECTED: "AI-rejected" };
   $("kExp").textContent = usd0(s.open_exposure);
   $("kExpBar").style.width = Math.min(100, (s.open_exposure / totalCap) * 100) + "%";
   $("kExpNote").textContent = Object.keys(caps)

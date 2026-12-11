@@ -163,7 +163,8 @@ def test_small_buy_with_committee_match_steps_up_and_cluster_is_never_small():
     assert position_size(cluster, "STANDARD") == 100
 
 
-def test_small_buy_still_needs_the_congress_pass_mark():
+def test_small_buy_still_needs_the_congress_pass_mark(monkeypatch):
+    monkeypatch.setattr(config, "REJECTED_SLEEVE_ENABLED", False)  # the REJECTED sleeve is tested in test_rejected_sleeve.py
     fb, row = run(congress_buy(uid="s5", amount="$1,001 - $15,000", amount_min=1001, owner="Self"), ai(5, False))
     assert row["execution_status"] == "REJECTED" and not fb.orders
 

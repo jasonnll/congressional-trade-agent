@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from src import config, database as db
 
-SLEEVE_ORDER = ("STANDARD", "HIGH", "INSIDER", "DANELFIN")
+SLEEVE_ORDER = ("STANDARD", "HIGH", "INSIDER", "DANELFIN", "REJECTED")
 
 
 def _sleeve(tier: Optional[str]) -> str:

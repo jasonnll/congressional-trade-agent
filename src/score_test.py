@@ -44,7 +44,8 @@ def positions() -> List[Dict[str, Any]]:
     return _test_rows(
         """SELECT a.*, f.confidence_score, COALESCE(f.filer_type, 'congress') AS filer_type
            FROM active_positions a JOIN processed_filings f ON f.trade_uid = a.trade_uid
-           WHERE a.rules_version >= ? AND a.entry_price IS NOT NULL""")
+           WHERE a.rules_version >= ? AND a.entry_price IS NOT NULL
+             AND COALESCE(a.signal_tier, '') != 'REJECTED'  -- the AI-rejected sleeve is not an approved-score band""")
 
 
 def decisions() -> List[Dict[str, Any]]:
