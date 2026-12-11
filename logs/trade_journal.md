@@ -1860,3 +1860,40 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 14,205 in / 2,002 out tokens; claude-sonnet-5-5: 5 calls, 11,845 in / 1,676 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-11 13:17:49 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5346 (new: 34, stale: 0, sells: 1, skipped: 19, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 14
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: RELY (Hug Joshua); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-11: 68 stock(s) at AI Score 10, 58 already held or queued, 0 new pick(s) queued, 10 wait for room in the sleeve
+- **EVALUATED**: UTI (Coliseum Capital Management, LLC) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SKYD (Cardinale Gerald J.) | Score: 6 | Should Trade: False
+- **EVALUATED**: MELI (Sanders Richard A) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LAB (Casdin Partners Master Fund, L.P.) | Score: 5 | Should Trade: False
+- **EVALUATED**: BKV (MILLER CHARLES C III) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ECX (Shen Ziyu) | Score: 6 | Should Trade: False
+- **EVALUATED**: BKV (Kalnin Christopher P) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SLRC (GROSS MICHAEL S) | Score: 5 | Should Trade: False
+- **EVALUATED**: OIG (DEUTSCH ROBERT V) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLPI (SHANKS EARL C) | Score: 6 | Should Trade: False
+- **EVALUATED**: CAL (Schmidt John W) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False
+- **EVALUATED**: NTHI (Heshmatpour Amir F) | Score: 6 | Should Trade: False
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 5 | Should Trade: False
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2551 of 2597 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-15.31 (-6.80%) vs SPY $-7.22 (-3.21%); closed win rate –%
+- **Performance (Insiders & executive)**: 87 positions, $8,150 / $15,000 open; P&L $-146.54 (-1.52%) vs SPY $-205.62 (-2.13%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-514.40 (-3.43%) vs SPY $-376.08 (-2.51%); closed win rate –%
+- Market overview: SPY -2.92%, DIA -3.13%, QQQ -3.27%, IWM -3.04% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 14 calls, 33,075 in / 5,195 out tokens; claude-sonnet-5-5: 10 calls, 23,610 in / 2,219 out tokens
+
+---
