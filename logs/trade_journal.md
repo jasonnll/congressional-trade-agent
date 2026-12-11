@@ -1926,3 +1926,34 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-11 19:17:50 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5362 (new: 16, stale: 2, sells: 2, skipped: 8, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-05.3
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BKV (Hinojosa Javier); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BKV (Hinojosa Javier); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BORR (Vaaler Magnus); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-11: 68 stock(s) at AI Score 10, 58 already held or queued, 0 new pick(s) queued, 10 wait for room in the sleeve
+- **EVALUATED**: BORR (Vaaler Magnus) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TISI (Roeder Clinton William) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NTB (Lynch Mark T) | Score: 5 | Should Trade: False
+- **EVALUATED**: CMCL (Ndlovu July) | Score: 5 | Should Trade: False
+  - *Buy skipped*: BORR (Vaaler Magnus): INSIDER sleeve already holds it
+  - *Buy skipped*: TISI (illiquid: $15,355/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+- Price since trade updated for 2567 of 2613 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-14.19 (-6.31%) vs SPY $-5.91 (-2.63%); closed win rate –%
+- **Performance (Insiders & executive)**: 92 positions, $8,800 / $15,000 open; P&L $-188.78 (-1.83%) vs SPY $-157.67 (-1.53%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-710.38 (-4.74%) vs SPY $-287.68 (-1.92%); closed win rate –%
+- Market overview: SPY +0.67%, DIA +0.15%, QQQ +1.56%, IWM +0.14% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 9,532 in / 1,282 out tokens; claude-sonnet-5-5: 2 calls, 4,824 in / 543 out tokens
+
+---
