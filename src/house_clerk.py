@@ -221,7 +221,9 @@ def load_legislators() -> Dict[str, Dict[str, Any]]:
     cached = db.get_meta("legislators_v2")
     if cached:
         data = json.loads(cached)
-        if datetime.now(timezone.utc) - datetime.fromisoformat(data["fetched_at"]) < timedelta(hours=24):
+        fresh = datetime.now(timezone.utc) - datetime.fromisoformat(data["fetched_at"]) < timedelta(hours=24)
+        # Entries cached before 2026-12-12 have no bioguide ID (the Alpha Vantage source needs it): refresh those.
+        if fresh and all(m.get("bioguide") for m in data["members"].values()):
             return data["members"]
     try:
         raw = json.loads(_get(LEGISLATORS_URL) or b"[]")
@@ -233,7 +235,7 @@ def load_legislators() -> Dict[str, Dict[str, Any]]:
         term = leg["terms"][-1]
         name = leg["name"]
         first = name.get("nickname") or name.get("first") or ""
-        entry = {"slug": slugify(first, name["last"]), "last": slugify(name["last"]),
+        entry = {"slug": slugify(first, name["last"]), "last": slugify(name["last"]), "bioguide": leg["id"]["bioguide"],
                  "name": name.get("official_full") or f"{first} {name['last']}",
                  "party": PARTY.get(term.get("party"), term.get("party")), "state": term["state"],
                  "district": term.get("district"), "chamber": "House" if term["type"] == "rep" else "Senate"}

@@ -36,6 +36,8 @@ def isolated_env(tmp_path, monkeypatch):
                                                  "REJECTED": 5000.0})
     monkeypatch.setattr(config, "REJECTED_SLEEVE_EXPOSURE", 5000.0)
     monkeypatch.setattr(config, "TRACK_RECORD_PATH", str(tmp_path / "backtest.json"))  # no member lags unless a test says so
+    monkeypatch.setattr(config, "CONGRESS_SOURCE", "official")  # tests/test_alpha_vantage.py opts in
+    monkeypatch.setattr(config, "ALPHA_VANTAGE_API_KEY", "")
     monkeypatch.setattr(config, "ALPACA_API_KEY", "test-key")
     monkeypatch.setattr(config, "ALPACA_SECRET_KEY", "test-secret")
     monkeypatch.setattr(config, "ANTHROPIC_API_KEY", "test-anthropic")

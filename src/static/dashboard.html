@@ -372,6 +372,7 @@ const state = { filings: [], positions: [], summary: null, open: null,
                 f: Object.assign({ type: "", act: "", status: "", member: "", q: "" }, prefs) };
 const TYPE_LABEL = { congress: "Congress", insider: "Insider", executive: "Executive" };
 const SOURCE_LABEL = {
+  alpha_vantage: "Alpha Vantage (Congress trades)", senate: "Senate (Tracefour)",
   house_clerk: "House Clerk (official PTRs)", senate_targets: "Senate targets (Tracefour)", senate_family: "Senate family (Tracefour)",
   insider_clusters: "Insider clusters (Tracefour)", watchlist: "Watchlist Form 4s (Tracefour)", insider_form4: "Insider Form 4s (Tracefour)",
   executive_oge: "Executive OGE 278-T (Tracefour)", tracefour_key: "Tracefour API key",
@@ -791,7 +792,7 @@ function renderFeed() {
         ${c.congress_cluster && c.congress_cluster.members > 1 ? `<div style="margin-top:6px"><span class="k">Cluster:</span> ${esc(c.congress_cluster.members)} members bought within 14 days${c.congress_cluster.bipartisan ? " (bipartisan)" : ""}: ${esc((c.congress_cluster.names || []).join(", "))}</div>` : ""}
         ${f.signal_tier ? `<div style="margin-top:6px"><span class="k">Tier:</span> ${esc(f.signal_tier)}${f.committee_match ? " · committee match" : ""}</div>` : ""}
         ${f.execution_note ? `<div style="margin-top:6px"><span class="k">Note:</span> ${esc(f.execution_note)}</div>` : ""}
-        ${link ? `<div style="margin-top:6px"><a href="${esc(link)}" target="_blank" rel="noopener">Original filing</a> <span class="muted">· ${esc(c.source === "house_clerk" ? "House Clerk (official)" : c.source === "manual_transcription" ? "manual transcription of a scanned filing (OCR, unverified)" : "via Tracefour")}</span></div>` : ""}
+        ${link ? `<div style="margin-top:6px"><a href="${esc(link)}" target="_blank" rel="noopener">Original filing</a> <span class="muted">· ${esc(c.source === "house_clerk" ? "House Clerk (official)" : c.source === "alpha_vantage" ? "official disclosure search · trade via Alpha Vantage" : c.source === "manual_transcription" ? "manual transcription of a scanned filing (OCR, unverified)" : "via Tracefour")}</span></div>` : ""}
       </td></tr>` : "";
     const sub = ft === "congress" ? "" : `<span class="role" title="${esc(f.filer_role || "")}">${esc(f.asset_description || f.filer_role || "")}</span>`;
     return `<tr class="clickable" data-uid="${esc(f.trade_uid)}">

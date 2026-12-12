@@ -18,6 +18,7 @@ concurrency:
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -42,6 +43,10 @@ jobs:
           TRACEFOUR_API_KEY: ${{ secrets.TRACEFOUR_API_KEY }}
           # Danelfin AI sleeve (2026-12-04): free key from danelfin.com/pricing/api. Without it the sleeve stays idle.
           DANELFIN_API_KEY: ${{ secrets.DANELFIN_API_KEY }}
+          # Congress trades source (2026-12-12): Alpha Vantage CONGRESS_TRADES, one call per member (~8 min a run).
+          # Without the key (or if Alpha Vantage fails) the run falls back to the House Clerk + Tracefour Senate.
+          ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
+          CONGRESS_SOURCE: "alpha_vantage"
           DB_PATH: "data/ledger.db"
           # Mirror buys from every House member, not just TARGET_MEMBERS (all are still subject to the entry rules).
           CONGRESS_MIRROR_ALL_MEMBERS: "true"

@@ -73,6 +73,18 @@ HOUSE_LOOKBACK_DAYS = int(os.getenv("HOUSE_LOOKBACK_DAYS", "45"))
 
 # Optional Tracefour key ("tf_..."). Anonymous tier is 60 requests/hour.
 TRACEFOUR_API_KEY = _secret("TRACEFOUR_API_KEY")
+
+# Congress trades source (since 2026-12-12, owner's request): "alpha_vantage" (src/alpha_vantage.py, House and Senate,
+# needs ALPHA_VANTAGE_API_KEY) or "official" (House Clerk PTRs + Tracefour Senate). When Alpha Vantage is chosen but
+# the key is missing or the source fails in a run, that run also reads the official sources, so an outage never looks
+# like "no new trades"; dedupe keeps the overlap from being traded twice. Insiders and executive stay on Tracefour.
+ALPHA_VANTAGE_API_KEY = _secret("ALPHA_VANTAGE_API_KEY")
+CONGRESS_SOURCE = os.getenv("CONGRESS_SOURCE", "alpha_vantage").strip().lower()
+ALPHA_VANTAGE_URL = "https://www.alphavantage.co/query"
+# One call per member (the endpoint has no "latest filings" feed). Premium plans allow 75+ calls/minute; the pace
+# stays a little under the plan's limit. ~540 members at 70/minute is about 8 minutes per run.
+ALPHA_VANTAGE_CALLS_PER_MINUTE = int(os.getenv("ALPHA_VANTAGE_CALLS_PER_MINUTE", "70"))
+ALPHA_VANTAGE_MAX_CALLS_PER_RUN = int(os.getenv("ALPHA_VANTAGE_MAX_CALLS_PER_RUN", "600"))
 MAX_RATE_LIMIT_WAIT_SECONDS = 60   # longer waits fail the source for this run instead of stalling it
 
 # --- Hardcoded risk guardrails (non-modifiable) -----------------------------------
@@ -277,7 +289,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-11.1"  # new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
+RULES_VERSION = "2026-12-12.1"  # Congress trades now come from Alpha Vantage (data source only; every rule unchanged)
+# 2026-12-11.1: new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
 # 2026-12-05.3: insiders back to AI score 7 (the insider backtest lagged SPY)
 # 2026-12-05.2: insiders passed at AI score 6 (half size), same day only
 # 2026-12-05.1: track-record rule (Congress members clearly behind SPY in the backtest get no size boost)

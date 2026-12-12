@@ -449,10 +449,22 @@ def poll_all_sources(today: date, open_positions: Iterable[Dict[str, Any]] = (),
         return items
 
     if config.ENABLE_CONGRESS:
-        filings.extend(run("house_clerk", lambda: house_clerk.poll_house(today)))
-        # Every current senator (plus recently departed ones), in rotation; this replaces the old
-        # targets-only Senate poll and the family-only Senate sweep.
-        filings.extend(run("senate", lambda: poll_senate(now)))
+        use_av = config.CONGRESS_SOURCE == "alpha_vantage"
+        if use_av:
+            from src import alpha_vantage  # imports this module
+            filings.extend(run("alpha_vantage", lambda: alpha_vantage.poll_congress(today, open_positions,
+                                                                                    full=full_congress)))
+        if not use_av or not health["alpha_vantage"]["ok"]:
+            # Official sources: the Congress source when CONGRESS_SOURCE=official, otherwise the fallback for a run
+            # where Alpha Vantage failed (dedupe keeps trades seen in both from being acted on twice).
+            filings.extend(run("house_clerk", lambda: house_clerk.poll_house(today)))
+            # Every current senator (plus recently departed ones), in rotation.
+            filings.extend(run("senate", lambda: poll_senate(now)))
+        else:
+            for name in ("house_clerk", "senate"):
+                health[name] = {"ok": True, "items": 0, "errors": [], "checked_at": now.isoformat(),
+                                "skipped": "standby: Alpha Vantage supplied Congress trades this run",
+                                "last_success": (previous.get(name) or {}).get("last_success")}
     if config.ENABLE_INSIDERS:
         clusters: Dict[str, Dict[str, Any]] = {}
 
