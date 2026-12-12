@@ -134,7 +134,8 @@ def simulate(buy: Dict[str, Any], hold_days: int, sales: Dict[Tuple[str, str], L
     ew = benchmark_return(closes, EQUAL_WEIGHT, entry[0], exit_px[0])
     return {"ticker": buy["ticker"], "member": buy["member_slug"], "entry_date": entry[0], "exit_date": exit_px[0],
             "return": ret, "spy_return": spy_ret, "excess": ret - spy_ret, "open": still_open, "exit": reason,
-            "amount": buy["amount"], "lag": buy["lag"], "ew_excess": ret - ew if ew is not None else None}
+            "amount": buy["amount"], "lag": buy["lag"], "ew_excess": ret - ew if ew is not None else None,
+            "entry_px": entry[1], "spy_entry_px": spy_entry[1]}
 
 
 def size_of(buy: Dict[str, Any], leaders: Dict[str, List[str]]) -> float:
@@ -202,6 +203,70 @@ def hold_for(buy: Dict[str, Any], leaders: Dict[str, List[str]]) -> int:
     return config.TIERS["HIGH" if leader_or_big else "STANDARD"]["time_stop_days"]
 
 
+# --- Members vs S&P 500 over time (2026-12-12, owner's request; drawn on the dashboard) -----------------------
+CURVE_STAKE = 100.0          # each mirrored buy counts as $100, so lines show what copying every buy would have made
+RECENT_DAYS = 365            # "last 12 months" column: buys entered within this many days of the latest close
+
+
+def _month_ends(first: str, last: str) -> List[str]:
+    """The last calendar day of every month from `first` to `last`, plus `last` itself."""
+    out, y, m = [], int(first[:4]), int(first[5:7])
+    while True:
+        nxt = date(y + (m == 12), m % 12 + 1, 1)
+        end = (nxt - timedelta(days=1)).isoformat()
+        if end >= last:
+            break
+        out.append(end)
+        y, m = nxt.year, nxt.month
+    return out + [last]
+
+
+def curve(results: List[Dict[str, Any]], closes: Dict[str, Series]) -> List[Dict[str, Any]]:
+    """Month by month: dollars put in ($100 per buy entered so far), what they were worth (closed buys at their
+    exit, open ones at that day's close) and what the same dollars in SPY over the same dates were worth."""
+    spy = closes.get("SPY") or []
+    results = [r for r in results if closes.get(r["ticker"]) and r.get("entry_px")]
+    if not results or not spy:
+        return []
+    points = []
+    for day in _month_ends(min(r["entry_date"] for r in results), spy[-1][0]):
+        invested = value = spy_value = 0.0
+        n = 0
+        for r in results:
+            if r["entry_date"] > day:
+                continue
+            end = min(day, r["exit_date"])
+            px, sp = _close_on_or_before(closes[r["ticker"]], end), _close_on_or_before(spy, end)
+            if not px or not sp:
+                continue
+            invested += CURVE_STAKE
+            value += CURVE_STAKE * px[1] / r["entry_px"]
+            spy_value += CURVE_STAKE * sp[1] / r["spy_entry_px"]
+            n += 1
+        if n:
+            points.append({"date": day, "buys": n, "invested": round(invested, 2),
+                           "pnl": round(value - invested, 2), "spy_pnl": round(spy_value - invested, 2)})
+    return points
+
+
+def verdict(s: Dict[str, Any]) -> str:
+    """'beating' / 'lagging' when the whole 95% range of the average excess is above / below zero."""
+    ci = s.get("excess_ci95_pct")
+    if s.get("trades", 0) < config.TRACK_RECORD_MIN_TRADES or not ci:
+        return "unproven"
+    return "beating" if ci[0] > 0 else "lagging" if ci[1] < 0 else "unproven"
+
+
+def recent_stats(results: List[Dict[str, Any]], last_close: str) -> Dict[str, Any]:
+    cutoff = (date.fromisoformat(last_close) - timedelta(days=RECENT_DAYS)).isoformat()
+    recent = [r for r in results if r["entry_date"] >= cutoff]
+    if not recent:
+        return {"recent_trades": 0}
+    return {"recent_trades": len(recent),
+            "recent_avg_excess_pct": round(statistics.mean(r["excess"] for r in recent) * 100, 2),
+            "recent_beat_spy_pct": round(100 * sum(1 for r in recent if r["excess"] > 0) / len(recent))}
+
+
 def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, List[str]]] = None,
         write: bool = True) -> Dict[str, Any]:
     db.init_db()
@@ -267,12 +332,23 @@ def run(closes: Optional[Dict[str, Series]] = None, leaders: Optional[Dict[str, 
     by_member_slug = {slug: dict(s, name=names.get(slug, slug))
                       for slug, s in breakdown(lambda b: b["member_slug"]).items()}
     by_year = breakdown(lambda b: b["disclosure_date"][:4], min_trades=5)
+    # Members vs S&P over time: every buy the deterministic rules allow, $100 each, with each member's own line.
+    rule_results = [r for r in (simulate(b, hold_for(b, leaders), sales, closes) for b in buys if rules(b)) if r]
+    last_close = (closes.get("SPY") or [(date.today().isoformat(), 0)])[-1][0]
+    members_out = {}
+    for slug, st in by_member_slug.items():
+        mine = [r for r in rule_results if r["member"] == slug]
+        members_out[slug] = {**st, **recent_stats(mine, last_close), "verdict": verdict(st), "curve": curve(mine, closes)}
+    scorecard = {"stake_per_buy": CURVE_STAKE, "last_close": last_close,
+                 "all": {**summarize(rule_results), **recent_stats(rule_results, last_close),
+                         "curve": curve(rule_results, closes)},
+                 "members": members_out}
     span = (min(t["transaction_date"] for t in buys), max(t["disclosure_date"] for t in buys)) if buys else (None, None)
     report = {"generated_at": datetime.now(timezone.utc).isoformat(), "rules_version": config.RULES_VERSION,
               "congress_buys_in_ledger": len(buys), "tickers_priced": sum(1 for t in {b["ticker"] for b in buys}
                                                                          if t in closes),
               "period": span, "scenarios": scenarios, "by_member": by_member,
-              "by_member_slug": by_member_slug, "by_year": by_year}
+              "by_member_slug": by_member_slug, "by_year": by_year, "scorecard": scorecard}
     if write:
         REPORT_DIR.mkdir(exist_ok=True)
         (REPORT_DIR / "backtest.json").write_text(json.dumps(report, indent=1))
@@ -333,8 +409,28 @@ def render_markdown(report: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def due_today(now: Optional[datetime] = None) -> bool:
+    """--daily: refresh once per market day, after the close (the 5:17 PM ET pipeline run), if not done yet."""
+    from zoneinfo import ZoneInfo
+
+    et = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    if et.weekday() >= 5 or (et.hour, et.minute) < (16, 30):
+        return False
+    try:
+        generated = json.loads((REPORT_DIR / "backtest.json").read_text())["generated_at"]
+        done = datetime.fromisoformat(generated).astimezone(ZoneInfo("America/New_York")).date() >= et.date()
+    except (OSError, ValueError, KeyError):
+        done = False
+    return not done
+
+
 def main() -> None:
+    import sys
+
     logging.basicConfig(level=logging.INFO, format=config.LOG_FORMAT)
+    if "--daily" in sys.argv and not due_today():
+        logger.info("Daily backtest: not due (runs once per market day after 4:30 PM ET)")
+        return
     report = run()
     print(render_markdown(report))
 
