@@ -410,18 +410,23 @@ def render_markdown(report: Dict[str, Any]) -> str:
 
 
 def due_today(now: Optional[datetime] = None) -> bool:
-    """--daily: refresh once per market day, after the close (the 5:17 PM ET pipeline run), if not done yet."""
+    """--daily (weekly since 2026-12-12, owner: filings lag up to 45 days, so fresher adds nothing): refresh after
+    Friday's close (the 5:17 PM ET pipeline run), or after any weekday close once the report is 7+ days old (a
+    Friday holiday). Never more than once a day."""
     from zoneinfo import ZoneInfo
 
-    et = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    tz = ZoneInfo("America/New_York")
+    et = (now or datetime.now(timezone.utc)).astimezone(tz)
     if et.weekday() >= 5 or (et.hour, et.minute) < (16, 30):
         return False
     try:
         generated = json.loads((REPORT_DIR / "backtest.json").read_text())["generated_at"]
-        done = datetime.fromisoformat(generated).astimezone(ZoneInfo("America/New_York")).date() >= et.date()
+        last = datetime.fromisoformat(generated).astimezone(tz).date()
     except (OSError, ValueError, KeyError):
-        done = False
-    return not done
+        return True
+    if last >= et.date():
+        return False
+    return et.weekday() == 4 or (et.date() - last).days >= 7
 
 
 def main() -> None:
@@ -429,7 +434,7 @@ def main() -> None:
 
     logging.basicConfig(level=logging.INFO, format=config.LOG_FORMAT)
     if "--daily" in sys.argv and not due_today():
-        logger.info("Daily backtest: not due (runs once per market day after 4:30 PM ET)")
+        logger.info("Weekly backtest: not due (runs after Friday's close, or once the report is a week old)")
         return
     report = run()
     print(render_markdown(report))

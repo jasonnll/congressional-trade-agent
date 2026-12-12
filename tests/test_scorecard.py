@@ -64,16 +64,26 @@ def _report(tmp_path, monkeypatch, generated_at: str):
     monkeypatch.setattr(backtest, "REPORT_DIR", tmp_path)
 
 
-def test_daily_refresh_runs_once_after_the_close_on_weekdays(tmp_path, monkeypatch):
+def test_weekly_refresh_runs_after_fridays_close(tmp_path, monkeypatch):
     fri_after = datetime(2026, 12, 11, 22, 17, tzinfo=timezone.utc)   # 5:17 PM ET Friday
-    fri_before = datetime(2026, 12, 11, 19, 17, tzinfo=timezone.utc)  # 2:17 PM ET
+    fri_before = datetime(2026, 12, 11, 19, 17, tzinfo=timezone.utc)  # 2:17 PM ET Friday
+    thu_after = datetime(2026, 12, 10, 22, 17, tzinfo=timezone.utc)
     saturday = datetime(2026, 12, 12, 22, 17, tzinfo=timezone.utc)
-    _report(tmp_path, monkeypatch, "2026-12-10T22:30:00+00:00")
-    assert backtest.due_today(fri_after) and not backtest.due_today(fri_before) and not backtest.due_today(saturday)
-    _report(tmp_path, monkeypatch, "2026-12-11T22:20:00+00:00")       # already refreshed today
+    _report(tmp_path, monkeypatch, "2026-12-04T22:30:00+00:00")       # last Friday's report
+    assert backtest.due_today(fri_after)
+    assert not backtest.due_today(fri_before) and not backtest.due_today(saturday)
+    _report(tmp_path, monkeypatch, "2026-12-05T22:30:00+00:00")       # 5 days old on Thursday: wait for Friday
+    assert not backtest.due_today(thu_after)
+    _report(tmp_path, monkeypatch, "2026-12-11T22:20:00+00:00")       # already refreshed this Friday
     assert not backtest.due_today(fri_after)
+
+
+def test_weekly_refresh_catches_up_after_a_friday_holiday(tmp_path, monkeypatch):
+    mon_after = datetime(2026, 12, 14, 22, 17, tzinfo=timezone.utc)
+    _report(tmp_path, monkeypatch, "2026-12-04T22:30:00+00:00")       # Friday 12-11 missed: 10 days old
+    assert backtest.due_today(mon_after)
     (tmp_path / "backtest.json").unlink()
-    assert backtest.due_today(fri_after)                                # no report yet
+    assert backtest.due_today(mon_after)                                # no report yet
 
 
 def test_dashboard_payload_ranks_members_by_excess(tmp_path, monkeypatch):

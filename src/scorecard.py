@@ -1,7 +1,7 @@
 """
 src/scorecard.py
 "Members vs S&P 500" dashboard data (2026-12-12): read from the backtest report (reports/backtest.json), which the
-pipeline refreshes once per market day after the close (`python -m src.backtest --daily`). Read-only, no network,
+pipeline refreshes weekly after Friday's close (`python -m src.backtest --daily`). Read-only, no network,
 no trading rule reads it.
 """
 

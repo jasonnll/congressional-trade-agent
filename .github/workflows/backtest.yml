@@ -2,7 +2,7 @@ name: Backtest
 
 # Run by hand from the Actions tab ("Run workflow"). Replays every Congress buy in the ledger through the
 # current rules and commits reports/backtest.md and reports/backtest.json. Never places trades.
-# Since 2026-12-12 the trading pipeline also refreshes it once per market day after the close (--daily).
+# Since 2026-12-12 the trading pipeline also refreshes it once a week, after Friday's close (--daily).
 on:
   workflow_dispatch:
 
