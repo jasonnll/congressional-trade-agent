@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
-from src import broker, config, database as db, market, performance, portfolio, scorecard
+from src import broker, config, database as db, desk_store, market, performance, portfolio, scorecard
 from src.summary import build_summary
 from src.ingestion import fetch_insider_clusters
 from src.main import run_pipeline
@@ -165,6 +165,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/portfolio": portfolio.portfolio,
             "/api/market": market_overview,
             "/api/scorecard": scorecard.scorecard,
+            "/api/desk": desk_store.overview,
         }
         if url.path not in routes:
             self._json({"error": "not found"}, 404)

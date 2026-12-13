@@ -27,6 +27,8 @@ def isolated_env(tmp_path, monkeypatch):
     performance.set_price_source(FakePrices())
     monkeypatch.setattr(config, "DB_PATH", str(tmp_path / "ledger.db"))
     monkeypatch.setattr(config, "JOURNAL_PATH", str(tmp_path / "trade_journal.md"))
+    monkeypatch.setattr(config, "DESK_DB_PATH", str(tmp_path / "desk.db"))
+    monkeypatch.setattr(config, "DESK_JOURNAL_PATH", str(tmp_path / "desk_journal.md"))
     monkeypatch.setattr(config, "COMMITTEES_PATH", str(tmp_path / "committees.json"))
     # Tests run on fixed budgets so they don't change whenever the weekly review or the owner moves the live ones.
     monkeypatch.setattr(config, "MAX_SLEEVE_EXPOSURE", 5000.0)

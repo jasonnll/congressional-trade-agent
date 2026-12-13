@@ -107,7 +107,7 @@ TIME_STOP_DAYS = 90                 # default holding period (Congress standard 
 BASE_NOTIONAL = 100.00
 SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-conviction",
                  "INSIDER": "Insiders & executive", "DANELFIN": "Danelfin AI picks",
-                 "REJECTED": "AI-rejected signals"}
+                 "REJECTED": "AI-rejected signals", "DESK": "Trading desk (4 bots)"}
 
 # --- Danelfin AI sleeve (2026-12-04, at the owner's request) ----------------------------------------
 # An outside AI stock picker traded pick for pick, as a benchmark for the Congress and insider sleeves. Every
@@ -140,6 +140,38 @@ REJECTED_SLEEVE_ENABLED = True
 REJECTED_NOTIONAL = 100.00
 REJECTED_SLEEVE_EXPOSURE = 15000.00   # set 2026-12-11 (owner); reviewed weekly like the others
 REJECTED_TEST_START = "2026-12-11"
+
+# --- Trading desk (2026-12-13, at the owner's request) -------------------------------------------------------
+# Four bots working one desk, hourly around the clock (src/desk.py, src/desk_bots.py), in their own DESK sleeve:
+#   Scout    flags stocks (market hours) and crypto (24/7) trading at DESK_MIN_REL_VOLUME+ times their usual volume
+#   News     finds what's driving each flagged move (Alpaca news + a Claude read)
+#   Charts   reads the daily price action and sets an exact entry, target and stop (code, no AI)
+#   Skeptic  argues every trade and says BUY, WAIT or SKIP (Claude); code still requires DESK_MIN_REWARD_RISK
+# A swing sleeve by the owner's choice: exempt from the 60-day minimum hold. Each position sells at its target, at its
+# stop, or after DESK_MAX_HOLD_DAYS, checked every hourly run (market orders, so a stop can fill past its level,
+# and a stock's stop can't fill while the market is closed). Long only, paper, cash only, MAX_NOTIONAL_PER_TRADE per
+# order. The desk keeps its own ledger (DESK_DB_PATH) so its hourly commits never touch data/ledger.db; it never
+# buys a stock another sleeve holds, and the other sleeves sell only their own shares of a stock the desk holds.
+DESK_ENABLED = _flag("DESK_ENABLED", True)
+DESK_DB_PATH = os.getenv("DESK_DB_PATH", "data/desk.db")
+DESK_JOURNAL_PATH = os.getenv("DESK_JOURNAL_PATH", "logs/desk_journal.md")
+DESK_SLEEVE_EXPOSURE = 10000.00        # set 2026-12-13 (owner)
+DESK_NOTIONAL = 250.00                 # per buy; the per-order cap still applies
+DESK_MAX_HOLD_DAYS = 30
+DESK_MIN_REL_VOLUME = 2.0              # Scout's flag: volume vs its own 20-day average (stocks pace-adjusted)
+DESK_MIN_REWARD_RISK = 1.5             # Charts' target vs stop; a BUY below this is refused in code
+DESK_MAX_IDEAS_PER_RUN = 3             # News + Skeptic AI calls per run (cost cap): biggest volume spikes first
+DESK_MAX_BUYS_PER_DAY = 5
+DESK_COOLDOWN_HOURS = {"SKIP": 24, "WAIT": 3, "BLOCKED": 6, "BUY": 24}  # before the same symbol is argued again
+DESK_MAX_LOSS = 1000.00                # new desk buys pause while desk P&L (realized + open) is this far down
+DESK_MIN_STOCK_PRICE = 5.00
+DESK_MIN_STOCK_DOLLAR_VOLUME = 250_000.00   # 20-day average IEX dollar volume (~$10M/day across all exchanges)
+DESK_STOCK_SCAN_TOP = 50               # most-active stocks Scout checks, plus the day's top gainers and losers
+DESK_CRYPTO_FALLBACK = ["BTC/USD", "ETH/USD", "SOL/USD", "AVAX/USD", "LINK/USD", "DOGE/USD", "LTC/USD",
+                        "XRP/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "BCH/USD"]
+DESK_NEWS_MODEL = os.getenv("DESK_NEWS_MODEL", "claude-haiku-5-5")
+DESK_SKEPTIC_MODEL = os.getenv("DESK_SKEPTIC_MODEL", ANTHROPIC_MODEL)
+DESK_TEST_START = "2026-12-13"
 
 TIERS = {
     "STANDARD": {"notional": BASE_NOTIONAL, "max_lag_days": 45, "time_stop_days": TIME_STOP_DAYS},
@@ -277,7 +309,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-11.1"  # new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
+RULES_VERSION = "2026-12-13.1"  # new DESK sleeve (4-bot swing desk, stocks + crypto, $10k cap); no other sleeve changed
+# 2026-12-11.1: new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
 # 2026-12-05.3: insiders back to AI score 7 (the insider backtest lagged SPY)
 # 2026-12-05.2: insiders passed at AI score 6 (half size), same day only
 # 2026-12-05.1: track-record rule (Congress members clearly behind SPY in the backtest get no size boost)
