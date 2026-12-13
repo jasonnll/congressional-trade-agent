@@ -1,0 +1,66 @@
+name: Trading Desk (Scout, News, Charts, Skeptic)
+
+on:
+  # Every hour, around the clock (2026-12-13): crypto trades 24/7; stocks are scanned and traded only while the
+  # market is open (9:52 AM - 3:52 PM ET runs). GitHub may start a scheduled run a few minutes late or, rarely, skip
+  # one; the next hour picks up where it left off. Run by hand from the Actions tab with "Run workflow".
+  schedule:
+    - cron: "52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Its own group: the desk writes only data/desk.db and logs/desk_journal.md, never data/ledger.db, so it can run
+# next to the main pipeline. Two desk runs never overlap.
+concurrency:
+  group: trading-desk
+  cancel-in-progress: false
+
+jobs:
+  run-desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the Desk
+        id: desk
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_PAPER: "true"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DB_PATH: "data/ledger.db"
+          DESK_DB_PATH: "data/desk.db"
+        run: python -m src.desk
+
+      - name: Commit Desk Ledger & Journal
+        # Saves what was done even if the run failed part-way (orders already sent must stay recorded).
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/desk.db logs/desk_journal.md 2>/dev/null || true
+          if git diff --staged --quiet; then exit 0; fi
+          # Hours with no trade don't rebuild the public dashboard (Netlify build minutes); trades do.
+          if [ "${{ steps.desk.outputs.traded }}" = "true" ]; then
+            git commit -m "auto: trading desk trade"
+          else
+            git commit -m "auto: trading desk scan [skip netlify]"
+          fi
+          # The main pipeline may have pushed meanwhile; it never touches the desk's files, so a rebase is clean.
+          for i in 1 2 3; do git push && exit 0; git pull --rebase && sleep 2; done
+          exit 1

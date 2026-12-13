@@ -168,6 +168,32 @@
   .regime.high { background: var(--sell-bg); color: var(--sell); }
   @media (max-width: 1100px) { .mkt { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .mkt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Trading desk (2026-12-13): Scout, News, Charts, Skeptic */
+  .desk-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .lane { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .lane .lh { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .lane .lh b { color: var(--text); }
+  .vol-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .vol-tile { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--panel); min-width: 0; }
+  .vol-tile.hot { border-color: var(--text); }
+  .vol-tile .s { font-weight: 700; font-size: 13px; } .vol-tile .v { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .vol-tile.hot .v { color: var(--text); }
+  .vol-tile .m { height: 4px; background: var(--panel-2); border-radius: 9px; margin-top: 5px; overflow: hidden; }
+  .vol-tile .m i { display: block; height: 100%; background: var(--faint); } .vol-tile.hot .m i { background: var(--text); }
+  .lane .quote { font-size: 13px; margin-top: 8px; }
+  .news-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .news-row:last-child { border-bottom: 0; } .news-row .h { font-size: 13px; font-weight: 600; } .news-row .t { font-size: 11px; color: var(--muted); }
+  .tagc { font-family: var(--mono); font-size: 11px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+  .tagc.Bullish { background: var(--buy-bg); color: var(--buy); border-color: transparent; }
+  .tagc.Bearish { background: var(--sell-bg); color: var(--sell); border-color: transparent; }
+  .desk-chart svg { display: block; width: 100%; height: 120px; overflow: visible; }
+  .vchips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .vchips span { text-align: center; font-weight: 700; font-size: 12px; padding: 5px 0; border-radius: 7px; border: 1px solid var(--line); color: var(--faint); }
+  .vchips span.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .vpill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--panel-2); color: var(--muted); }
+  .vpill.BUY { background: var(--buy-bg); color: var(--buy); } .vpill.WAIT { background: var(--warn-bg); color: var(--warn); }
+  .vpill.SKIP { background: var(--panel-2); color: var(--text); }
+  @media (max-width: 900px) { .desk-lanes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -240,6 +266,33 @@
           <tbody id="pendSells"></tbody></table></div>
         <div class="empty" id="pendSellsEmpty" hidden>No sells queued.</div>
         <div class="muted" style="font-size:12px;margin-top:6px">Queued orders go out on the next pipeline run while the market is open.</div>
+      </section>
+
+      <section class="card" id="deskCard" hidden>
+        <h2>Trading desk <span class="count" id="deskSub"></span></h2>
+        <div class="perf-kpis">
+          <div><div class="label">Desk P&amp;L</div><div class="value" id="dkPnl">–</div><div class="note" id="dkPnlNote"></div></div>
+          <div><div class="label">Budget used</div><div class="value" id="dkUsed">–</div><div class="meter"><i id="dkBar" style="width:0"></i></div></div>
+          <div><div class="label">Closed trades</div><div class="value" id="dkClosed">–</div><div class="note" id="dkWin"></div></div>
+          <div><div class="label">Skeptic's calls</div><div class="value" id="dkCalls">–</div><div class="note" id="dkCallsNote"></div></div>
+        </div>
+        <div class="desk-lanes">
+          <div class="lane"><div class="lh"><b>Scout</b> · unusual volume <span id="dkScanAt"></span></div><div class="vol-tiles" id="dkTiles"></div><div class="quote muted" id="dkScoutQ"></div></div>
+          <div class="lane"><div class="lh"><b>News</b> · why it's moving <span id="dkNewsSym"></span></div><div id="dkNews"></div></div>
+          <div class="lane desk-chart"><div class="lh"><b>Charts</b> · the plan <span id="dkPlanSym"></span></div><svg id="dkChart" role="img" aria-label="Recent daily closes with the planned entry, target and stop"></svg></div>
+          <div class="lane"><div class="lh"><b>Skeptic</b> · before any trade <span id="dkSkSym"></span></div><div class="quote" id="dkSkeptic"></div><div class="vchips" id="dkChips"><span>BUY</span><span>WAIT</span><span>SKIP</span></div></div>
+        </div>
+        <h3 class="sub">Desk positions</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Symbol</th><th>Opened</th><th class="num">Entry</th><th class="num">Target</th><th class="num">Stop</th>
+            <th class="num">Last / exit</th><th class="num">P&amp;L</th><th class="num">R</th><th>Status</th></tr></thead>
+          <tbody id="dkPos"></tbody></table></div>
+        <div class="empty" id="dkPosEmpty" hidden>No desk trades yet.</div>
+        <h3 class="sub" style="margin-top:14px">Recent arguments</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>When</th><th>Symbol</th><th class="num">Volume</th><th class="num">R:R</th><th>Verdict</th><th>Why</th></tr></thead>
+          <tbody id="dkIdeas"></tbody></table></div>
+        <div class="muted" style="font-size:12px;margin-top:6px" id="dkRules"></div>
       </section>
 
       <section class="card" id="scCard" hidden>
@@ -424,6 +477,7 @@ async function load() {
   state.pf = await getJSON(api("portfolio")).catch(() => null);  // older exports have no portfolio.json
   state.mkt = await getJSON(api("market")).catch(() => null);    // nor market.json
   state.sc = await getJSON(api("scorecard")).catch(() => null);  // nor scorecard.json (before 2026-12-12)
+  state.desk = await getJSON(api("desk")).catch(() => null);     // nor desk.json (before 2026-12-13)
   state.summary = s; state.filings = f; state.positions = p; state.perf = perf;
   render();
   $("updated").textContent = s.exported_at
@@ -431,11 +485,86 @@ async function load() {
     : "Updated " + new Date().toLocaleTimeString();
 }
 
-function render() { renderHeader(); renderMarket(); renderKpis(); renderPortfolio(); renderScorecard(); renderPerf(); renderFeed(); renderPositions(); renderSide(); }
+function render() { renderHeader(); renderMarket(); renderKpis(); renderPortfolio(); renderDesk(); renderScorecard(); renderPerf(); renderFeed(); renderPositions(); renderSide(); }
 
 const signed = (n, f = usd) => n == null ? "–" : (n > 0 ? "+" : n < 0 ? "−" : "") + f(Math.abs(n));
 const pctTxt = (n) => n == null ? "–" : `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(1)}%`;
 const pctCell = (n) => n == null ? '<span class="muted">–</span>' : `<span class="${n > 0 ? "up" : n < 0 ? "down" : ""}">${pctTxt(n)}</span>`;
+
+function renderDesk() {
+  const d = state.desk;
+  $("deskCard").hidden = !(d && d.enabled);
+  if (!d || !d.enabled) return;
+  const st = d.stats, cls = (n) => n > 0 ? "up" : n < 0 ? "down" : "";
+  $("deskSub").textContent = d.has_run ? `stocks + crypto, hourly · last run ${ago(d.scan && d.scan.ran_at)}` : "waiting for its first hourly run";
+  $("dkPnl").innerHTML = `<span class="${cls(st.total)}">${signed(st.total)}</span>`;
+  $("dkPnlNote").textContent = `realized ${signed(st.realized)}, open ${signed(st.open)}`;
+  $("dkUsed").textContent = `${usd0(st.exposure)} / ${usd0(st.cap)}`;
+  $("dkBar").style.width = Math.min(100, st.exposure / st.cap * 100) + "%";
+  $("dkClosed").textContent = `${st.closed}`;
+  $("dkWin").textContent = st.win_rate == null ? `${st.open_positions} open` : `${st.win_rate}% wins · avg ${st.avg_r}R · ${st.open_positions} open`;
+  const v = st.verdicts;
+  $("dkCalls").textContent = `${v.BUY} buy`;
+  $("dkCallsNote").textContent = `${v.WAIT} wait · ${v.SKIP} skip${v.BLOCKED ? ` · ${v.BLOCKED} blocked` : ""}`;
+
+  const scan = d.scan || {checked: [], flagged: []};
+  $("dkScanAt").textContent = scan.ran_at ? "· " + ago(scan.ran_at) : "";
+  const min = d.rules.min_rel_volume, tiles = scan.checked.slice(0, 6), top = Math.max(4, ...tiles.map((t) => t.rel_volume));
+  $("dkTiles").innerHTML = tiles.length ? tiles.map((t) => `<div class="vol-tile ${t.rel_volume >= min ? "hot" : ""}">
+    <div class="s">${esc(t.symbol.replace("/USD", ""))}</div><div class="v">${t.rel_volume.toFixed(1)}x vol</div>
+    <div class="m"><i style="width:${Math.min(100, t.rel_volume / top * 100)}%"></i></div></div>`).join("")
+    : '<div class="muted" style="font-size:13px">No scan yet.</div>';
+  const f0 = scan.flagged[0];
+  $("dkScoutQ").textContent = f0 ? `“${f0.symbol} is trading at ${f0.rel_volume.toFixed(1)}x its usual volume. Flagging it for the desk.”`
+    : scan.ran_at ? `Nothing at ${min}x+ this run${scan.stocks_open ? "" : " (stock market closed: crypto only)"}.` : "";
+
+  const idea = (d.ideas || [])[0];
+  const sym = idea ? "· " + idea.symbol : "";
+  $("dkNewsSym").textContent = sym; $("dkPlanSym").textContent = sym; $("dkSkSym").textContent = sym;
+  const n = idea && idea.news;
+  $("dkNews").innerHTML = !n ? '<div class="muted" style="font-size:13px">News runs when Scout flags a move.</div>'
+    : `<div class="muted" style="font-size:12px;margin-bottom:4px">${esc(n.driver)}</div>` + (n.items || []).map((i) =>
+      `<div class="news-row"><div><div class="h">${esc(i.headline)}</div><div class="t">${esc(i.time)} · ${esc(i.source)}</div></div>
+       <span class="tagc ${esc(i.tag)}">${esc(i.tag)}</span></div>`).join("");
+  deskChart(idea && idea.plan);
+  $("dkSkeptic").innerHTML = idea ? `“${esc(idea.argument || "")}”` + (idea.action && idea.action !== "NONE"
+    ? `<div class="muted" style="font-size:12px;margin-top:4px">${idea.action === "BOUGHT" ? "Bought" : "Not bought"}: ${esc(idea.action_note || "")}</div>` : "")
+    : '<span class="muted">No trade argued yet.</span>';
+  [...$("dkChips").children].forEach((c) => c.classList.toggle("on", !!idea && c.textContent === idea.verdict));
+
+  const pos = d.positions || [];
+  $("dkPosEmpty").hidden = pos.length > 0;
+  const px = (x) => x == null ? "–" : x >= 1 ? Number(x).toLocaleString(undefined, {maximumFractionDigits: 2}) : Number(x).toPrecision(4);
+  $("dkPos").innerHTML = pos.map((p) => `<tr><td class="tk">${esc(p.symbol)}</td>
+    <td class="nowrap">${new Date(p.opened_at).toLocaleDateString([], {month: "short", day: "numeric"})}</td>
+    <td class="num">${px(p.entry_price)}</td><td class="num">${px(p.target)}</td><td class="num">${px(p.stop)}</td>
+    <td class="num">${px(p.status === "CLOSED" ? p.exit_price : p.last_price)}</td>
+    <td class="num">${p.pnl == null ? "–" : `<span class="${cls(p.pnl)}">${signed(p.pnl)}</span>`}</td>
+    <td class="num">${p.r_multiple == null ? "–" : p.r_multiple + "R"}</td>
+    <td><span class="status ${p.status === "OPEN" ? "EXECUTED" : ""}" title="${esc(p.review ? `Review ${p.review.at.slice(0, 10)}: ${p.review.verdict}. ${p.review.argument}` : p.next_review_at ? `Next review ${p.next_review_at.slice(0, 10)}` : "")}">${esc(p.status === "OPEN" ? (p.pending_exit_reason ? "SELLING" : !p.entry_price ? "FILLING" : p.trailing ? "RUNNING" : "OPEN") : p.exit_reason)}</span></td></tr>`).join("");
+  $("dkIdeas").innerHTML = (d.ideas || []).slice(0, 15).map((i) => `<tr><td class="nowrap muted">${ago(i.flagged_at)}</td>
+    <td class="tk">${esc(i.symbol)}</td><td class="num">${i.rel_volume.toFixed(1)}x</td>
+    <td class="num">${i.plan ? i.plan.reward_risk : "–"}</td><td><span class="vpill ${esc(i.verdict)}">${esc(i.verdict)}</span></td>
+    <td style="min-width:260px">${esc(i.argument || "")}${i.action === "NOT_BOUGHT" ? ` <span class="muted">(not bought: ${esc(i.action_note)})</span>` : ""}</td></tr>`).join("");
+  const r = d.rules;
+  $("dkRules").textContent = `Paper sleeve, separate budget, started ${r.test_start}. Scout flags ${r.min_rel_volume}x+ volume; the Skeptic must say BUY and Charts' reward:risk must be ${r.min_reward_risk}+; `
+    + `$${r.notional} per trade. Built to hold long-term winners: a target is not a sale (the stop trails ${r.trail_atr} ATR under the high, never below entry, and a new target is set); `
+    + `the Skeptic re-argues every position each ${r.review_days} days and only a SELL exits it. Stops are checked hourly, so they can fill past their level. New buys pause if the desk is down $${r.max_loss.toLocaleString()}.`;
+}
+
+function deskChart(plan) {
+  const svg = $("dkChart");
+  if (!plan) { svg.innerHTML = '<text x="0" y="20" fill="var(--muted)" font-size="12">The plan appears when a flagged move is argued.</text>'; return; }
+  const W = svg.clientWidth || 400, H = 120, pad = 4, closes = plan.recent_closes || [];
+  const lo = Math.min(plan.stop, ...closes), hi = Math.max(plan.target, ...closes);
+  const y = (v) => pad + (hi - v) / ((hi - lo) || 1) * (H - 2 * pad);
+  const x = (i) => i / Math.max(1, closes.length - 1) * (W * 0.78);
+  const line = (v, lbl, dash, col) => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1" ${dash ? 'stroke-dasharray="4 4"' : ""}/>
+    <text x="${W}" y="${y(v) - 3}" text-anchor="end" font-family="var(--mono)" font-size="10" fill="${col}">${lbl} ${plan[lbl.toLowerCase()]}</text>`;
+  svg.innerHTML = line(plan.target, "TARGET", true, "var(--buy)") + line(plan.entry, "ENTRY", false, "var(--text)")
+    + line(plan.stop, "STOP", true, "var(--sell)")
+    + `<polyline fill="none" stroke="var(--muted)" stroke-width="1.5" points="${closes.map((c, i) => `${x(i)},${y(c)}`).join(" ")}"/>`;
+}
 
 function renderPerf() {
   const perf = state.perf, t = perf.totals, a = state.summary.account || {};

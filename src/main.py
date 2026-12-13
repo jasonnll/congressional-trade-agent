@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, danelfin, database as db, market, performance, score_test, track_record
+from src import broker, config, danelfin, database as db, desk_store, market, performance, score_test, track_record
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -477,13 +477,25 @@ def process_exits(now: datetime, equity: float, log: List[str]) -> Dict[str, int
     return counts
 
 
+def shared_ticker(ticker: str) -> bool:
+    """Another open position holds shares of this ticker at Alpaca: another mirrored position, or the trading desk
+    (its own ledger, src/desk.py). Then only this position's own shares are sold, never the whole Alpaca position."""
+    if db.count_open_positions_for_ticker(ticker) > 1:
+        return True
+    try:
+        return desk_store.holds(ticker)
+    except Exception as e:  # can't tell: sell only our own shares, the safe choice
+        logger.warning("Desk ledger unreadable (%s); treating %s as shared", e, ticker)
+        return True
+
+
 def _exit_one(pos: Dict[str, Any], equity: float, today_et: date, counts: Dict[str, int], log: List[str]) -> None:
     reason = pos["pending_exit_reason"]
     if equity < config.PDT_EQUITY_THRESHOLD and _parse_ts(pos["opened_at"]).astimezone(ET).date() == today_et:
         log.append(f"  - *Exit deferred (PDT safeguard, opened today)*: {pos['ticker']}")
         return
     # Sell only this position's shares when other mirrored positions share the ticker.
-    shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
+    shared = shared_ticker(pos["ticker"])
     qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
     if shared and not qty:
         log.append(f"  - *Exit deferred (fill qty unknown, ticker shared)*: {pos['ticker']}")
@@ -577,7 +589,7 @@ def rotate_out(row: Dict[str, Any], tier: str, today: date, log: List[str]) -> b
             return False  # weakest-first order: nothing weaker is left
         if pos["pending_exit_reason"] or _parse_ts(pos["opened_at"]).astimezone(ET).date() >= today:
             continue
-        shared = db.count_open_positions_for_ticker(pos["ticker"]) > 1
+        shared = shared_ticker(pos["ticker"])
         qty = pos["filled_qty"] if shared and pos["filled_qty"] else None
         if shared and not qty:
             continue
@@ -783,6 +795,13 @@ def check_ledger_vs_broker(log: List[str]) -> Dict[str, Any]:
     for p in db._rows("SELECT ticker FROM active_positions WHERE status = 'CLOSED' AND exit_order_id IS NOT NULL "
                       "AND exit_order_id != 'MANUAL_CLOSE' AND COALESCE(exit_fill_final, 0) = 0"):
         unsettled.add(p["ticker"])
+    # The trading desk keeps its own ledger (src/desk.py) in the same Alpaca account: count its shares and coins too.
+    try:
+        for sym, qty in desk_store.held_by_symbol().items():
+            ledger[sym] = ledger.get(sym, 0.0) + qty
+        unsettled |= desk_store.unsettled_symbols()
+    except Exception as e:
+        logger.warning("Desk ledger unreadable for the ledger check: %s", e)
     problems = []
     for ticker in sorted((set(ledger) | set(held)) - unsettled):
         mine, theirs = ledger.get(ticker, 0.0), held.get(ticker, 0.0)
