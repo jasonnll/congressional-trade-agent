@@ -50,6 +50,11 @@ CREATE TABLE IF NOT EXISTS desk_positions (
     entry_price REAL,
     fill_final INTEGER DEFAULT 0,
     target REAL NOT NULL, stop REAL NOT NULL, reward_risk REAL,
+    atr REAL,                      -- Charts' ATR at entry: sets the trailing stop
+    high_water REAL,               -- highest price seen since entry
+    trailing INTEGER DEFAULT 0,    -- 1 once the first target was hit: the stop trails, nothing is sold at targets
+    next_review_at TEXT,           -- when the Skeptic re-argues HOLD or SELL
+    review_json TEXT,              -- the latest review {at, verdict, argument}
     opened_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'OPEN',   -- OPEN | CLOSED | CANCELLED
     last_price REAL, last_price_at TEXT,
@@ -173,6 +178,7 @@ def overview() -> Dict[str, Any]:
     positions = rows("SELECT * FROM desk_positions WHERE status != 'CANCELLED' ORDER BY id DESC LIMIT 200")
     closed = [p for p in positions if p["status"] == "CLOSED" and p["exit_price"] and p["entry_price"]]
     for p in positions:
+        p["review"] = json.loads(p.pop("review_json", None) or "null")
         ref = p["exit_price"] if p["status"] == "CLOSED" else p["last_price"]
         if p["entry_price"] and ref:
             p["pnl"] = round((ref - p["entry_price"]) * p["qty"], 2)
@@ -198,7 +204,8 @@ def overview() -> Dict[str, Any]:
                   "verdicts": {v: sum(1 for i in rows("SELECT verdict FROM desk_ideas") if i["verdict"] == v)
                                for v in ("BUY", "WAIT", "SKIP", "BLOCKED")}},
         "rules": {"min_rel_volume": config.DESK_MIN_REL_VOLUME, "min_reward_risk": config.DESK_MIN_REWARD_RISK,
-                  "notional": config.DESK_NOTIONAL, "max_hold_days": config.DESK_MAX_HOLD_DAYS,
+                  "notional": config.DESK_NOTIONAL, "review_days": config.DESK_REVIEW_DAYS,
+                  "trail_atr": config.DESK_TRAIL_ATR,
                   "max_loss": config.DESK_MAX_LOSS, "test_start": config.DESK_TEST_START},
         "last_run": json.loads(get_meta("last_run") or "null"),
     }

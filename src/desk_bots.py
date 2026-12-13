@@ -8,8 +8,9 @@ The four trading-desk bots (2026-12-13). src/desk.py runs them in order every ho
            each headline tagged Bullish / Bearish / Watch / Context. Without a key, the raw headlines.
   Charts   reads the daily bars and sets an exact entry (the current price), target (next resistance, or 3 ATR in open
            air) and stop (under recent support, kept between 1 and 2.5 ATR). Pure code, so the levels are reproducible.
-  Skeptic  argues the trade from everything above and says BUY, WAIT or SKIP (Claude). It can only veto: code refuses a
-           BUY whose reward:risk is under DESK_MIN_REWARD_RISK, and the desk's own limits still apply.
+  Skeptic  argues the trade from everything above and says BUY, WAIT or SKIP (Claude), judging the long-term case as
+           well as the entry. It can only veto: code refuses a BUY whose reward:risk is under DESK_MIN_REWARD_RISK,
+           and the desk's own limits still apply. Every DESK_REVIEW_DAYS it re-argues each open position: HOLD or SELL.
 
 Market data and the Claude client are passed in, so tests run without network.
 """
@@ -259,13 +260,17 @@ class SkepticCall(BaseModel):
     conviction: int = Field(description="1-10: how sure you are of the verdict.")
 
 
-SKEPTIC_SYSTEM = """You are the Skeptic on a small trading desk. Your job is to argue against every trade before it happens and only let through the ones that survive. The desk goes long only, holds a position until it hits its target or stop or for at most 30 days, and sells with market orders checked once an hour, so a stop can fill below its level.
+SKEPTIC_SYSTEM = """You are the Skeptic on a small trading desk. Your job is to argue against every trade before it happens and only let through the ones that survive. The desk is looking for long-term winners: companies (or coins) that can keep growing for years. Unusual volume is only the timing signal that brought this one to the table.
 
-You get what the Scout saw (unusual volume), what the News desk found, and the Charts plan (entry, target, stop, reward:risk, trend, ATR, recent closes). Decide:
-- BUY: the setup is clean and the reward clearly outweighs the risk. Reward:risk must be at least the desk minimum you are given; prefer 2:1 or better.
-- WAIT: worth taking, but not here (extended far above the 20-day average, chasing a spike, news pending, needs a pullback or a close above a level). The desk will look again in a few hours if volume stays unusual.
-- SKIP: no edge, the volume is selling, the news is bearish, the stop sits where stops get run (right under obvious support or a round number), the target is unrealistic for 30 days, or the move is already done.
-Most flags should not be bought. Be specific and quote numbers. Never invent facts beyond the inputs."""
+How the desk manages a position: it goes long, keeps a protective stop, and does NOT sell at the target. When the target is hit the stop trails up and the winner keeps running; every 30 days you review it again. So judge the trade on two things:
+1. The long-term case: is this a business (or network) that can compound for years, with the news and the move pointing that way? A one-day pop with no lasting story is not a buy.
+2. The entry: is this a sensible place to start, with a stop that won't be hit by ordinary noise? Reward:risk to the first target must be at least the desk minimum you are given.
+
+Decide:
+- BUY: a credible multi-year winner and a reasonable entry.
+- WAIT: a good long-term candidate, but not here (extended far above the 20-day average, chasing a spike, news pending). The desk will look again if volume stays unusual.
+- SKIP: no lasting story, speculative or low-quality, the volume is selling, the news is bearish, or the stop sits where stops get run.
+Most flags should not be bought. Be specific and quote numbers. Never invent facts beyond the inputs; you may use your general knowledge of the company or project, labelled as such."""
 
 
 def skeptic(flag: Flag, news_read: Dict[str, Any], plan: Dict[str, Any], client: Any,
@@ -276,7 +281,7 @@ def skeptic(flag: Flag, news_read: Dict[str, Any], plan: Dict[str, Any], client:
         "news": {k: news_read.get(k) for k in ("driver", "items")},
         "charts": {k: v for k, v in plan.items()},
         "desk_min_reward_risk": config.DESK_MIN_REWARD_RISK,
-        "max_hold_days": config.DESK_MAX_HOLD_DAYS,
+        "review_every_days": config.DESK_REVIEW_DAYS,
     }
     call: SkepticCall = _parse(client, config.DESK_SKEPTIC_MODEL, SKEPTIC_SYSTEM, json.dumps(payload, default=str),
                                SkepticCall, 1500)
@@ -290,6 +295,33 @@ def enforce(call: Dict[str, Any], plan: Dict[str, Any]) -> Dict[str, Any]:
                 "argument": f"[code] reward:risk {plan.get('reward_risk')} is under {config.DESK_MIN_REWARD_RISK}. "
                             + call["argument"]}
     return call
+
+
+class ReviewCall(BaseModel):
+    verdict: Literal["HOLD", "SELL"]
+    argument: str = Field(description="One or two sentences: why, quoting the numbers.")
+
+
+REVIEW_SYSTEM = """You are the Skeptic on a small trading desk, reviewing a position the desk already owns. The desk's goal is long-term winners that can grow for years, not quick trades, so HOLD is the default. Short-term dips, sideways stretches and a position not yet at its target are not reasons to sell, and taxes favor holding.
+
+Say SELL only when the reason to own it is gone: the long-term story is broken (bad news that changes the business, guidance cut, thesis disproved), or it has clearly failed for months while the trend and news both point down. The protective stop already handles sudden drops, so don't sell just because it is down.
+
+You get the original buy argument, the entry, the current price and return, a fresh chart read and recent headlines. Be specific and quote numbers. Never invent facts beyond the inputs; you may use general knowledge of the company or project, labelled as such."""
+
+
+def review(pos: Dict[str, Any], price: float, plan: Optional[Dict[str, Any]], news_read: Dict[str, Any],
+           original: Optional[str], client: Any) -> Dict[str, Any]:
+    """HOLD or SELL for an open position (every DESK_REVIEW_DAYS). Errors propagate: the caller keeps holding."""
+    entry = pos.get("entry_price") or 0
+    payload = {
+        "symbol": pos["symbol"], "asset": pos["asset"], "opened_at": pos["opened_at"], "entry": entry,
+        "price": price, "return_pct": round((price / entry - 1) * 100, 1) if entry else None,
+        "stop": pos["stop"], "target": pos["target"], "trailing_stop_active": bool(pos.get("trailing")),
+        "original_buy_argument": original, "chart_now": plan, "news": {k: news_read.get(k) for k in ("driver", "items")},
+    }
+    call: ReviewCall = _parse(client, config.DESK_SKEPTIC_MODEL, REVIEW_SYSTEM, json.dumps(payload, default=str),
+                              ReviewCall, 1200)
+    return call.model_dump()
 
 
 def flag_dict(f: Flag) -> Dict[str, Any]:

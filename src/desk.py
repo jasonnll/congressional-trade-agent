@@ -8,12 +8,15 @@ DESK sleeve of stocks and crypto, hourly around the clock.
 
 Each run, in order:
   1. Fills: entry and exit orders are re-read until Alpaca reports them done; a dead order with no fill is CANCELLED.
-  2. Exits: an open position whose latest price is at/above its target, at/below its stop, or that is
-     DESK_MAX_HOLD_DAYS old is sold (stocks only while the market is open; PDT safeguard for stocks).
+  2. Exits, built to keep long-term winners (owner, 2026-12-13): a position at/below its stop is sold (stocks only
+     while the market is open; PDT safeguard for stocks). Hitting the target is not a sale: the stop trails up
+     (never below entry) and a new target is set. Every DESK_REVIEW_DAYS the Skeptic re-argues the position and
+     only a SELL verdict exits it; HOLD is the default. No fixed holding period.
   3. Scout flags unusual volume (stocks during market hours, crypto always). The biggest DESK_MAX_IDEAS_PER_RUN spikes
      not in cooldown go to News, then Charts, then the Skeptic.
   4. A BUY is sent only if code agrees: reward:risk, sleeve cap, daily buy limit, desk loss limit, cash, not already
-     held by the desk or (stocks) any other sleeve, stocks only while the market is open.
+     held by the desk, stocks only while the market is open. It runs independently of the other sleeves: it may buy
+     a stock they hold, and each sleeve sells only its own shares.
 
 The desk keeps its own SQLite ledger (config.DESK_DB_PATH) so its hourly commits never collide with data/ledger.db.
 src/main.py reads it (held_by_symbol / holds) so the ledger-vs-broker check counts desk shares and the other sleeves
@@ -274,6 +277,7 @@ def reconcile(log: List[str]) -> None:
 
 
 def check_exits(md: bots.MarketData, now: datetime, stocks_open: bool, trade: bool, log: List[str]) -> int:
+    """Stops sell; targets don't: a winner's stop trails up and it keeps running (owner, 2026-12-13)."""
     held = [p for p in open_positions() if p["fill_final"]]
     prices: Dict[str, float] = {}
     for asset in ("stock", "crypto"):
@@ -282,27 +286,39 @@ def check_exits(md: bots.MarketData, now: datetime, stocks_open: bool, trade: bo
             prices.update(md.latest_prices(syms, asset))
         except Exception as e:
             log.append(f"- **DESK PRICES FAILED** ({asset}): {type(e).__name__}: {str(e)[:120]}")
-    equity = None
-    sold = 0
     for p in held:
         price = prices.get(p["symbol"])
-        if price:
-            update_position(p["id"], last_price=price, last_price_at=now.isoformat(timespec="seconds"))
-        reason = p["pending_exit_reason"]
-        if not reason:
-            age = (now - datetime.fromisoformat(p["opened_at"])).days
-            if price and price >= p["target"]:
-                reason = "TARGET"
-            elif price and price <= p["stop"]:
-                reason = "STOP"
-            elif age >= config.DESK_MAX_HOLD_DAYS:
-                reason = f"TIME_{config.DESK_MAX_HOLD_DAYS}D"
-            if reason:
-                update_position(p["id"], pending_exit_reason=reason)
-                log.append(f"- **DESK EXIT QUEUED ({reason})**: {p['symbol']} at {price or '?'} "
-                           f"(target {p['target']:g}, stop {p['stop']:g})")
-        if not reason or not trade:
+        if not price:
             continue
+        fields: Dict[str, Any] = {"last_price": price, "last_price_at": now.isoformat(timespec="seconds")}
+        high = max(p["high_water"] or p["entry_price"], price)
+        fields["high_water"] = high
+        atr = p["atr"] or 0
+        if price >= p["target"] and atr > 0:
+            # Target hit: keep the winner, lock in gains with a trailing stop, set the next target.
+            new_stop = max(p["stop"], p["entry_price"], high - config.DESK_TRAIL_ATR * atr)
+            fields.update(trailing=1, stop=bots._px(new_stop), target=bots._px(price + 3 * atr))
+            log.append(f"- **DESK TARGET HIT, HOLDING**: {p['symbol']} at {price:g} (target {p['target']:g}); "
+                       f"stop raised to {fields['stop']:g}, next target {fields['target']:g}")
+        elif p["trailing"] and atr > 0:
+            new_stop = max(p["stop"], high - config.DESK_TRAIL_ATR * atr)
+            if new_stop > p["stop"]:
+                fields["stop"] = bots._px(new_stop)
+        update_position(p["id"], **fields)
+        if not p["pending_exit_reason"] and price <= fields.get("stop", p["stop"]):
+            reason = "TRAILING_STOP" if p["trailing"] else "STOP"
+            update_position(p["id"], pending_exit_reason=reason)
+            log.append(f"- **DESK EXIT QUEUED ({reason})**: {p['symbol']} at {price:g} (stop {fields.get('stop', p['stop']):g})")
+    return execute_exits(now, stocks_open, trade, prices, log)
+
+
+def execute_exits(now: datetime, stocks_open: bool, trade: bool, prices: Dict[str, float], log: List[str]) -> int:
+    if not trade:
+        return 0
+    equity = None
+    sold = 0
+    for p in [p for p in open_positions() if p["pending_exit_reason"]]:
+        reason, price = p["pending_exit_reason"], prices.get(p["symbol"]) or p["last_price"]
         if p["asset"] == "stock":
             if not stocks_open:
                 continue
@@ -325,6 +341,45 @@ def check_exits(md: bots.MarketData, now: datetime, stocks_open: bool, trade: bo
     return sold
 
 
+def review_positions(md: bots.MarketData, now: datetime, client: Optional[Any], log: List[str]) -> int:
+    """Every DESK_REVIEW_DAYS the Skeptic re-argues each open position. HOLD is the default: no key, an error or an
+    unclear answer keeps the position; only a SELL queues an exit. Returns reviews done."""
+    due = [p for p in open_positions() if p["fill_final"] and not p["pending_exit_reason"] and p["next_review_at"]
+           and datetime.fromisoformat(p["next_review_at"]) <= now]
+    due = sorted(due, key=lambda p: p["next_review_at"])[:config.DESK_MAX_REVIEWS_PER_RUN]
+    done = 0
+    for p in due:
+        nxt = (now + timedelta(days=config.DESK_REVIEW_DAYS)).isoformat(timespec="seconds")
+        if client is None:
+            update_position(p["id"], next_review_at=nxt)
+            log.append(f"- Desk review skipped (no Claude key), holding {p['symbol']}")
+            continue
+        price = p["last_price"] or p["entry_price"]
+        try:
+            bars = md.daily_bars([p["symbol"]], p["asset"], 90).get(p["symbol"]) or []
+            plan = bots.chart_plan(bars, price)
+        except Exception:
+            plan = None
+        try:
+            read = bots.news(md, Flag(p["symbol"], p["asset"], 0.0, 0.0, price), client)
+        except Exception as e:
+            read = {"driver": f"News unavailable ({type(e).__name__}).", "items": []}
+        idea = rows("SELECT argument FROM desk_ideas WHERE uid = ?", (p["idea_uid"],))
+        try:
+            call = bots.review(p, price, plan, read, idea[0]["argument"] if idea else None, client)
+        except Exception as e:
+            log.append(f"- Desk review failed for {p['symbol']} ({type(e).__name__}); holding, retry next run")
+            continue
+        done += 1
+        fields: Dict[str, Any] = {"next_review_at": nxt, "review_json": json.dumps(
+            {"at": now.isoformat(timespec="seconds"), **call, "price": price})}
+        if call["verdict"] == "SELL":
+            fields["pending_exit_reason"] = "REVIEW_SELL"
+        update_position(p["id"], **fields)
+        log.append(f"- **DESK REVIEW {p['symbol']}: {call['verdict']}**: {call['argument']}")
+    return done
+
+
 def in_cooldown(symbol: str, now: datetime) -> bool:
     last = rows("SELECT verdict, flagged_at FROM desk_ideas WHERE symbol = ? ORDER BY id DESC LIMIT 1", (symbol,))
     if not last:
@@ -338,24 +393,12 @@ def buys_today(now: datetime) -> int:
     return len(rows("SELECT id FROM desk_positions WHERE opened_at >= ?", (start.isoformat(timespec="seconds"),)))
 
 
-def other_sleeves_hold(symbol: str) -> bool:
-    """A stock another sleeve holds is left alone, so each sleeve's results stay its own."""
-    from src import database as db
-
-    try:
-        return db.count_open_positions_for_ticker(symbol) > 0
-    except Exception:
-        return False
-
-
 def buy_block(flag: Flag, now: datetime, stocks_open: bool) -> Optional[str]:
     """Why code won't buy this BUY call, or None."""
     if holds(flag.symbol):
         return "desk already holds it"
     if flag.asset == "stock" and not stocks_open:
         return "market closed"
-    if flag.asset == "stock" and other_sleeves_hold(flag.symbol):
-        return "another sleeve holds it"
     if buys_today(now) >= config.DESK_MAX_BUYS_PER_DAY:
         return f"daily limit of {config.DESK_MAX_BUYS_PER_DAY} desk buys reached"
     loss = pnl()["total"]
@@ -411,10 +454,12 @@ def argue(md: bots.MarketData, flags: List[Flag], now: datetime, stocks_open: bo
                 res = buy(f.symbol, f.asset, uid, min(config.DESK_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE))
                 if res.ok:
                     execute("INSERT INTO desk_positions (idea_uid, symbol, broker_symbol, asset, entry_order_id, "
-                            "notional, target, stop, reward_risk, opened_at, rules_version) "
-                            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                            "notional, target, stop, reward_risk, atr, opened_at, next_review_at, rules_version) "
+                            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                             (uid, f.symbol, broker_symbol(f.symbol), f.asset, res.order_id, res.notional,
-                             plan["target"], plan["stop"], plan["reward_risk"], now.isoformat(timespec="seconds"),
+                             plan["target"], plan["stop"], plan["reward_risk"], plan["atr"],
+                             now.isoformat(timespec="seconds"),
+                             (now + timedelta(days=config.DESK_REVIEW_DAYS)).isoformat(timespec="seconds"),
                              config.RULES_VERSION))
                     idea.update(action="BOUGHT", action_note=f"${res.notional:.2f} order {res.order_id}")
                     bought += 1
@@ -474,7 +519,10 @@ def run(trade: bool = True, now: Optional[datetime] = None, client: Optional[Any
         except broker.BrokerUnavailable as e:
             log.append(f"- **BROKER UNAVAILABLE**: {e}. No orders this run.")
             trade = False
+    ai = _claude() if client == "auto" else client
     stats["sold"] = check_exits(md, now, stocks_open, trade, log)
+    if review_positions(md, now, ai, log):
+        stats["sold"] += execute_exits(now, stocks_open, trade, {}, log)
     scan = bots.scout(md, now, stocks_open, log)
     stats["flagged"] = len(scan["flagged"])
     checked = sorted(scan["checked"], key=lambda f: -f.rel_volume)[:40]
@@ -482,7 +530,6 @@ def run(trade: bool = True, now: Optional[datetime] = None, client: Optional[Any
             (now.isoformat(timespec="seconds"), int(stocks_open), json.dumps([bots.flag_dict(f) for f in checked]),
              json.dumps([bots.flag_dict(f) for f in scan["flagged"]]), json.dumps(scan["errors"])))
     execute("DELETE FROM desk_runs WHERE id NOT IN (SELECT id FROM desk_runs ORDER BY id DESC LIMIT 500)")
-    ai = _claude() if client == "auto" else client
     before = len(rows("SELECT id FROM desk_ideas"))
     stats["bought"] = argue(md, scan["flagged"], now, stocks_open, trade, ai, log)
     stats["argued"] = len(rows("SELECT id FROM desk_ideas")) - before

@@ -69,8 +69,8 @@ class FakeData:
 class FakeClaude:
     """Answers News with a fixed read and the Skeptic with `verdict`."""
 
-    def __init__(self, verdict: str = "BUY") -> None:
-        self.verdict = verdict
+    def __init__(self, verdict: str = "BUY", review: str = "HOLD") -> None:
+        self.verdict, self.review = verdict, review
         self.calls: List[Dict[str, Any]] = []
         outer = self
 
@@ -81,6 +81,9 @@ class FakeClaude:
                 if fmt is bots.NewsRead:
                     out = bots.NewsRead(driver="ETF inflows.", items=[bots.NewsItem(
                         headline="ETF inflows hit a 7-day high", time="09:14", source="market news", tag="Bullish")])
+                elif fmt is bots.ReviewCall:
+                    out = bots.ReviewCall(verdict=outer.review, argument="Story intact." if outer.review == "HOLD"
+                                          else "Guidance cut; thesis broken.")
                 else:
                     out = bots.SkepticCall(verdict=outer.verdict, argument="Clean breakout, 2:1.", conviction=7)
                 return SimpleNamespace(stop_reason="end_turn", parsed_output=out, usage=None)
@@ -173,7 +176,7 @@ def _crypto_setup(md):
     md.prices["SOL/USD"] = 50.0
 
 
-def test_crypto_buy_fill_and_target_exit(setup):
+def test_crypto_buy_then_target_hit_keeps_running_with_a_trailing_stop(setup):
     md, fb = setup
     _crypto_setup(md)
     stats = desk.run(now=NOW, client=FakeClaude("BUY"))
@@ -182,20 +185,58 @@ def test_crypto_buy_fill_and_target_exit(setup):
     assert order.symbol == "SOL/USD" and order.notional == config.DESK_NOTIONAL
     assert str(order.time_in_force).lower().endswith("gtc")
     pos = desk.open_positions()[0]
-    assert pos["broker_symbol"] == "SOLUSD" and pos["target"] > 50 > pos["stop"]
+    assert pos["broker_symbol"] == "SOLUSD" and pos["target"] > 50 > pos["stop"] and pos["atr"] == 4.0
 
-    later = NOW + timedelta(hours=1)
-    md.prices["SOL/USD"] = pos["target"] + 1
-    desk.run(now=later, client=FakeClaude("SKIP"))
+    md.prices["SOL/USD"] = pos["target"] + 1          # target hit: no sale
+    desk.run(now=NOW + timedelta(hours=1), client=FakeClaude("SKIP"))
+    assert len(fb.orders) == 1
+    run = desk.open_positions()[0]
+    assert run["trailing"] == 1 and run["stop"] >= run["entry_price"] and run["target"] > pos["target"]
+    assert run["stop"] == pytest.approx(pos["target"] + 1 - config.DESK_TRAIL_ATR * 4.0)
+
+    md.prices["SOL/USD"] = pos["target"] + 10         # new high: the stop follows it up
+    desk.run(now=NOW + timedelta(hours=2), client=None)
+    higher = desk.open_positions()[0]
+    assert higher["stop"] == pytest.approx(pos["target"] + 10 - 8.0) and higher["stop"] > run["stop"]
+
+    md.prices["SOL/USD"] = higher["stop"] - 0.5      # pulls back through the trailing stop: sold
+    desk.run(now=NOW + timedelta(hours=3), client=None)
     sell = fb.orders[-1]
     assert str(sell.side).lower().endswith("sell") and float(sell.qty) == 5.0
     closed = desk.rows("SELECT * FROM desk_positions")[0]
-    assert closed["status"] == "CLOSED" and closed["exit_reason"] == "TARGET"
+    assert closed["status"] == "CLOSED" and closed["exit_reason"] == "TRAILING_STOP"
     ov = desk_store.overview()
     assert ov["stats"]["open_positions"] == 0 and ov["scan"]["flagged"][0]["symbol"] == "SOL/USD"
 
 
-def test_stop_and_time_exits(setup):
+def test_no_fixed_holding_period_and_reviews_hold_by_default(setup):
+    md, fb = setup
+    _crypto_setup(md)
+    desk.run(now=NOW, client=FakeClaude("BUY"))
+    md.coins.clear()
+    md.prices["SOL/USD"] = 51.0
+    later = NOW + timedelta(days=95)                  # well past 30 days: still held
+    ai = FakeClaude(review="HOLD")
+    desk.run(now=later, client=ai)
+    pos = desk.open_positions()[0]
+    assert len(fb.orders) == 1 and pos["status"] == "OPEN"
+    assert '"HOLD"' in pos["review_json"] and pos["next_review_at"] > later.isoformat()
+    desk.run(now=later + timedelta(days=40), client=None)  # no Claude key: holds, review pushed out
+    assert desk.open_positions() and len(fb.orders) == 1
+
+
+def test_review_sell_exits(setup):
+    md, fb = setup
+    _crypto_setup(md)
+    desk.run(now=NOW, client=FakeClaude("BUY"))
+    md.coins.clear()
+    md.prices["SOL/USD"] = 49.0
+    desk.run(now=NOW + timedelta(days=31), client=FakeClaude(review="SELL"))
+    closed = desk.rows("SELECT * FROM desk_positions")[0]
+    assert closed["exit_reason"] == "REVIEW_SELL" and str(fb.orders[-1].side).lower().endswith("sell")
+
+
+def test_stop_exit(setup):
     md, fb = setup
     _crypto_setup(md)
     desk.run(now=NOW, client=FakeClaude("BUY"))
@@ -224,7 +265,7 @@ def test_no_claude_key_means_nothing_is_bought(setup):
     assert not fb.orders and desk.rows("SELECT verdict FROM desk_ideas")[0]["verdict"] == "BLOCKED"
 
 
-def test_stock_buy_blocked_when_another_sleeve_holds_it(setup):
+def test_stock_bought_even_when_another_sleeve_holds_it(setup):
     md, fb = setup
     md.stocks["NVDA"] = daily(vol=10_000.0, today_vol=50_000.0, rising=0.5)
     db.record_filing(make_filing(), "EXECUTED")
@@ -232,8 +273,20 @@ def test_stock_buy_blocked_when_another_sleeve_holds_it(setup):
                               signal_tier="STANDARD", time_stop_days=90)
     desk.run(now=NOW, client=FakeClaude("BUY"))
     idea = desk.rows("SELECT * FROM desk_ideas")[0]
-    assert idea["verdict"] == "BUY" and idea["action"] == "NOT_BOUGHT" and "another sleeve" in idea["action_note"]
-    assert not fb.orders
+    assert idea["action"] == "BOUGHT" and fb.orders[0].symbol == "NVDA"
+    assert shared_ticker("NVDA")  # the Congress position now sells only its own shares
+
+
+def test_desk_sells_only_its_own_shares_of_a_shared_stock(setup):
+    md, fb = setup
+    md.stocks["NVDA"] = daily(vol=10_000.0, today_vol=50_000.0, rising=0.5)
+    desk.run(now=NOW, client=FakeClaude("BUY"))
+    desk.run(now=NOW + timedelta(minutes=5), client=None)
+    fb.positions["NVDA"] += 3.0                       # another sleeve's shares
+    md.stocks.clear()
+    md.prices["NVDA"] = 1.0                           # far below the stop
+    desk.run(now=NOW + timedelta(days=1), client=None)
+    assert float(fb.orders[-1].qty) == 5.0 and fb.positions["NVDA"] == pytest.approx(3.0)
 
 
 def test_loss_limit_pauses_buys(setup, monkeypatch):
