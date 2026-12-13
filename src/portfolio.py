@@ -11,6 +11,8 @@ planned notional against SPY.
 
 from __future__ import annotations
 
+import json
+
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
@@ -66,6 +68,18 @@ def _realized(p: Dict[str, Any]) -> Optional[float]:
     return (p.get("exit_qty") or p["filled_qty"]) * p["exit_price"] - p["filled_qty"] * p["entry_price"]
 
 
+def _signal_date(row: Dict[str, Any]) -> str:
+    """Same rule as main.signal_date (disclosure date, or the catch-up date for re-queued rows), kept here with the
+    standard library only: importing src.main pulls in alpaca-py, which the public site's Netlify build doesn't install."""
+    ctx = row.get("signal_context")
+    if isinstance(ctx, str):
+        try:
+            ctx = json.loads(ctx)
+        except ValueError:
+            ctx = None
+    return (ctx.get("catchup_on") if isinstance(ctx, dict) else None) or row["disclosure_date"]
+
+
 def _planned_size(row: Dict[str, Any], tier: str) -> Optional[float]:
     """The size the next buy run would use. main needs the trading libraries, which the static site build lacks."""
     try:
@@ -83,9 +97,8 @@ def pending_buys(today: date) -> List[Dict[str, Any]]:
     for f in db.get_filings_by_status("PENDING"):
         tier = _sleeve(f.get("signal_tier"))
         try:
-            from src.main import signal_date
-            expires = (date.fromisoformat(signal_date(f)) + timedelta(days=config.PENDING_SIGNAL_TTL_DAYS)).isoformat()
-        except ValueError:
+            expires = (date.fromisoformat(_signal_date(f)) + timedelta(days=config.PENDING_SIGNAL_TTL_DAYS)).isoformat()
+        except (ValueError, TypeError):
             expires = None
         price = f.get("latest_price")
         warning = (f"last close ${price:,.2f} is under the ${config.MIN_SHARE_PRICE:,.0f} price floor: "
