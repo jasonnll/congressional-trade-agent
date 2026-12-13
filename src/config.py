@@ -165,6 +165,13 @@ DESK_SLEEVE_EXPOSURE = 10000.00        # set 2026-12-13 (owner)
 DESK_NOTIONAL = 250.00                 # per buy; the per-order cap still applies
 DESK_REVIEW_DAYS = 30                  # the Skeptic re-argues each open position this often: HOLD or SELL
 DESK_MAX_REVIEWS_PER_RUN = 3           # review AI calls per run (cost cap), most overdue first
+# Rotation (owner, 2026-12-13): when the desk budget is full, a BUY the Skeptic backs with conviction
+# DESK_ROTATION_MIN_CONVICTION+ sells the desk's weakest holding to make room. Weakest = lowest return among
+# positions held DESK_ROTATION_MIN_HELD_DAYS+ that are not running winners (trailing stop), have no exit queued and
+# can be sold right now (stocks only while the market is open). At most DESK_MAX_ROTATIONS_PER_DAY.
+DESK_ROTATION_MIN_CONVICTION = 8
+DESK_ROTATION_MIN_HELD_DAYS = 14
+DESK_MAX_ROTATIONS_PER_DAY = 2
 DESK_TRAIL_ATR = 2.0                   # once the target is hit, the stop trails this many ATRs under the high
 DESK_MIN_REL_VOLUME = 2.0              # Scout's flag: volume vs its own 20-day average (stocks pace-adjusted)
 DESK_MIN_REWARD_RISK = 1.5             # Charts' target vs stop; a BUY below this is refused in code
@@ -317,7 +324,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-13.1"  # new DESK sleeve (4-bot desk, stocks + crypto, $10k cap, long-term holds); no other sleeve changed
+RULES_VERSION = "2026-12-13.2"  # DESK rotation: a full desk sells its weakest holding for a conviction-8+ buy
+# 2026-12-13.1: new DESK sleeve (4-bot desk, stocks + crypto, $10k cap, long-term holds); no other sleeve changed
 # 2026-12-11.1: new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
 # 2026-12-05.3: insiders back to AI score 7 (the insider backtest lagged SPY)
 # 2026-12-05.2: insiders passed at AI score 6 (half size), same day only

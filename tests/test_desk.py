@@ -69,8 +69,8 @@ class FakeData:
 class FakeClaude:
     """Answers News with a fixed read and the Skeptic with `verdict`."""
 
-    def __init__(self, verdict: str = "BUY", review: str = "HOLD") -> None:
-        self.verdict, self.review = verdict, review
+    def __init__(self, verdict: str = "BUY", review: str = "HOLD", conviction: int = 7) -> None:
+        self.verdict, self.review, self.conviction = verdict, review, conviction
         self.calls: List[Dict[str, Any]] = []
         outer = self
 
@@ -85,7 +85,8 @@ class FakeClaude:
                     out = bots.ReviewCall(verdict=outer.review, argument="Story intact." if outer.review == "HOLD"
                                           else "Guidance cut; thesis broken.")
                 else:
-                    out = bots.SkepticCall(verdict=outer.verdict, argument="Clean breakout, 2:1.", conviction=7)
+                    out = bots.SkepticCall(verdict=outer.verdict, argument="Clean breakout, 2:1.",
+                                          conviction=outer.conviction)
                 return SimpleNamespace(stop_reason="end_turn", parsed_output=out, usage=None)
 
         self.beta = SimpleNamespace(messages=_M())
@@ -325,3 +326,48 @@ def test_missing_alpaca_keys_idle_without_crashing(monkeypatch):
     monkeypatch.setattr(config, "ALPACA_API_KEY", "")
     assert desk.run(now=NOW, client=None) == {"flagged": 0, "argued": 0, "bought": 0, "sold": 0}
     assert "DESK IDLE" in open(config.DESK_JOURNAL_PATH).read()
+
+
+# ---------------------------------------------------------------- rotation (2026-12-13.2)
+
+def _full_desk_with_sol(md, monkeypatch, sol_price=48.0):  # down 4%, still above its 46 stop
+    monkeypatch.setattr(config, "DESK_SLEEVE_EXPOSURE", config.DESK_NOTIONAL)  # room for exactly one position
+    _crypto_setup(md)
+    desk.run(now=NOW, client=FakeClaude("BUY"))
+    desk.run(now=NOW + timedelta(minutes=5), client=None)  # fill
+    md.coins.clear()
+    md.prices["SOL/USD"] = sol_price
+    md.coins["ETH/USD"] = hourly(last24=31.0, price=3000.0)
+    md.coin_daily["ETH/USD"] = daily(price=3000.0)
+
+
+def test_full_desk_rotates_out_the_weakest_for_a_high_conviction_buy(setup, monkeypatch):
+    md, fb = setup
+    _full_desk_with_sol(md, monkeypatch)
+    desk.run(now=NOW + timedelta(days=20), client=FakeClaude("BUY", conviction=9))
+    sol, eth = desk.rows("SELECT * FROM desk_positions ORDER BY id")
+    assert sol["status"] == "CLOSED" and sol["exit_reason"] == "ROTATED_OUT"
+    assert eth["symbol"] == "ETH/USD" and eth["status"] == "OPEN"
+    assert [o.symbol for o in fb.orders][-2:] == ["SOL/USD", "ETH/USD"]  # sell first, then buy
+    assert "ROTATED_OUT" in open(config.DESK_JOURNAL_PATH).read()
+
+
+def test_no_rotation_below_conviction_8(setup, monkeypatch):
+    md, fb = setup
+    _full_desk_with_sol(md, monkeypatch)
+    desk.run(now=NOW + timedelta(days=20), client=FakeClaude("BUY", conviction=7))
+    assert desk.open_positions()[0]["symbol"] == "SOL/USD" and len(fb.orders) == 1
+    idea = desk.rows("SELECT * FROM desk_ideas WHERE symbol = 'ETH/USD'")[0]
+    assert idea["action"] == "NOT_BOUGHT" and idea["action_note"].startswith("desk cap")
+
+
+def test_new_holdings_and_running_winners_are_not_rotated(setup, monkeypatch):
+    md, fb = setup
+    _full_desk_with_sol(md, monkeypatch)
+    desk.run(now=NOW + timedelta(days=5), client=FakeClaude("BUY", conviction=9))   # too new (5 < 14 days)
+    assert desk.open_positions()[0]["symbol"] == "SOL/USD"
+    pos = desk.open_positions()[0]
+    desk.update_position(pos["id"], trailing=1)                                    # a running winner
+    md.coins["ETH/USD"] = hourly(last24=31.0, price=3000.0)
+    desk.run(now=NOW + timedelta(days=21), client=FakeClaude("BUY", conviction=9))
+    assert desk.open_positions()[0]["symbol"] == "SOL/USD" and len(fb.orders) == 1

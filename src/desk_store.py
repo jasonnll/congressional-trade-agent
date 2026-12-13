@@ -205,7 +205,8 @@ def overview() -> Dict[str, Any]:
                                for v in ("BUY", "WAIT", "SKIP", "BLOCKED")}},
         "rules": {"min_rel_volume": config.DESK_MIN_REL_VOLUME, "min_reward_risk": config.DESK_MIN_REWARD_RISK,
                   "notional": config.DESK_NOTIONAL, "review_days": config.DESK_REVIEW_DAYS,
-                  "trail_atr": config.DESK_TRAIL_ATR,
+                  "trail_atr": config.DESK_TRAIL_ATR, "rotation_conviction": config.DESK_ROTATION_MIN_CONVICTION,
+                  "rotation_held_days": config.DESK_ROTATION_MIN_HELD_DAYS,
                   "max_loss": config.DESK_MAX_LOSS, "test_start": config.DESK_TEST_START},
         "last_run": json.loads(get_meta("last_run") or "null"),
     }
