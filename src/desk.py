@@ -15,7 +15,8 @@ Each run, in order:
   3. Scout flags unusual volume (stocks during market hours, crypto always). The biggest DESK_MAX_IDEAS_PER_RUN spikes
      not in cooldown go to News, then Charts, then the Skeptic.
   4. A BUY is sent only if code agrees: reward:risk, sleeve cap, daily buy limit, desk loss limit, cash, not already
-     held by the desk, stocks only while the market is open. It runs independently of the other sleeves: it may buy
+     held by the desk, stocks only while the market is open. When the desk budget is full, a BUY with Skeptic conviction
+     DESK_ROTATION_MIN_CONVICTION+ sells the weakest holding first (desk.rotate_out). It runs independently of the other sleeves: it may buy
      a stock they hold, and each sleeve sells only its own shares.
 
 The desk keeps its own SQLite ledger (config.DESK_DB_PATH) so its hourly commits never collide with data/ledger.db.
@@ -380,6 +381,50 @@ def review_positions(md: bots.MarketData, now: datetime, client: Optional[Any], 
     return done
 
 
+def rotations_today(now: datetime) -> int:
+    start = datetime.combine(now.astimezone(ET).date(), datetime.min.time(), tzinfo=ET).astimezone(timezone.utc)
+    return len(rows("SELECT id FROM desk_positions WHERE exit_reason = 'ROTATED_OUT' AND closed_at >= ?",
+                    (start.isoformat(timespec="seconds"),)))
+
+
+def weakest_position(now: datetime, stocks_open: bool) -> Optional[Dict[str, Any]]:
+    """The holding to give up for a stronger idea: lowest return among filled positions held
+    DESK_ROTATION_MIN_HELD_DAYS+, not a running winner (trailing stop), no exit queued, sellable now."""
+    cutoff = now - timedelta(days=config.DESK_ROTATION_MIN_HELD_DAYS)
+    candidates = []
+    for p in open_positions():
+        if (not p["fill_final"] or p["trailing"] or p["pending_exit_reason"] or not p["entry_price"]
+                or datetime.fromisoformat(p["opened_at"]) > cutoff or (p["asset"] == "stock" and not stocks_open)):
+            continue
+        price = p["last_price"] or p["entry_price"]
+        candidates.append((price / p["entry_price"] - 1, p))
+    return min(candidates, key=lambda c: c[0])[1] if candidates else None
+
+
+def rotate_out(flag: Flag, conviction: int, now: datetime, stocks_open: bool, log: List[str]) -> bool:
+    """Full desk: sell the weakest holding to make room for a high-conviction BUY. True when room was made."""
+    if rotations_today(now) >= config.DESK_MAX_ROTATIONS_PER_DAY:
+        log.append(f"  - *Desk rotation skipped*: daily limit of {config.DESK_MAX_ROTATIONS_PER_DAY} reached")
+        return False
+    weak = weakest_position(now, stocks_open)
+    if not weak:
+        log.append(f"  - *Desk rotation skipped*: no holding is {config.DESK_ROTATION_MIN_HELD_DAYS}+ days old, "
+                   "lagging and sellable now")
+        return False
+    res = sell(weak)
+    if not res.ok:
+        log.append(f"  - *Desk rotation sell failed*: {weak['symbol']} ({res.reason})")
+        return False
+    price = weak["last_price"] or weak["entry_price"]
+    update_position(weak["id"], status="CLOSED", exit_reason="ROTATED_OUT", exit_order_id=res.order_id,
+                    closed_at=now.isoformat(timespec="seconds"),
+                    exit_price=price if res.order_id == "MANUAL_CLOSE" else None,
+                    exit_fill_final=1 if res.order_id == "MANUAL_CLOSE" else 0)
+    log.append(f"- **DESK EXIT (ROTATED_OUT)**: {weak['symbol']} ({(price / weak['entry_price'] - 1) * 100:+.1f}%) "
+               f"to make room for {flag.symbol} (Skeptic conviction {conviction})")
+    return True
+
+
 def in_cooldown(symbol: str, now: datetime) -> bool:
     last = rows("SELECT verdict, flagged_at FROM desk_ideas WHERE symbol = ? ORDER BY id DESC LIMIT 1", (symbol,))
     if not last:
@@ -451,7 +496,12 @@ def argue(md: bots.MarketData, flags: List[Flag], now: datetime, stocks_open: bo
             if block:
                 idea.update(action="NOT_BOUGHT", action_note=block)
             else:
-                res = buy(f.symbol, f.asset, uid, min(config.DESK_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE))
+                size = min(config.DESK_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
+                res = buy(f.symbol, f.asset, uid, size)
+                if (not res.ok and res.reason.startswith("desk cap")
+                        and (idea.get("conviction") or 0) >= config.DESK_ROTATION_MIN_CONVICTION
+                        and rotate_out(f, idea["conviction"], now, stocks_open, log)):
+                    res = buy(f.symbol, f.asset, uid, size)
                 if res.ok:
                     execute("INSERT INTO desk_positions (idea_uid, symbol, broker_symbol, asset, entry_order_id, "
                             "notional, target, stop, reward_risk, atr, opened_at, next_review_at, rules_version) "

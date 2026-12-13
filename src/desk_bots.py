@@ -257,7 +257,8 @@ def news(md: MarketData, flag: Flag, client: Optional[Any]) -> Dict[str, Any]:
 class SkepticCall(BaseModel):
     verdict: Literal["BUY", "WAIT", "SKIP"]
     argument: str = Field(description="One or two sentences: the strongest reason for the verdict, quoting the numbers.")
-    conviction: int = Field(description="1-10: how sure you are of the verdict.")
+    conviction: int = Field(description="1-10: how sure you are of the verdict. When the desk budget is full, a BUY at 8+ "
+                                        "sells the desk's weakest holding to make room, so reserve 8+ for clearly superior ideas.")
 
 
 SKEPTIC_SYSTEM = """You are the Skeptic on a small trading desk. Your job is to argue against every trade before it happens and only let through the ones that survive. The desk is looking for long-term winners: companies (or coins) that can keep growing for years. Unusual volume is only the timing signal that brought this one to the table.

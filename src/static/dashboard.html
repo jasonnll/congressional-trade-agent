@@ -549,7 +549,7 @@ function renderDesk() {
   const r = d.rules;
   $("dkRules").textContent = `Paper sleeve, separate budget, started ${r.test_start}. Scout flags ${r.min_rel_volume}x+ volume; the Skeptic must say BUY and Charts' reward:risk must be ${r.min_reward_risk}+; `
     + `$${r.notional} per trade. Built to hold long-term winners: a target is not a sale (the stop trails ${r.trail_atr} ATR under the high, never below entry, and a new target is set); `
-    + `the Skeptic re-argues every position each ${r.review_days} days and only a SELL exits it. Stops are checked hourly, so they can fill past their level. New buys pause if the desk is down $${r.max_loss.toLocaleString()}.`;
+    + `the Skeptic re-argues every position each ${r.review_days} days and only a SELL exits it. When the budget is full, a buy the Skeptic rates ${r.rotation_conviction}+ replaces the weakest holding (${r.rotation_held_days}+ days old, not a running winner). Stops are checked hourly, so they can fill past their level. New buys pause if the desk is down $${r.max_loss.toLocaleString()}.`;
 }
 
 function deskChart(plan) {
