@@ -1992,3 +1992,35 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 10 calls, 23,564 in / 3,301 out tokens; claude-sonnet-5-5: 7 calls, 16,489 in / 1,659 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-14 13:17:42 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 4731 (new: 26, stale: 0, sells: 1, skipped: 19, monitored only: 0, cross-source duplicates: 1118)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: house_clerk**: ValidationError: 1 validation error for PtrTranscription
+  Invalid JSON: EOF while parsing a string at line 1 column 14101 [type=json_invalid, input_value='{"rows":[{"owner":"DC","...","ticker":null,"asset_', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_i
+- Rules version 2026-12-13.2
+- *Insider sale noted, position kept*: UTI (Smith Sherrell); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-14: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: SKYD (Cardinale Gerald J.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ECX (Shen Ziyu) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NKLR (Petruzzi Alessandro) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: AMPX (DIXON DONALD R) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LEE (Hoffmann David Henry) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: OIG (DEUTSCH ROBERT V) | Score: 7 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2616 of 2667 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-14.41 (-6.40%) vs SPY $-6.63 (-2.95%); closed win rate –%
+- **Performance (Insiders & executive)**: 92 positions, $8,800 / $15,000 open; P&L $-233.74 (-2.27%) vs SPY $-184.50 (-1.79%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-786.19 (-5.24%) vs SPY $-337.18 (-2.25%); closed win rate –%
+- Market overview: SPY +0.27%, DIA -0.32%, QQQ +1.26%, IWM -0.37% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,179 in / 2,255 out tokens; claude-sonnet-5-5: 3 calls, 7,085 in / 1,203 out tokens
+
+---
