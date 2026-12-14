@@ -182,13 +182,15 @@ DESK_MAX_LOSS = 1000.00                # new desk buys pause while desk P&L (rea
 DESK_MIN_STOCK_PRICE = 5.00
 DESK_MIN_STOCK_DOLLAR_VOLUME = 250_000.00   # 20-day average IEX dollar volume (~$10M/day across all exchanges)
 DESK_STOCK_SCAN_TOP = 50               # most-active stocks Scout checks, plus the day's top gainers and losers
-DESK_CRYPTO_FALLBACK = ["BTC/USD", "ETH/USD", "SOL/USD", "AVAX/USD", "LINK/USD", "DOGE/USD", "LTC/USD",
-                        "XRP/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "BCH/USD"]
-# Coins pegged to a dollar (or gold) can't grow: Scout never flags them. Any coin whose last 22 days of closes all sit
-# within DESK_STABLE_BAND of $1 is also treated as a stablecoin (catches new ones not on the list).
-DESK_CRYPTO_EXCLUDE = {"USDC", "USDT", "USDG", "PYUSD", "DAI", "TUSD", "USDP", "FDUSD", "RLUSD", "USDE", "EURC",
-                       "GUSD", "PAXG", "XAUT"}
-DESK_STABLE_BAND = 0.02
+DESK_CRYPTO_FALLBACK = ["BTC/USD", "ETH/USD", "SOL/USD", "AVAX/USD", "LINK/USD", "LTC/USD",
+                        "XRP/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "BCH/USD", "ADA/USD"]
+# Universe (owner, 2026-12-14: "only publicly traded stocks and the top performing crypto"; meme coins and
+# stablecoins are too speculative). Stocks: operating companies only, no ETFs, funds, trusts or leveraged/inverse
+# products (desk_bots.is_operating_company, on Alpaca's asset name). Crypto: only established coins on this list,
+# and each run only the DESK_CRYPTO_TOP_N with the best DESK_CRYPTO_RANK_DAYS return are watched.
+DESK_CRYPTO_ALLOWLIST = ["BTC", "ETH", "SOL", "XRP", "ADA", "AVAX", "LINK", "DOT", "LTC", "BCH", "UNI", "AAVE"]
+DESK_CRYPTO_TOP_N = 6
+DESK_CRYPTO_RANK_DAYS = 90
 DESK_NEWS_MODEL = os.getenv("DESK_NEWS_MODEL", "claude-haiku-5-5")
 DESK_SKEPTIC_MODEL = os.getenv("DESK_SKEPTIC_MODEL", ANTHROPIC_MODEL)
 DESK_TEST_START = "2026-12-13"
@@ -329,7 +331,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-13.2"  # DESK rotation: a full desk sells its weakest holding for a conviction-8+ buy
+RULES_VERSION = "2026-12-14.1"  # DESK universe: operating-company stocks + top-performing established crypto only
+# 2026-12-13.2: DESK rotation: a full desk sells its weakest holding for a conviction-8+ buy
 # 2026-12-13.1: new DESK sleeve (4-bot desk, stocks + crypto, $10k cap, long-term holds); no other sleeve changed
 # 2026-12-11.1: new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed
 # 2026-12-05.3: insiders back to AI score 7 (the insider backtest lagged SPY)

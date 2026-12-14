@@ -3,7 +3,8 @@ src/desk_bots.py
 The four trading-desk bots (2026-12-13). src/desk.py runs them in order every hour and trades what survives.
 
   Scout    unusual volume: each stock's volume today (pace-adjusted for the time of day) or each coin's last 24 hours
-           against its own 20-day average. Pure code.
+           against its own 20-day average. Pure code. Stocks: operating companies only (no ETFs or funds).
+           Crypto: the top-performing established coins only (no meme coins or stablecoins).
   News     what's driving a flagged move: Alpaca's news feed (Benzinga, free with the Alpaca keys) read by Claude,
            each headline tagged Bullish / Bearish / Watch / Context. Without a key, the raw headlines.
   Charts   reads the daily bars and sets an exact entry (the current price), target (next resistance, or 3 ATR in open
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, time as dtime
 from typing import Any, Dict, List, Literal, Optional, Protocol
@@ -106,9 +108,33 @@ def crypto_rel_volume(hourly: List[Bar]) -> Optional[Flag]:
     return Flag("", "crypto", round(rel, 2), round((last[-1].c / ref - 1) * 100, 2) if ref else 0.0, last[-1].c)
 
 
-def is_stablecoin(hourly: List[Bar]) -> bool:
-    """Every close within DESK_STABLE_BAND of $1: a dollar-pegged coin, which can't grow."""
-    return bool(hourly) and all(abs(b.c - 1.0) <= config.DESK_STABLE_BAND for b in hourly)
+FUND_WORDS = re.compile(
+    r"\b(etf|etn|etp|fund|ultrapro|ultrashort|leveraged|inverse|[2-5]x|-[1-5]x|proshares|direxion|ishares|spdr|"
+    r"invesco|vanguard|wisdomtree|vaneck|graniteshares|tradr|defiance|yieldmax|roundhill|microsectors|"
+    r"grayscale|bitwise|global x|first trust)\b", re.I)
+
+
+def is_operating_company(name: str) -> bool:
+    """A company's stock, not an ETF, ETN, fund, trust or leveraged/inverse product (Alpaca's asset name)."""
+    return bool(name) and not FUND_WORDS.search(name)
+
+
+def top_crypto(md: MarketData, log: List[str]) -> List[str]:
+    """The DESK_CRYPTO_TOP_N established coins (DESK_CRYPTO_ALLOWLIST, tradable on Alpaca) with the best
+    DESK_CRYPTO_RANK_DAYS return. Coins without enough history rank last."""
+    allowed = {c.upper() for c in config.DESK_CRYPTO_ALLOWLIST}
+    coins = [c for c in md.crypto_universe() if c.split("/")[0].upper() in allowed]
+    bars = md.daily_bars(coins, "crypto", config.DESK_CRYPTO_RANK_DAYS + 5)
+    perf: Dict[str, float] = {}
+    for c in coins:
+        rows = bars.get(c) or []
+        if len(rows) > config.DESK_CRYPTO_RANK_DAYS // 2 and rows[0].c > 0:
+            start = rows[-min(len(rows), config.DESK_CRYPTO_RANK_DAYS + 1)].c
+            perf[c] = rows[-1].c / start - 1
+    ranked = sorted(coins, key=lambda c: -perf.get(c, -9.0))[:config.DESK_CRYPTO_TOP_N]
+    log.append("- Top crypto by " + f"{config.DESK_CRYPTO_RANK_DAYS}-day return: "
+               + ", ".join(f"{c.split('/')[0]} {perf[c] * 100:+.0f}%" if c in perf else c for c in ranked))
+    return ranked
 
 
 def scout(md: MarketData, now: datetime, stocks_open: bool, log: List[str]) -> Dict[str, Any]:
@@ -132,11 +158,9 @@ def scout(md: MarketData, now: datetime, stocks_open: bool, log: List[str]) -> D
         except Exception as e:  # one market failing must not stop the other
             errors.append(f"stocks: {type(e).__name__}: {str(e)[:160]}")
     try:
-        coins = [c for c in md.crypto_universe() if c.split("/")[0].upper() not in config.DESK_CRYPTO_EXCLUDE]
+        coins = top_crypto(md, log)
         hourly = md.hourly_bars(coins, 22)
         for sym in coins:
-            if is_stablecoin(hourly.get(sym) or []):
-                continue
             f = crypto_rel_volume(hourly.get(sym) or [])
             if f:
                 f.symbol = sym

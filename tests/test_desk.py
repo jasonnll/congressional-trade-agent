@@ -373,11 +373,27 @@ def test_new_holdings_and_running_winners_are_not_rotated(setup, monkeypatch):
     assert desk.open_positions()[0]["symbol"] == "SOL/USD" and len(fb.orders) == 1
 
 
-def test_scout_never_flags_stablecoins(setup):
+def test_only_operating_companies():
+    keep = ["Apple Inc. Common Stock", "Northern Trust Corporation Common Stock", "Ultra Clean Holdings, Inc.",
+            "Royal Bank of Canada Common Shares", "NVIDIA Corporation Common Stock"]
+    drop = ["SPDR S&P 500 ETF Trust", "ProShares UltraPro QQQ", "Direxion Daily Semiconductor Bull 3X Shares",
+            "iShares Bitcoin Trust ETF", "YieldMax TSLA Option Income Strategy ETF",
+            "GraniteShares 2x Long NVDA Daily ETF", "Tradr 2X Long NVDA Daily ETF", "Grayscale Ethereum Trust",
+            "Invesco QQQ Trust, Series 1", "MicroSectors FANG+ Index 3X Leveraged ETN", ""]
+    assert all(bots.is_operating_company(n) for n in keep)
+    assert not any(bots.is_operating_company(n) for n in drop)
+
+
+def test_crypto_universe_is_top_performing_established_coins(setup, monkeypatch):
     md, _ = setup
-    md.coins["USDC/USD"] = hourly(last24=60.0, price=1.0)    # listed stablecoin
-    md.coins["NEWUSD/USD"] = hourly(last24=60.0, price=1.0)  # unlisted, but pinned to $1
-    md.coins["PAXG/USD"] = hourly(last24=60.0, price=4000.0)  # gold token
-    md.coins["SOL/USD"] = hourly(last24=31.0)
-    scan = bots.scout(md, NOW, stocks_open=False, log=[])
-    assert [f.symbol for f in scan["flagged"]] == ["SOL/USD"]
+    monkeypatch.setattr(config, "DESK_CRYPTO_TOP_N", 2)
+    for sym, rise in [("BTC/USD", 1.0), ("ETH/USD", 0.5), ("LTC/USD", -0.5)]:
+        md.coins[sym] = hourly(last24=31.0)
+        md.coin_daily[sym] = daily(n=100, price=100.0, rising=rise)
+    for sym in ("DOGE/USD", "BONK/USD", "USDC/USD"):           # meme coins and stablecoins: never on the list
+        md.coins[sym] = hourly(last24=60.0)
+        md.coin_daily[sym] = daily(n=100, price=1.0, rising=0.05)
+    log: list = []
+    scan = bots.scout(md, NOW, stocks_open=False, log=log)
+    assert [f.symbol for f in scan["flagged"]] == ["BTC/USD", "ETH/USD"]   # LTC is out of the top 2 this run
+    assert "Top crypto by 90-day return: BTC" in " ".join(log)
