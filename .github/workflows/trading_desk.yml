@@ -1,11 +1,9 @@
 name: Trading Desk (Scout, News, Charts, Skeptic)
 
 on:
-  # Every hour, around the clock (2026-12-13): crypto trades 24/7; stocks are scanned and traded only while the
-  # market is open (9:52 AM - 3:52 PM ET runs). GitHub may start a scheduled run a few minutes late or, rarely, skip
-  # one; the next hour picks up where it left off. Run by hand from the Actions tab with "Run workflow".
-  schedule:
-    - cron: "52 * * * *"
+  # Started every hour at :52 by the Zapier workflow "Trading Desk – Hourly Run" (since 2026-12-14), every day:
+  # crypto trades 24/7; stocks are scanned and traded only while the market is open. GitHub's own hourly cron ran
+  # once in 26 hours, so there is no schedule here. Run by hand from the Actions tab with "Run workflow".
   workflow_dispatch:
 
 permissions:
@@ -24,6 +22,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 50   # to find when the public site last rebuilt
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -55,9 +55,14 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/desk.db logs/desk_journal.md 2>/dev/null || true
           if git diff --staged --quiet; then exit 0; fi
-          # Hours with no trade don't rebuild the public dashboard (Netlify build minutes); trades do.
+          # The public dashboard rebuilds (Netlify build minutes) when the desk trades, or when the site's last
+          # rebuild (any commit without [skip netlify], e.g. a main pipeline run) is 3+ hours old; quiet hours skip it.
+          last_build=$(git log -50 --format='%ct %s' | grep -v '\[skip netlify\]' | head -1 | cut -d' ' -f1)
+          age=$(( $(date +%s) - ${last_build:-0} ))
           if [ "${{ steps.desk.outputs.traded }}" = "true" ]; then
             git commit -m "auto: trading desk trade"
+          elif [ "$age" -ge 10800 ]; then
+            git commit -m "auto: trading desk scan (site refresh)"
           else
             git commit -m "auto: trading desk scan [skip netlify]"
           fi

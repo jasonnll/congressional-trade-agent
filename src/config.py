@@ -184,6 +184,11 @@ DESK_MIN_STOCK_DOLLAR_VOLUME = 250_000.00   # 20-day average IEX dollar volume (
 DESK_STOCK_SCAN_TOP = 50               # most-active stocks Scout checks, plus the day's top gainers and losers
 DESK_CRYPTO_FALLBACK = ["BTC/USD", "ETH/USD", "SOL/USD", "AVAX/USD", "LINK/USD", "DOGE/USD", "LTC/USD",
                         "XRP/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "BCH/USD"]
+# Coins pegged to a dollar (or gold) can't grow: Scout never flags them. Any coin whose last 22 days of closes all sit
+# within DESK_STABLE_BAND of $1 is also treated as a stablecoin (catches new ones not on the list).
+DESK_CRYPTO_EXCLUDE = {"USDC", "USDT", "USDG", "PYUSD", "DAI", "TUSD", "USDP", "FDUSD", "RLUSD", "USDE", "EURC",
+                       "GUSD", "PAXG", "XAUT"}
+DESK_STABLE_BAND = 0.02
 DESK_NEWS_MODEL = os.getenv("DESK_NEWS_MODEL", "claude-haiku-5-5")
 DESK_SKEPTIC_MODEL = os.getenv("DESK_SKEPTIC_MODEL", ANTHROPIC_MODEL)
 DESK_TEST_START = "2026-12-13"
