@@ -68,11 +68,21 @@ class AlpacaData:
         out += [a.symbol for a in actives.most_actives]
         movers = sc.get_market_movers(MarketMoversRequest(top=20))
         out += [m.symbol for m in movers.gainers] + [m.symbol for m in movers.losers]
+        names = self._stock_names()
         seen: Dict[str, None] = {}
         for s in out:
-            if s.isalpha() and s.isupper() and len(s) <= 5:  # plain common-stock tickers (no warrants/units/preferreds)
+            # plain common-stock tickers (no warrants/units/preferreds) of operating companies, not ETFs or funds
+            if s.isalpha() and s.isupper() and len(s) <= 5 and bots.is_operating_company(names.get(s, "")):
                 seen.setdefault(s, None)
         return list(seen)
+
+    def _stock_names(self) -> Dict[str, str]:
+        from alpaca.trading.enums import AssetClass, AssetStatus
+        from alpaca.trading.requests import GetAssetsRequest
+
+        assets = broker.get_trading_client().get_all_assets(
+            GetAssetsRequest(asset_class=AssetClass.US_EQUITY, status=AssetStatus.ACTIVE))
+        return {a.symbol: str(a.name or "") for a in assets}
 
     def crypto_universe(self) -> List[str]:
         try:
