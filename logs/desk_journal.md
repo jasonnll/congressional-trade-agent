@@ -18,3 +18,15 @@ Flagged 2, argued 2, bought 0, sold 0
 - **AI usage this run**: claude-sonnet-5-5: 2 calls, 2,771 in / 391 out tokens
 
 ---
+# Desk run - 2026-12-14 21:55 UTC (PAPER)
+Flagged 5, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-13.2
+- Scout checked 0 stocks (market closed) and 36 coins; flagged BONK/USD 16.4x, USDC/USD 3.5x, USDG/USD 2.9x, WIF/USD 2.6x, LDO/USD 2.2x
+- **BONK/USD** 16.4x vol, -3.2% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 2e-06, target 3e-06, stop 1e-06, R:R 1.68 | Skeptic: **SKIP**: BONK is a dog-themed memecoin with no lasting fundamental story, and the 16.36x relative volume came on a -3.18% day with no news, which looks like distribution or flow rather than accumulation. It trades below its 20-day average (-7.4%) with a 'below' trend, and the 1e-06 stop is a full ATR (about 45% below the 1.825e-06 price), so the 1.68 reward:risk barely clears the 1.5 minimum on rounded levels.
+- **WIF/USD** 2.6x vol, -4.5% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 0.107667, target 0.148264, stop 0.093081, R:R 2.78 | Skeptic: **SKIP**: WIF is a dog-themed memecoin with no lasting story or fundamentals (general knowledge), and the setup is selling: -4.55% on 2.63x volume, 14.4% below the 20-day SMA of 0.1258, trend below, 60-day high 0.2352 is far above. No news catalyst, so volume looks flow-driven. The 2.78 reward:risk is only to a 20-day-high target that needs a +37.7% move, and the 0.0931 stop sits just ~9% below a persistent downtrend, close to 10-day support 0.1026.
+- **LDO/USD** 2.2x vol, -2.0% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 0.183633, target 0.270713, stop 0.15704, R:R 3.27 | Skeptic: **SKIP**: LDO is in a clear downtrend: price 0.1836 is 12.6% below its 20-day SMA (0.210) and far below the 60-day high of 0.419, after a sharp ~19% single-day drop (0.2245 to 0.1820). Volume is 2.19x average on a -1.98% day with no news, which looks like distribution/selling rather than accumulation, and the 3.27 reward:risk relies on a target (0.2707) that needs a +47% rebound through broken support, so the setup is not worth a long-term entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 3 calls, 4,212 in / 594 out tokens
+
+---
