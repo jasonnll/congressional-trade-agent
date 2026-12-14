@@ -2062,3 +2062,37 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,291 in / 910 out tokens; claude-sonnet-5-5: 1 calls, 2,415 in / 183 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-14 19:18:00 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5222 (new: 14, stale: 0, sells: 0, skipped: 8, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-13.2
+- Danelfin ranking 2026-12-14: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: SKYD (Cardinale Gerald J.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ECX (Shen Ziyu) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GRNT (Perry Griffin) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LKFN (WELCH M SCOTT) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BGH (Mulhern Mark F) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BBDC (Mulhern Mark F) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - *Buy skipped*: SKYD (Cardinale Gerald J.): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LKFN (WELCH M SCOTT), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on BBDC (Mulhern Mark F), hold up to 180d
+  - *Buy skipped*: ECX (illiquid: price $0.92 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GRNT (Perry Griffin), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BGH (Mulhern Mark F), hold up to 180d
+- Price since trade updated for 2638 of 2689 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-15.04 (-6.68%) vs SPY $-7.63 (-3.39%); closed win rate –%
+- **Performance (Insiders & executive)**: 96 positions, $9,250 / $15,000 open; P&L $-234.23 (-2.18%) vs SPY $-223.15 (-2.08%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-897.55 (-5.98%) vs SPY $-403.08 (-2.69%); closed win rate –%
+- **Performance (AI-rejected signals)**: 2 positions, $300 / $15,000 open; P&L $-1.81 (-0.91%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- Market overview: SPY -0.48%, DIA -0.53%, QQQ -0.42%, IWM -0.39% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,171 in / 2,505 out tokens; claude-sonnet-5-5: 4 calls, 9,434 in / 1,451 out tokens
+
+---
