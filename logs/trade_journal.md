@@ -2024,3 +2024,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 14,179 in / 2,255 out tokens; claude-sonnet-5-5: 3 calls, 7,085 in / 1,203 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-14 14:35:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5209 (new: 8, stale: 0, sells: 2, skipped: 3, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 3
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-13.2
+- Danelfin ranking 2026-12-14: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: QSI (Kummeth Charles R.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MTDR (Foran Joseph Wm) | Score: 10 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: JPM (David J. Taylor) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+  - *Buy skipped*: MTDR (Foran Joseph Wm): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on VYLR (Kalathur Rajesh), hold up to 180d
+  - *Buy skipped*: SKYD (Cardinale Gerald J.): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on SF (KRUSZEWSKI RONALD J), hold up to 180d
+  - *Buy skipped*: GAME (illiquid: price $1.75 < $2.00)
+  - *Buy skipped*: BG (Isman Adrian): INSIDER sleeve already holds it
+  - *Buy skipped*: OIG (OIG not tradable/fractionable on Alpaca)
+  - *Buy skipped*: ECX (illiquid: price $0.97 < $2.00)
+  - *Buy skipped*: QSI (illiquid: price $1.14 < $2.00)
+  - *Buy skipped*: NKLR (illiquid: price $1.30 < $2.00)
+  - *Buy skipped*: LEE (illiquid: $22,331/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: AMPX (DIXON DONALD R): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on JPM (David J. Taylor), hold up to 90d
+- Price since trade updated for 2624 of 2675 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-10.48 (-4.66%) vs SPY $-5.05 (-2.24%); closed win rate –%
+- **Performance (Insiders & executive)**: 94 positions, $9,050 / $15,000 open; P&L $-175.09 (-1.66%) vs SPY $-121.77 (-1.15%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-754.61 (-5.03%) vs SPY $-230.03 (-1.53%); closed win rate –%
+- **Performance (AI-rejected signals)**: 1 positions, $100 / $15,000 open; P&L $+0.04 (+0.04%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- Market overview: SPY +0.73%, DIA +0.06%, QQQ +1.31%, IWM +0.67% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,291 in / 910 out tokens; claude-sonnet-5-5: 1 calls, 2,415 in / 183 out tokens
+
+---
