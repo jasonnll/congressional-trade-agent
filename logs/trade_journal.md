@@ -2096,3 +2096,32 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 14,171 in / 2,505 out tokens; claude-sonnet-5-5: 4 calls, 9,434 in / 1,451 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-14 22:17:36 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5238 (new: 16, stale: 1, sells: 0, skipped: 10, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 5
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: LKFN (Truex Melinda Jo); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-14: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: CSANY (Cordes Burkhard Otto) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LOGC (Ward Mark Joseph) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: UPST (Bernard Peter J) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NWFL (Carroll Joseph W) | Score: 7 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2655 of 2705 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-16.18 (-7.19%) vs SPY $-9.12 (-4.05%); closed win rate –%
+- **Performance (Insiders & executive)**: 98 positions, $9,450 / $15,000 open; P&L $-278.82 (-2.55%) vs SPY $-281.50 (-2.57%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-993.91 (-6.63%) vs SPY $-502.08 (-3.35%); closed win rate –%
+- **Performance (AI-rejected signals)**: 1 positions, $100 / $15,000 open; P&L $-2.39 (-2.39%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- Market overview: SPY -1.13%, DIA -0.99%, QQQ -1.31%, IWM -0.87% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 5 calls, 11,797 in / 1,820 out tokens; claude-sonnet-5-5: 3 calls, 7,085 in / 1,583 out tokens
+
+---
