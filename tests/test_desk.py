@@ -371,3 +371,13 @@ def test_new_holdings_and_running_winners_are_not_rotated(setup, monkeypatch):
     md.coins["ETH/USD"] = hourly(last24=31.0, price=3000.0)
     desk.run(now=NOW + timedelta(days=21), client=FakeClaude("BUY", conviction=9))
     assert desk.open_positions()[0]["symbol"] == "SOL/USD" and len(fb.orders) == 1
+
+
+def test_scout_never_flags_stablecoins(setup):
+    md, _ = setup
+    md.coins["USDC/USD"] = hourly(last24=60.0, price=1.0)    # listed stablecoin
+    md.coins["NEWUSD/USD"] = hourly(last24=60.0, price=1.0)  # unlisted, but pinned to $1
+    md.coins["PAXG/USD"] = hourly(last24=60.0, price=4000.0)  # gold token
+    md.coins["SOL/USD"] = hourly(last24=31.0)
+    scan = bots.scout(md, NOW, stocks_open=False, log=[])
+    assert [f.symbol for f in scan["flagged"]] == ["SOL/USD"]

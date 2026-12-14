@@ -106,6 +106,11 @@ def crypto_rel_volume(hourly: List[Bar]) -> Optional[Flag]:
     return Flag("", "crypto", round(rel, 2), round((last[-1].c / ref - 1) * 100, 2) if ref else 0.0, last[-1].c)
 
 
+def is_stablecoin(hourly: List[Bar]) -> bool:
+    """Every close within DESK_STABLE_BAND of $1: a dollar-pegged coin, which can't grow."""
+    return bool(hourly) and all(abs(b.c - 1.0) <= config.DESK_STABLE_BAND for b in hourly)
+
+
 def scout(md: MarketData, now: datetime, stocks_open: bool, log: List[str]) -> Dict[str, Any]:
     """Every symbol checked this run (for the dashboard's Scout tiles) and the ones flagged, biggest spike first."""
     checked: List[Flag] = []
@@ -127,9 +132,11 @@ def scout(md: MarketData, now: datetime, stocks_open: bool, log: List[str]) -> D
         except Exception as e:  # one market failing must not stop the other
             errors.append(f"stocks: {type(e).__name__}: {str(e)[:160]}")
     try:
-        coins = md.crypto_universe()
+        coins = [c for c in md.crypto_universe() if c.split("/")[0].upper() not in config.DESK_CRYPTO_EXCLUDE]
         hourly = md.hourly_bars(coins, 22)
         for sym in coins:
+            if is_stablecoin(hourly.get(sym) or []):
+                continue
             f = crypto_rel_volume(hourly.get(sym) or [])
             if f:
                 f.symbol = sym
