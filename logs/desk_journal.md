@@ -203,3 +203,14 @@ Flagged 3, argued 3, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 3,462 in / 1,466 out tokens; claude-sonnet-5-5: 3 calls, 4,692 in / 618 out tokens
 
 ---
+# Desk run - 2026-12-15 15:52 UTC (PAPER)
+Flagged 4, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -18%, LTC -24%, AVAX -26%, AAVE -27%, LINK -37%, ADA -39%
+- Scout checked 12 stocks and 6 coins; flagged ABSI 13.9x, PFE 5.0x, ORCL 3.8x, SPCX 2.2x
+- **SPCX** 2.2x vol, +0.9% | News: No single headline clearly explains a +0.9% move on 2.2x volume; the most relevant flow is a cluster of analyst Buy reiterations and a Starlink licensing/partnership newsflow, but none is a decisive catalyst. | Charts: entry 148.23, target 176.39, stop 131.58, R:R 1.69 | Skeptic: **WAIT**: The long-term case is plausible (Starlink growth, Qualcomm partnership, Goldman Buy with a $245 target), but the entry is poor: $148.23 sits 8.3% above the 20-day SMA of $136.88 after a 9.7% 5-day run, just under the 20-day high of $149.78. The +0.9% move on 2.16x volume has no decisive catalyst, and Wells Fargo cut its target from $274 to $240. Reward:risk of 1.69 clears the 1.5 minimum only thinly, with a $16.65 stop (about 2.5 ATR) below a volatile range ($123-$149), so a pullback toward $137-140 would give a better entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,638 in / 377 out tokens; claude-sonnet-5-5: 1 calls, 1,718 in / 253 out tokens
+
+---
