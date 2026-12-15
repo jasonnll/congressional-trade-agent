@@ -224,3 +224,16 @@ Flagged 3, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-15 17:52 UTC (PAPER)
+Flagged 3, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -19%, LTC -24%, AVAX -26%, AAVE -28%, LINK -37%, ADA -38%
+- Scout checked 17 stocks and 6 coins; flagged ABSI 12.2x, PFE 4.1x, ORCL 2.9x
+- **ABSI** 12.2x vol, -29.7% | News: The only headline is positive interim Phase 1/2a data for ABS-201 in pattern hair loss, which does not explain a 29.7% drop; the headlines don't show what drove the selloff, so the cause is unexplained by the news provided. | Charts: entry 7.23, target 11.24, stop 5.75, R:R 2.72 | Skeptic: **WAIT**: ABSI fell 29.67% to $7.23 on 12.19x volume after positive Phase 2a news, and nothing in the provided headlines explains the drop, so it could be a sell-the-news reaction, a dilutive offering or a data disappointment. The 2.72 reward:risk is attractive, but the stop at $5.75 is only 1.48 away, about 1.3x the ATR of 1.12, which is tight after a gap down. Wait for the cause to be clear and for the price to base above the $6.04 support.
+- **PFE** 4.1x vol, -4.3% | News: No headline clearly explains the -4.3% drop; the closest candidate is the 2027 outlook Pfizer issued the same morning, but the headlines don't give its content, so the cause can't be confirmed from them. | Charts: entry 26.73, target 29.39, stop 26.12, R:R 4.35 | Skeptic: **WAIT**: PFE is a durable large-cap, but it fell 4.33% on 4.13x volume to $26.73, which is 5.1% below its 20-day average ($28.18) and 6.9% down in 5 days, in a clear downtrend. The 2027 outlook may be the cause, but the headlines give no content, so that is unconfirmed. The stop at $26.12 is only 0.61 away (about 1 ATR of 0.613) and sits just below 10-day support at $26.59, so ordinary noise could hit it. The 4.35 reward:risk looks good but depends on a $29.39 target that is 10% away in a downtrend.
+- **ORCL** 2.9x vol, +9.8% | News: Most likely the Fiscal Q2 2027 earnings report (38% revenue growth to $22.1B with strong cloud infrastructure growth) released the prior afternoon, with the new purchasing model announcement adding to the attention. | Charts: entry 108.18, target 120.85, stop 92.92, R:R 0.83 | Skeptic: **WAIT**: Oracle is a credible multi-year compounder (38% revenue growth to $22.1B, strong cloud infrastructure growth), but the entry fails the desk's math: reward:risk to the first target is 0.83 vs the 1.5 minimum ($12.67 upside to $120.85 against $15.26 risk to the $92.92 stop). After a 9.76% jump on 2.89x volume and +11.3% in 5 days, the stock is chasing a spike, and it sits 29% below its 60-day high of $153.54, so better entries are likely on a pullback toward the $97-105 zone.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 3,552 in / 1,512 out tokens; claude-sonnet-5-5: 3 calls, 4,789 in / 648 out tokens
+
+---
