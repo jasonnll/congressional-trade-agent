@@ -2160,3 +2160,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 10 calls, 23,565 in / 3,777 out tokens; claude-sonnet-5-5: 7 calls, 16,484 in / 1,736 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-15 14:35:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5207 (new: 4, stale: 0, sells: 1, skipped: 3, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 5
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: FRME (Johnson Kevin D); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-15: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on SYM (PAGLIUCA STEPHEN G), hold up to 180d
+  - *Buy skipped*: LOGC (LOGC not tradable/fractionable on Alpaca)
+  - *Buy skipped*: LRN (Shepherd Brian A.): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on CECO (WALLMAN RICHARD F), hold up to 180d
+  - *Buy skipped*: LOGC (LOGC not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on NWFL (Carroll Joseph W), hold up to 180d
+  - *Buy skipped*: GEVO (illiquid: price $1.56 < $2.00)
+  - *Buy skipped*: ARAY (illiquid: $21,448/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: LX (illiquid: price $0.85 < $2.00)
+  - **EXECUTED BUY** (INSIDER sleeve): $50.00 on MCB (Wolf George J Jr), hold up to 180d
+  - *Buy skipped*: BSM (Carter Thomas L Jr): INSIDER sleeve already holds it
+  - *Buy skipped*: CSANY (CSANY not tradable/fractionable on Alpaca)
+  - *Buy skipped*: YSG (illiquid: $11,723/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (INSIDER sleeve): $50.00 on UPST (Bernard Peter J), hold up to 180d
+  - *Buy skipped*: LFMD (illiquid: price $1.55 < $2.00)
+- Price since trade updated for 2700 of 2754 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-15.23 (-6.77%) vs SPY $-8.10 (-3.60%); closed win rate –%
+- **Performance (Insiders & executive)**: 103 positions, $9,850 / $15,000 open; P&L $-235.37 (-2.07%) vs SPY $-240.06 (-2.12%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,043.17 (-6.95%) vs SPY $-436.83 (-2.91%); closed win rate –%
+- **Performance (AI-rejected signals)**: 1 positions, $100 / $15,000 open; P&L $-3.16 (-3.16%) vs SPY $+0.45 (+0.45%); closed win rate –%
+- Market overview: SPY +0.36%, DIA +0.11%, QQQ +0.76%, IWM +0.00% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
