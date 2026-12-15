@@ -2125,3 +2125,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 5 calls, 11,797 in / 1,820 out tokens; claude-sonnet-5-5: 3 calls, 7,085 in / 1,583 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-15 13:17:46 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5203 (new: 45, stale: 0, sells: 2, skipped: 33, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: UMAC (Thompson Jeffrey M); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-15: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: SYM (PAGLIUCA STEPHEN G) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LOGC (LEVY PAUL S) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BSM (Carter Thomas L Jr) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LRN (Shepherd Brian A.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CECO (WALLMAN RICHARD F) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MCB (Wolf George J Jr) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GEVO (Werpy Todd Allen) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ARAY (WHITTERS JOSEPH E) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LFMD (FEBBO WILLIAM J) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2696 of 2750 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-16.18 (-7.19%) vs SPY $-9.12 (-4.05%); closed win rate –%
+- **Performance (Insiders & executive)**: 98 positions, $9,450 / $15,000 open; P&L $-282.84 (-2.58%) vs SPY $-281.50 (-2.57%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-993.91 (-6.63%) vs SPY $-502.08 (-3.35%); closed win rate –%
+- **Performance (AI-rejected signals)**: 1 positions, $100 / $15,000 open; P&L $-2.39 (-2.39%) vs SPY $+0.00 (+0.00%); closed win rate –%
+- Market overview: SPY -1.13%, DIA -0.99%, QQQ -1.31%, IWM -0.87% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 23,565 in / 3,777 out tokens; claude-sonnet-5-5: 7 calls, 16,484 in / 1,736 out tokens
+
+---
