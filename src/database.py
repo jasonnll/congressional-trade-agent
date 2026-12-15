@@ -206,12 +206,21 @@ def init_db() -> None:
         conn.execute("CREATE INDEX IF NOT EXISTS ix_filings_dedupe ON processed_filings(dedupe_key)")
         # Positions opened before sleeves existed were $100 / 30-day buys: they belong to STANDARD.
         conn.execute("UPDATE active_positions SET signal_tier = 'STANDARD' WHERE signal_tier IS NULL")
-        # Insider and executive signals moved to their own INSIDER sleeve (2026-11-25), positions included.
+        # Insider and executive signals moved to their own INSIDER sleeve (2026-11-25), positions included. Only the
+        # Congress tiers they used to carry are moved: this runs on every start, so it must leave REJECTED alone.
         conn.execute("UPDATE processed_filings SET signal_tier = 'INSIDER' "
-                     "WHERE signal_tier IS NOT NULL AND signal_tier != 'INSIDER' "
-                     "AND filer_type IN ('insider', 'executive')")
-        conn.execute("UPDATE active_positions SET signal_tier = 'INSIDER' WHERE signal_tier != 'INSIDER' AND trade_uid IN "
+                     "WHERE signal_tier IN ('STANDARD', 'HIGH') AND filer_type IN ('insider', 'executive')")
+        conn.execute("UPDATE active_positions SET signal_tier = 'INSIDER' "
+                     "WHERE signal_tier IN ('STANDARD', 'HIGH') AND trade_uid IN "
                      "(SELECT trade_uid FROM processed_filings WHERE filer_type IN ('insider', 'executive'))")
+        # Until 2026-12-15 the move above also relabeled AI-rejected insider buys (REJECTED -> INSIDER). Put them back:
+        # an AI rejection only ever carries a tier when it was queued for the REJECTED sleeve.
+        conn.execute("UPDATE processed_filings SET signal_tier = 'REJECTED' "
+                     "WHERE signal_tier = 'INSIDER' AND filer_type IN ('insider', 'executive') "
+                     "AND ai_evaluated = 1 AND should_trade = 0 AND confidence_score >= 1 "
+                     "AND rules_version >= '2026-12-11.1'")
+        conn.execute("UPDATE active_positions SET signal_tier = 'REJECTED' WHERE signal_tier = 'INSIDER' AND trade_uid IN "
+                     "(SELECT trade_uid FROM processed_filings WHERE signal_tier = 'REJECTED')")
         # Longer holding periods (2026-11-25): open positions get at least their sleeve's current hold.
         for tier, spec in config.TIERS.items():
             conn.execute(f"UPDATE active_positions SET time_stop_days = ? WHERE status = 'OPEN' "

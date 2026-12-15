@@ -106,3 +106,35 @@ def test_switched_off_rejections_stay_rejected(monkeypatch):
     broker.set_trading_client(fb)
     run_pipeline(filings=[congress()], ai_client=no(5), now=NOW)
     assert db.get_filing("c1")["execution_status"] == "REJECTED" and fb.orders == []
+
+
+def test_restarts_keep_the_rejected_label_on_insider_buys():
+    """Until 2026-12-15 init_db moved AI-rejected insider buys into the INSIDER sleeve on the next run."""
+    db.init_db()
+    broker.set_trading_client(FakeBroker())
+    run_pipeline(filings=[insider()], ai_client=no(6), now=NOW)
+    db.init_db()
+    assert db.get_filing("i1")["signal_tier"] == "REJECTED"
+    assert [p["signal_tier"] for p in db.get_all_open_positions()] == ["REJECTED"]
+
+
+def test_a_rejected_insider_buy_queued_overnight_stays_flat_sized():
+    closed, fb = FakeBroker(market_open=False), FakeBroker()
+    broker.set_trading_client(closed)
+    run_pipeline(filings=[insider()], ai_client=no(6), now=NOW)
+    assert db.get_filing("i1")["execution_status"] == "PENDING"
+    broker.set_trading_client(fb)
+    run_pipeline(filings=[], ai_client=no(6), now=NOW)  # the next run starts with init_db
+    assert fb.orders[0].notional == config.REJECTED_NOTIONAL
+    assert db.get_all_open_positions()[0]["signal_tier"] == "REJECTED"
+
+
+def test_mislabeled_rejections_are_repaired_and_approved_buys_are_not_touched():
+    broker.set_trading_client(FakeBroker())
+    run_pipeline(filings=[insider()], ai_client=no(5), now=NOW)
+    run_pipeline(filings=[insider(uid="i2", ticker="INTC")], ai_client=FakeAI(good_eval(8)), now=NOW)
+    with db.get_db_connection() as conn:  # the damage the old migration did
+        conn.execute("UPDATE processed_filings SET signal_tier = 'INSIDER'")
+        conn.execute("UPDATE active_positions SET signal_tier = 'INSIDER'")
+    db.init_db()
+    assert {p["ticker"]: p["signal_tier"] for p in db.get_all_open_positions()} == {"AMD": "REJECTED", "INTC": "INSIDER"}
