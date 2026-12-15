@@ -2198,3 +2198,48 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-15 19:17:56 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5242 (new: 28, stale: 9, sells: 2, skipped: 11, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 5
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: SYM (KRASNOW TODD); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (KANE CHARLES); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (KANE CHARLES); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Kuffner James); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (KANE CHARLES); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (KRASNOW TODD); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Martins Izilda P); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Kuffner James); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Alexander Brian Daniel); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Freve Maria G); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SYM (Boyd William M III); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-15: 68 stock(s) at AI Score 10, 55 already held or queued, 0 new pick(s) queued, 13 wait for room in the sleeve
+- **EVALUATED**: LMND (Wininger Shai) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CHMG (STREETER JEFFREY B) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: EQBK (Schlehuber Lisa Ann) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: COFS (Burrough Eric E) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NTB (Lynch Mark T) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on CHMG (STREETER JEFFREY B), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on EQBK (Schlehuber Lisa Ann), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on LMND (Wininger Shai), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on COFS (Burrough Eric E), hold up to 180d
+  - *Buy skipped*: BBCI (illiquid: $5,549/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NTB (Lynch Mark T), hold up to 180d
+- Price since trade updated for 2727 of 2782 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-16.44 (-7.31%) vs SPY $-10.16 (-4.52%); closed win rate –%
+- **Performance (Insiders & executive)**: 105 positions, $10,050 / $15,000 open; P&L $-319.51 (-2.77%) vs SPY $-326.19 (-2.82%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,160.09 (-7.73%) vs SPY $-573.23 (-3.82%); closed win rate –%
+- **Performance (AI-rejected signals)**: 4 positions, $400 / $15,000 open; P&L $-3.93 (-0.98%) vs SPY $-0.49 (-0.12%); closed win rate –%
+- Market overview: SPY -0.48%, DIA -1.08%, QQQ +0.22%, IWM -0.80% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 14,157 in / 1,964 out tokens; claude-sonnet-5-5: 3 calls, 7,068 in / 727 out tokens
+
+---
