@@ -462,3 +462,15 @@ Flagged 6, argued 3, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 3,716 in / 1,781 out tokens; claude-sonnet-5-5: 3 calls, 4,680 in / 699 out tokens
 
 ---
+# Desk run - 2026-12-16 16:52 UTC (PAPER)
+Flagged 6, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -24%, LTC -25%, AVAX -28%, AAVE -34%, LINK -41%, ADA -42%
+- Scout checked 15 stocks and 6 coins; flagged EXK 5.7x, AG 3.4x, SNDK 2.7x, PFE 2.5x, SPCX 2.5x, ORCL 2.1x
+- **SPCX** 2.5x vol, -2.5% | News: No single headline clearly explains a 2.5x volume spike with a -2.5% move; the most relevant items are a regulatory dispute with AT&T and a minor test-site fire, neither of which is clearly market-moving, so the volume is likely flow-driven. | Charts: entry 145.5, target 176.39, stop 130.09, R:R 2.0 | Skeptic: **WAIT**: SpaceX is a credible multi-year compounder (Starlink, launch dominance, Goldman Buy), but at 145.5 it is 6.1% above the 20-day SMA (137.12) and just under the 20-day high of 151.0, on a 2.46x volume down day (-2.49%), which looks like distribution after a 5.5% 5-day run. The 130.09 stop is only 2.5 ATR away, inside a choppy range where closes swung from 123.57 to 149.21 in a month, and the FCC dispute plus EU reliance concerns are unresolved. A pullback toward the SMA (~137) would give a better entry and wider cushion.
+- **ORCL** 2.1x vol, +0.9% | News: No single headline clearly explains a 2.1x volume spike with only +0.9% move; the most plausible catalysts are the Nvidia financing-terms report and the strong fiscal Q2 results from 12-14, with the rest being routine partnership and product news. | Charts: entry 109.32, target 118.63, stop 94.24, R:R 0.62 | Skeptic: **WAIT**: Oracle is a plausible multi-year compounder (fiscal Q2 revenue +38% to $22.1B, strong cloud infrastructure growth), but the entry fails the desk's test: reward:risk to the first target is 0.62 against the 1.5 minimum ($9.31 upside vs $15.08 downside to the $94.24 stop). The stock is also up 10.1% in 5 days and sits 4.4% above its 20-day SMA of $104.68, and it is still well below the 60-day high of $148.43. The 2.1x volume on a +0.9% move has no clear catalyst, and the Nvidia financing report is unconfirmed. Wait for a pullback toward $100-105 or a breakout above $118.63.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 3,383 in / 739 out tokens; claude-sonnet-5-5: 2 calls, 3,421 in / 507 out tokens
+
+---
