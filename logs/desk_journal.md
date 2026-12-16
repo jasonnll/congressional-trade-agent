@@ -437,3 +437,15 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-16 14:52 UTC (PAPER)
+Flagged 2, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -24%, LTC -25%, AVAX -27%, AAVE -34%, LINK -40%, ADA -41%
+- Scout checked 14 stocks and 6 coins; flagged XENE 4.9x, EXK 3.1x
+- **XENE** 4.9x vol, +26.1% | News: Positive Phase 3 topline results from the X-NOVA2 trial of azetukalner in major depressive disorder, announced pre-market, most likely explain the 26.1% jump on 4.9x volume. | Charts: entry 53.39, target 59.4, stop 48.38, R:R 1.2 | Skeptic: **WAIT**: Positive Phase 3 MDD data for azetukalner makes XENE a credible long-term candidate (general knowledge: a Kv7 potassium channel opener also being studied in epilepsy), but at $53.39 it is 30.1% above the 20-day SMA of $41.03 after a 26.1% one-day gap on 4.9x volume. Reward:risk to the first target is 1.2 against the desk minimum of 1.5, and a $48.38 stop (2.5 ATR) sits in the middle of a likely post-gap retracement toward the $40-42 base.
+- **EXK** 3.1x vol, +13.0% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 7.57, target 10.12, stop 6.52, R:R 2.45 | Skeptic: **WAIT**: EXK (Endeavour Silver, a speculative, volatile silver miner by general knowledge) jumped 12.99% on 3.13x volume with no news, so it looks flow-driven, and at 7.57 it sits 12.6% above the 20-day average of 6.72. The 2.45 reward:risk clears the 1.5 minimum, but the stop at 6.52 sits only about 2.5 ATR below entry in a stock that swung from 8.35 to 5.67 within a month, and a pullback toward 6.7-6.9 offers a better entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,083 in / 192 out tokens; claude-sonnet-5-5: 2 calls, 2,885 in / 422 out tokens
+
+---
