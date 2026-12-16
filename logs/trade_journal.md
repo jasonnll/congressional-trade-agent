@@ -2440,3 +2440,32 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 25 calls, 61,397 in / 9,766 out tokens; claude-sonnet-5-5: 5 calls, 12,226 in / 1,249 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-16 22:17:30 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5454 (new: 25, stale: 1, sells: 1, skipped: 19, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: RBCAA (TEEBANK FAMILY LTD PARTNERSHIP); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: RBCAA (Starke Jeff); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-16: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: TEN (TSAKOS NIKOLAOS) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CAPL (Topper Joseph V. Jr.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: OPEN (Nejatian Kasra) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2929 of 2991 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-16.09 (-5.15%) vs SPY $-9.48 (-3.03%); closed win rate –%
+- **Performance (Insiders & executive)**: 108 positions, $10,500 / $15,000 open; P&L $-364.22 (-3.04%) vs SPY $-292.40 (-2.44%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,236.57 (-8.24%) vs SPY $-529.08 (-3.53%); closed win rate –%
+- **Performance (AI-rejected signals)**: 31 positions, $3,000 / $15,000 open; P&L $-0.14 (-0.00%) vs SPY $+3.86 (+0.13%); closed win rate –%
+- Market overview: SPY +1.10%, DIA +0.44%, QQQ +2.02%, IWM +0.73% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 9,480 in / 1,367 out tokens; claude-sonnet-5-5: 3 calls, 7,115 in / 939 out tokens
+
+---
