@@ -484,3 +484,14 @@ Flagged 5, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-16 18:52 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -24%, BCH -25%, AVAX -27%, AAVE -34%, LINK -40%, ADA -41%
+- Scout checked 16 stocks and 6 coins; flagged EXK 5.1x, AG 2.6x
+- **EXK** 5.1x vol, +15.5% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 7.73, target 10.12, stop 6.69, R:R 2.29 | Skeptic: **WAIT**: EXK (Endeavour Silver, a speculative, volatile silver miner per general knowledge) popped 15.46% on 5.06x volume with no news, so the move may be flow-driven. At 7.73 it is 14.9% above the 20-day SMA (6.73) and just under the 20-day high of 7.86. The close fell from 8.35 to 5.67 within the last 30 sessions, which shows how erratic it is. The 2.29 reward:risk clears the 1.5 minimum, but the entry is chasing a one-day spike, and a 1.04 stop (about 2.5 ATR) sits below the 6.62 support, so a retrace to the 6.7-7.0 area is likely.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,361 in / 255 out tokens
+
+---
