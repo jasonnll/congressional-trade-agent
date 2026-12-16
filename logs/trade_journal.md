@@ -2365,3 +2365,78 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,358 in / 301 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-16 19:17:38 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5429 (new: 99, stale: 2, sells: 44, skipped: 28, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 25
+- **Positions Opened**: 19
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: ONEW (Troiano John); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: ONEW (Troiano John); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TFIN (Graft Aaron P); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-16: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: MSFT (Josh Gottheimer) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: RBCAA (TRAGER STEVE) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CLF (Goncalves Celso L Jr) | Score: 9 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: KLXE (Edmonds Franklin S. Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LFMD (Schreiber Justin) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: COO (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: AZTA (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YETI (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: WUXIF (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: UFPI (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: DSGX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: DSGX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SHAK (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: PBT (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NVS (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NEO (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NHI (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: DB (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CYTK (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: COST (Gilbert Ray Cisneros, Jr.) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: COMP (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CHGCF (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: KMX (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BOOT (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BNS (Gilbert Ray Cisneros, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+  - *Buy skipped*: CLF (Goncalves Celso L Jr): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on RBCAA (TRAGER STEVE), hold up to 180d
+  - *Buy skipped*: LFMD (illiquid: price $1.58 < $2.00)
+  - **EXECUTED BUY** (STANDARD sleeve): $87.50 on MSFT (Josh Gottheimer), hold up to 90d
+  - *Buy skipped*: KLXE (illiquid: price $0.81 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on COO (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BNS (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BOOT (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on KMX (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - *Buy skipped*: CHGCF (CHGCF not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on COMP (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CYTK (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NEO (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NVS (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SHAK (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DSGX (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - *Buy skipped*: DSGX (Gilbert Ray Cisneros, Jr.): REJECTED sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on UFPI (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on AZTA (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on COST (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DB (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NHI (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on PBT (Gilbert Ray Cisneros, Jr.), hold up to 90d
+  - *Buy skipped*: WUXIF (WUXIF not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on YETI (Gilbert Ray Cisneros, Jr.), hold up to 90d
+- Price since trade updated for 2904 of 2966 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-15.44 (-4.94%) vs SPY $-9.21 (-2.95%); closed win rate –%
+- **Performance (Insiders & executive)**: 108 positions, $10,500 / $15,000 open; P&L $-366.60 (-3.06%) vs SPY $-279.31 (-2.33%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,234.97 (-8.23%) vs SPY $-508.83 (-3.39%); closed win rate –%
+- **Performance (AI-rejected signals)**: 31 positions, $3,000 / $15,000 open; P&L $-4.12 (-0.14%) vs SPY $+4.81 (+0.16%); closed win rate –%
+- Market overview: SPY +1.28%, DIA +0.66%, QQQ +2.10%, IWM +0.83% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 25 calls, 61,397 in / 9,766 out tokens; claude-sonnet-5-5: 5 calls, 12,226 in / 1,249 out tokens
+
+---
