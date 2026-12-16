@@ -449,3 +449,16 @@ Flagged 2, argued 2, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,083 in / 192 out tokens; claude-sonnet-5-5: 2 calls, 2,885 in / 422 out tokens
 
 ---
+# Desk run - 2026-12-16 15:52 UTC (PAPER)
+Flagged 6, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -24%, LTC -25%, AVAX -27%, AAVE -35%, LINK -40%, ADA -42%
+- Scout checked 15 stocks and 6 coins; flagged EXK 6.4x, AG 3.6x, SNDK 2.9x, PFE 2.5x, ORCL 2.3x, CRWV 2.1x
+- **AG** 3.6x vol, -13.5% | News: The only headline is First Majestic's agreement to acquire Endeavour Silver for about US$2.6 billion, the most likely reason for the move, but the headline gives no financing, dilution, or premium terms, so the cause of the drop is not confirmed. | Charts: entry 10.18, target 13.07, stop 9.53, R:R 4.46 | Skeptic: **WAIT**: AG (First Majestic) fell 13.48% to 10.175 on 3.65x volume after announcing the ~$2.6B Endeavour Silver deal. That looks like acquirer selling, but the headline gives no financing, dilution or premium terms. The stock is 14.5% below its 20-day average (11.9), down 21.9% in 5 days and 48% off the 60-day high of 19.71, so it is in a clear downtrend. The 4.46 reward:risk is mostly an artifact of the 13.07 target. The 9.53 stop is only 0.65 below entry (about 1 ATR) and sits just under the 9.97 10-day support, so a normal day of noise could trigger it. Wait for the deal terms and for price to stabilize.
+- **SNDK** 2.9x vol, +8.7% | News: The only headline is an analyst cutting its price target on Sandisk from $375 to $160, which is bearish and does not obviously explain a +8.7% move on 2.9x volume; the rally is not clearly explained by the provided news. | Charts: entry 89.42, target 846.23, stop 79.8, R:R 78.69 | Skeptic: **SKIP**: The chart data is corrupted: closes drop from ~755 to ~79 overnight, which looks like a split or bad data feed. As a result the 20-day high of $846, SMA20 of $155.72 and the 78.69 reward:risk are artifacts, not real levels. The only news is a bearish Bernstein target cut ($375 to $160), and the +8.7% move on 2.9x volume is unexplained. Without a valid reward:risk or a clear catalyst, there is no basis to buy.
+- **PFE** 2.5x vol, -2.9% | News: Most likely the Goldman Sachs price target cut from $28 to $24 on 12-16, which followed the 2027 outlook; the headlines do not state a reason for the cut, and no headline directly explains the -2.9% move. | Charts: entry 25.82, target 29.39, stop 25.17, R:R 5.45 | Skeptic: **WAIT**: PFE is falling into heavy selling: -2.88% on 2.45x volume, -9.0% over 5 days, 7.9% below its 20-day SMA of 28.04, and below the 20-day trend after a Goldman target cut to $24 (under the $25.83 price). The 5.45 reward:risk is flattering, but the 0.65 stop is only 1 ATR and sits just under 10-day support of 25.66, so it is likely to be run on a stock still dropping to new lows, while the $29.39 target would need a 14% rebound. Pfizer is a durable pharma name with a dividend, but wait for the selling to stabilize and a base to form.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 3,716 in / 1,781 out tokens; claude-sonnet-5-5: 3 calls, 4,680 in / 699 out tokens
+
+---
