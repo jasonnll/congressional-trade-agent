@@ -495,3 +495,14 @@ Flagged 2, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,361 in / 255 out tokens
 
 ---
+# Desk run - 2026-12-16 19:52 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -24%, BCH -25%, AVAX -27%, AAVE -34%, LINK -40%, ADA -41%
+- Scout checked 17 stocks and 6 coins; flagged EXK 4.7x, AG 2.5x
+- **AG** 2.5x vol, -10.7% | News: The most likely driver is First Majestic's pre-market announcement (07:32 ET) that it will acquire Endeavour Silver for about US$2.6 billion, though the headline gives no financing or premium details, so the reason for the drop is not confirmed. | Charts: entry 10.51, target 13.07, stop 9.81, R:R 3.68 | Skeptic: **WAIT**: AG (First Loaded: First Majestic is the acquirer of Endeavour Silver, not AG) fell 10.67% to $10.505 on 2.47x volume, is 11.9% below its 20-day SMA of $11.92, and has dropped 19.3% in 5 days and about 47% from the 60-day high of $19.71, so volume looks like selling in a broken downtrend. The 3.68 reward:risk is only on paper, since the $9.81 stop is just 0.70 (about 1.1 ATR of 0.649) below entry and the $13.07 target is a 24% bounce, while the cause of the drop is unconfirmed; wait for the price to stabilize.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,028 in / 478 out tokens; claude-sonnet-5-5: 1 calls, 1,500 in / 248 out tokens
+
+---
