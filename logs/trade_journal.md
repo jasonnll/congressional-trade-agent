@@ -2276,3 +2276,46 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,083 in / 1,062 out tokens; claude-sonnet-5-5: 2 calls, 4,718 in / 560 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-16 13:17:44 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5329 (new: 76, stale: 0, sells: 6, skipped: 51, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 19
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: HOOD (Bhatt Baiju); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-16: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: FLG (Liberty 77 Capital L.P.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PROK (Legorreta Pablo G.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: HOOD (Malka Meyer) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BH (BIGLARI, SARDAR) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BRSL (Drago Enrico) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TFIN (Sepulveda Carlos M) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ILPT (PORTNOY ADAM D.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LADR (Durst Douglas) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SEVN (PORTNOY ADAM D.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: WAL (GIBBONS DALE) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ONEW (Singleton Philip Austin Jr.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MTDR (Foran Joseph Wm) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PRPO (Cohen David Seth) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: VOGX (Toombs Kenneth John) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BHR (Haggerty Stephen G) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: PANW (Jonathan L. Jackson) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: WFC (Mitch McConnell) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: PANW (Jonathan L. Jackson) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ELF (Jonathan L. Jackson) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2809 of 2866 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-18.47 (-8.21%) vs SPY $-11.85 (-5.27%); closed win rate –%
+- **Performance (Insiders & executive)**: 101 positions, $9,750 / $15,000 open; P&L $-416.11 (-3.70%) vs SPY $-395.57 (-3.52%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,295.19 (-8.63%) vs SPY $-686.48 (-4.58%); closed win rate –%
+- **Performance (AI-rejected signals)**: 8 positions, $700 / $15,000 open; P&L $-6.17 (-0.88%) vs SPY $-3.81 (-0.54%); closed win rate –%
+- Market overview: SPY -1.27%, DIA -1.60%, QQQ -0.85%, IWM -1.66% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 19 calls, 45,849 in / 7,869 out tokens; claude-sonnet-5-5: 12 calls, 28,557 in / 2,664 out tokens
+
+---
