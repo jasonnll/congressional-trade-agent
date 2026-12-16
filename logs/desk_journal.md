@@ -474,3 +474,13 @@ Flagged 6, argued 2, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 3,383 in / 739 out tokens; claude-sonnet-5-5: 2 calls, 3,421 in / 507 out tokens
 
 ---
+# Desk run - 2026-12-16 17:52 UTC (PAPER)
+Flagged 5, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: BCH -24%, LTC -25%, AVAX -28%, AAVE -34%, LINK -41%, ADA -42%
+- Scout checked 17 stocks and 6 coins; flagged EXK 5.8x, AG 3.0x, SNDK 2.1x, SPCX 2.1x, PFE 2.0x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
