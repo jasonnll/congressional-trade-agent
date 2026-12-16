@@ -2319,3 +2319,49 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 19 calls, 45,849 in / 7,869 out tokens; claude-sonnet-5-5: 12 calls, 28,557 in / 2,664 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-16 14:35:52 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5330 (new: 1, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 12
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- Danelfin ranking 2026-12-16: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: VANI (Williams Gregg) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+  - *Buy skipped*: MTDR (Foran Joseph Wm): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on FLG (Liberty 77 Capital L.P.), hold up to 180d
+  - *Buy skipped*: PROK (illiquid: price $1.09 < $2.00)
+  - *Buy skipped*: HOOD (Malka Meyer): INSIDER sleeve already holds it
+  - *Buy skipped*: BH (BIGLARI, SARDAR): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on BRSL (Drago Enrico), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on TFIN (Sepulveda Carlos M), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on GEV (ANGEL STEPHEN F), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ILPT (PORTNOY ADAM D.), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LADR (Durst Douglas), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on WAL (GIBBONS DALE), hold up to 180d
+  - *Buy skipped*: PRPO (illiquid: $4,651/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: AOMC (illiquid: $8,462/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SEVN (PORTNOY ADAM D.), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ONEW (Singleton Philip Austin Jr.), hold up to 180d
+  - *Buy skipped*: CAPL (illiquid: $22,331/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: VOGX (VOGX not tradable/fractionable on Alpaca)
+  - *Buy skipped*: VANI (illiquid: price $1.41 < $2.00)
+  - *Buy skipped*: BHR (illiquid: price $1.71 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on PANW (Jonathan L. Jackson), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on WFC (Mitch McConnell), hold up to 90d
+  - *Buy skipped*: PANW (Jonathan L. Jackson): REJECTED sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ELF (Jonathan L. Jackson), hold up to 90d
+- Price since trade updated for 2810 of 2867 recent filings
+- **Performance (Congress standard)**: 7 positions, $225 / $15,000 open; P&L $-16.87 (-7.50%) vs SPY $-10.81 (-4.80%); closed win rate –%
+- **Performance (Insiders & executive)**: 107 positions, $10,350 / $15,000 open; P&L $-333.66 (-2.82%) vs SPY $-350.76 (-2.96%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,303.92 (-8.69%) vs SPY $-618.23 (-4.12%); closed win rate –%
+- **Performance (AI-rejected signals)**: 14 positions, $1,300 / $15,000 open; P&L $-10.58 (-0.81%) vs SPY $-0.48 (-0.04%); closed win rate –%
+- Market overview: SPY +0.54%, DIA -0.10%, QQQ +1.46%, IWM +0.28% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,358 in / 301 out tokens
+
+---
