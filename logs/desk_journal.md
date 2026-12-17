@@ -720,3 +720,15 @@ Flagged 4, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-17 17:52 UTC (PAPER)
+Flagged 3, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: AVAX -26%, BCH -28%, LTC -29%, AAVE -33%, LINK -38%, ADA -42%
+- Scout checked 13 stocks and 6 coins; flagged MRNA 3.8x, CIFR 3.5x, MEI 2.5x
+- **CIFR** 3.5x vol, +12.1% | News: No headline clearly explains the +12.1% move; the only item is a Wells Fargo price target cut from $15 to $10 that keeps a bullish rating, which does not point to a rally, so the volume may reflect flows rather than news. | Charts: entry 7.36, target 18.8, stop 5.67, R:R 6.75 | Skeptic: **WAIT**: CIFR is a speculative bitcoin-miner/AI-hosting name with no news behind the +12.1% pop on 3.47x volume, and the only headline is a Wells Fargo target cut from $15 to $10. At $7.36 it is 12.3% above its 20-day SMA of $6.55, and the 6.75 reward:risk depends on a $18.80 target, 155% away, that is probably unrealistic. The stop at $5.67 is only about 1.9 ATR below entry, and closes have swung between $5.43 and $7.58 over 30 days, so ordinary noise could hit it. Wait for a pullback toward $6.5-6.6 or a clearer catalyst.
+- **MEI** 2.5x vol, +42.4% | News: Most likely the agreement to sell the Hetronic business to Allgon for about $100 million in cash, announced at 09:02 ET on 12-17, the same morning as the move; the headlines give no price reaction or deal-value context. | Charts: entry 8.1, target 12.07, stop 5.22, R:R 1.38 | Skeptic: **SKIP**: Reward:risk of 1.38 is below the desk minimum of 1.5. The price collapsed from ~10.15 to 4.31 and has since bounced to 8.1 (+42% today, +88% in 5 days), so this is a post-crash spike. It still sits 12.4% below the 20-day SMA of 9.24, and the $5.22 stop is only about 2.9 away, right where the 4.31-5.69 base would be retested. The Hetronic sale for ~$100M is a divestiture, not proof of a multi-year compounder, and the cause of the crash is unexplained in the inputs.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 2,148 in / 980 out tokens; claude-sonnet-5-5: 2 calls, 3,014 in / 474 out tokens
+
+---
