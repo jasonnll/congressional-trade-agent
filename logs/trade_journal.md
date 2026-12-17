@@ -2564,3 +2564,43 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,355 in / 280 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-17 19:18:01 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5527 (new: 24, stale: 8, sells: 4, skipped: 8, monitored only: 0, cross-source duplicates: 1177)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 2
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: ATEC (Hunsaker Craig E); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: ATEC (Sponsel David); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BUSE (Cassens Michael David); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BUSE (Cassens Michael David); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: INFU (Funke Jerod); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: INTR (Ximenes de Almeida Guilherme); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KDP (Shoemaker Anthony); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NREF (Mitts Brian); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NTRS (Levy Susan Cohen); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: USAR (Bushi David Michael); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-17: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: LKFN (WELCH M SCOTT) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: VDTA (Soni Deven) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CMCL (Gapare Victor) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TFSL (Weir Daniel F) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - *Buy skipped*: LKFN (WELCH M SCOTT): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on TFSL (Weir Daniel F), hold up to 180d
+  - *Buy skipped*: VDTA (VDTA not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CMCL (Gapare Victor), hold up to 180d
+- Price since trade updated for 3003 of 3068 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-1.59 (-0.51%) vs SPY $-0.57 (-0.18%); closed win rate –%
+- **Performance (Insiders & executive)**: 118 positions, $11,700 / $15,000 open; P&L $-80.85 (-0.61%) vs SPY $+8.02 (+0.06%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-985.60 (-6.57%) vs SPY $-102.53 (-0.68%); closed win rate –%
+- **Performance (AI-rejected signals)**: 39 positions, $3,800 / $15,000 open; P&L $+73.42 (+1.93%) vs SPY $+92.45 (+2.43%); closed win rate –%
+- Market overview: SPY +2.95%, DIA +1.93%, QQQ +3.92%, IWM +2.24% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 9,434 in / 1,348 out tokens; claude-sonnet-5-5: 2 calls, 4,705 in / 329 out tokens
+
+---
