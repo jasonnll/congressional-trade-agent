@@ -742,3 +742,13 @@ Flagged 2, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-17 19:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: AVAX -26%, BCH -28%, LTC -28%, AAVE -33%, LINK -38%, ADA -42%
+- Scout checked 13 stocks and 6 coins; flagged CIFR 2.4x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
