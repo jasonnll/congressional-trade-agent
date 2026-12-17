@@ -697,3 +697,16 @@ Flagged 1, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,030 in / 158 out tokens; claude-sonnet-5-5: 1 calls, 1,488 in / 279 out tokens
 
 ---
+# Desk run - 2026-12-17 15:52 UTC (PAPER)
+Flagged 5, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: AVAX -27%, BCH -28%, LTC -29%, AAVE -33%, LINK -38%, ADA -43%
+- Scout checked 13 stocks and 6 coins; flagged CIFR 5.5x, MRNA 5.5x, SPCX 2.5x, IREN 2.3x, SNDK 2.1x
+- **MRNA** 5.5x vol, +25.9% | News: Most likely the Merck and Moderna INTerpath-005 Phase 2 trial announcement on 12-17, but the headline is cut off at "has met," so the result is not confirmed from the text provided. | Charts: entry 278.05, target 335.22, stop 230.41, R:R 1.2 | Skeptic: **WAIT**: Reward:risk to the first target is 1.2 against the desk minimum of 1.5 (entry 278.05, target 335.22, stop 230.41). The stock is also chasing a one-day +25.87% spike on 5.53x volume, 18.3% above its 20-day average of 235.06 and just under the 20-day high of 282.43. The driver headline is cut off at "has met," so the trial result is unconfirmed. A Phase 2 expansion is not enough to underwrite a multi-year compounding case.
+- **SPCX** 2.5x vol, +1.9% | News: No single headline clearly explains a +1.9% move on 2.5x volume; the newest items are a denied Broadcom AI chip report and a lock-up waiver letting Musk gift shares, both of which are ambiguous for price. | Charts: entry 149.96, target 176.39, stop 134.82, R:R 1.75 | Skeptic: **WAIT**: Price of 149.96 is 9.0% above the 20-day SMA (137.53) and up 7.7% in 5 days, pressing the 20-day high of 151.06, while the 2.5x volume has no clear catalyst (the newest news is a denied Broadcom report and a lock-up waiver for Musk gifting). The 1.75 R:R clears the 1.5 minimum, but the 134.82 stop is only 2.5 ATR below entry in a choppy stock that swung between 125 and 147 recently, and the newly listed name carries lock-up supply overhang; a pullback toward the SMA would give a better entry.
+- **IREN** 2.3x vol, +12.2% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 13.75, target 17.16, stop 10.7, R:R 1.12 | Skeptic: **WAIT**: Reward:risk to the first target is only 1.12 against the desk minimum of 1.5 (entry 13.75, target 17.16, stop 10.7, about 3.05 of risk for 3.41 of reward). The stock is also far below its 60-day high of 47.27, and the recent closes swing from 21.64 down to 11.54, so the 12.2% pop on 2.28x volume with no news in 48 hours looks flow-driven. From general knowledge, IREN is a bitcoin-mining and AI-compute business, so it is high beta and capital intensive, and the long-term case is unproven here. A better entry or a catalyst is needed.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 2,719 in / 1,174 out tokens; claude-sonnet-5-5: 3 calls, 4,632 in / 661 out tokens
+
+---
