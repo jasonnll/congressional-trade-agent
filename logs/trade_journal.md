@@ -2469,3 +2469,48 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,480 in / 1,367 out tokens; claude-sonnet-5-5: 3 calls, 7,115 in / 939 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-17 13:17:56 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5501 (new: 52, stale: 0, sells: 0, skipped: 30, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 22
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- Danelfin ranking 2026-12-17: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: USAR (BLITZER MICHAEL) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LOBO (Xu Huajian) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TMC (Hess Michael Bernard) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: APA (Joung Chansoo) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NXGL (Kieser Brian Joseph) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LOGC (LEVY PAUL S) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NKLR (NINENG S.R.L.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TFIN (Anderson Charles Albert) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NTRS (SMITH DAVID BYRON JR) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ABSI (VAN HOUTEN FRANS) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: KDP (Newlands William A) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SSB (SMITH G STACY) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: OXM (Ruperto Frank A) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ATEC (Pelizzon David R) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: INFU (HUSS BEVERLY A) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NREF (McGraner Matt) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: INTR (Horacio Stel Santiago) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CE (Kyrish Chuck) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BUSE (Jensen Karen M) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: PRPO (Cohen David Seth) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GAM (Priest Jeffrey W) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 2981 of 3043 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-16.09 (-5.15%) vs SPY $-9.48 (-3.03%); closed win rate –%
+- **Performance (Insiders & executive)**: 108 positions, $10,500 / $15,000 open; P&L $-364.22 (-3.04%) vs SPY $-292.40 (-2.44%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,236.57 (-8.24%) vs SPY $-529.08 (-3.53%); closed win rate –%
+- **Performance (AI-rejected signals)**: 31 positions, $3,000 / $15,000 open; P&L $-0.14 (-0.00%) vs SPY $+3.86 (+0.13%); closed win rate –%
+- Market overview: SPY +1.10%, DIA +0.44%, QQQ +2.02%, IWM +0.73% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 22 calls, 51,917 in / 8,312 out tokens; claude-sonnet-5-5: 17 calls, 40,127 in / 4,474 out tokens
+
+---
