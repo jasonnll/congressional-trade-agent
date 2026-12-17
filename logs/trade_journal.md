@@ -2514,3 +2514,53 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 22 calls, 51,917 in / 8,312 out tokens; claude-sonnet-5-5: 17 calls, 40,127 in / 4,474 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-17 14:35:47 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5502 (new: 1, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 16
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- Danelfin ranking 2026-12-17: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: MAIA (Guerrero Ramiro) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on USAR (BLITZER MICHAEL), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $250.00 on TMC (Hess Michael Bernard), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on APA (Joung Chansoo), hold up to 180d
+  - *Buy skipped*: NXGL (illiquid: $402/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: LOGC (LOGC not tradable/fractionable on Alpaca)
+  - *Buy skipped*: TFIN (Anderson Charles Albert): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ABSI (VAN HOUTEN FRANS), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on OXM (Ruperto Frank A), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ATEC (Pelizzon David R), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on INFU (HUSS BEVERLY A), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on INTR (Horacio Stel Santiago), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on CE (Kyrish Chuck), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on TEN (TSAKOS NIKOLAOS), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on KDP (Newlands William A), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SSB (SMITH G STACY), hold up to 180d
+  - *Buy skipped*: OPEN (illiquid: price $0.99 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BUSE (Jensen Karen M), hold up to 180d
+  - *Buy skipped*: LOBO (illiquid: price $0.76 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NTRS (SMITH DAVID BYRON JR), hold up to 180d
+  - *Buy skipped*: CAPL (illiquid: $22,860/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NREF (McGraner Matt), hold up to 180d
+  - *Buy skipped*: LX (illiquid: price $0.91 < $2.00)
+  - *Buy skipped*: YSG (illiquid: $13,992/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: PRPO (illiquid: $4,651/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GAM (Priest Jeffrey W), hold up to 180d
+  - *Buy skipped*: MAIA (illiquid: price $1.01 < $2.00)
+  - *Buy skipped*: NKLR (illiquid: price $1.47 < $2.00)
+- Price since trade updated for 2982 of 3044 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-7.68 (-2.46%) vs SPY $-4.36 (-1.40%); closed win rate –%
+- **Performance (Insiders & executive)**: 117 positions, $11,600 / $15,000 open; P&L $-202.25 (-1.54%) vs SPY $-120.64 (-0.92%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,161.12 (-7.74%) vs SPY $-284.78 (-1.90%); closed win rate –%
+- **Performance (AI-rejected signals)**: 38 positions, $3,700 / $15,000 open; P&L $+19.02 (+0.51%) vs SPY $+54.60 (+1.48%); closed win rate –%
+- Market overview: SPY +1.66%, DIA +0.76%, QQQ +2.38%, IWM +1.09% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,355 in / 280 out tokens
+
+---
