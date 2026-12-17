@@ -2604,3 +2604,31 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 9,434 in / 1,348 out tokens; claude-sonnet-5-5: 2 calls, 4,705 in / 329 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-17 22:18:00 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5533 (new: 10, stale: 0, sells: 3, skipped: 5, monitored only: 0, cross-source duplicates: 1176)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: TFSL (WEIL MEREDITH S); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TFSL (Stefanski Marc A); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TFSL (Hand Deborah L); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-17: 68 stock(s) at AI Score 10, 53 already held or queued, 0 new pick(s) queued, 15 wait for room in the sleeve
+- **EVALUATED**: JMIA (Hiridjee Hassanein Shahreza) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XPRO (Jardon Michael) | Score: 7 | Should Trade: True | Tier: INSIDER
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3012 of 3078 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-1.27 (-0.41%) vs SPY $+0.48 (+0.15%); closed win rate –%
+- **Performance (Insiders & executive)**: 118 positions, $11,700 / $15,000 open; P&L $-41.06 (-0.31%) vs SPY $+43.86 (+0.33%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,021.62 (-6.81%) vs SPY $-51.63 (-0.34%); closed win rate –%
+- **Performance (AI-rejected signals)**: 39 positions, $3,800 / $15,000 open; P&L $+76.93 (+2.02%) vs SPY $+102.99 (+2.71%); closed win rate –%
+- Market overview: SPY +3.30%, DIA +2.17%, QQQ +4.46%, IWM +2.48% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 4,719 in / 745 out tokens; claude-sonnet-5-5: 2 calls, 4,719 in / 554 out tokens
+
+---
