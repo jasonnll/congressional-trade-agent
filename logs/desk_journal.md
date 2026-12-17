@@ -686,3 +686,14 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-17 14:52 UTC (PAPER)
+Flagged 1, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: AVAX -28%, BCH -28%, LTC -30%, AAVE -33%, LINK -39%, ADA -43%
+- Scout checked 11 stocks and 6 coins; flagged CIFR 3.4x
+- **CIFR** 3.4x vol, +19.9% | News: No clear news driver: the only headline is a Wells Fargo price target cut from $15 to $10 while keeping a bullish rating, which is unlikely to explain a +19.9% move on its own. | Charts: entry 7.87, target 18.8, stop 5.7, R:R 5.03 | Skeptic: **WAIT**: CIFR (Cipher, a bitcoin miner pivoting to AI/HPC hosting per general knowledge) is a speculative, high-beta name. Today's +19.9% on 3.44x volume has no clear news driver, since the only headline is a Wells Fargo target cut from $15 to $10. Price of $7.87 is 19.6% above the 20-day SMA of $6.58 and just under the 20-day high of $8.07, so this is chasing a spike. The 5.03 reward:risk is inflated by a distant $18.8 target (the 60-day high), and the $5.7 stop sits in a choppy $5.4-$7.9 range that ordinary noise could hit. Wait for a pullback toward $6.6-$7 or a confirmed catalyst.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,030 in / 158 out tokens; claude-sonnet-5-5: 1 calls, 1,488 in / 279 out tokens
+
+---
