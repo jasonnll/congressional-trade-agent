@@ -2632,3 +2632,45 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 4,719 in / 745 out tokens; claude-sonnet-5-5: 2 calls, 4,719 in / 554 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-18 13:17:50 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5528 (new: 57, stale: 0, sells: 5, skipped: 38, monitored only: 0, cross-source duplicates: 1177)
+- **AI Signals Evaluated**: 14
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: CGON (POST LEONARD E); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: COHR (Luther Sherri R); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: COHR (Beard Robert P); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: FCPT (Stewart Niccole); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-18: 68 stock(s) at AI Score 10, 52 already held or queued, 0 new pick(s) queued, 16 wait for room in the sleeve
+- **EVALUATED**: JUSH (Cacioppo James) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: FSCO (Forman Michael C.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LIF (Antonoff Lauren) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LYCA (Burroughs Amy L.) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TEN (TSAKOS NIKOLAOS) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SPTX (PETERSON SANDRA E) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TSSI (Woodward Peter H) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: SPTX (HOMBACH ROBERT J.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TMCR (Paes-Braga Brian) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SPTX (Gladstein Lana) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ABSI (Pangalos Menelas N) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: IE (Melvin Joseph Taylor) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: XPRO (Drummond Robert Wayne Jr) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3066 of 3135 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-1.27 (-0.41%) vs SPY $+0.48 (+0.15%); closed win rate –%
+- **Performance (Insiders & executive)**: 118 positions, $11,700 / $15,000 open; P&L $-42.04 (-0.32%) vs SPY $+43.67 (+0.33%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-1,023.88 (-6.83%) vs SPY $-51.63 (-0.34%); closed win rate –%
+- **Performance (AI-rejected signals)**: 39 positions, $3,800 / $15,000 open; P&L $+76.93 (+2.02%) vs SPY $+102.99 (+2.71%); closed win rate –%
+- Market overview: SPY +3.30%, DIA +2.17%, QQQ +4.46%, IWM +2.48% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 14 calls, 33,072 in / 5,004 out tokens; claude-sonnet-5-5: 11 calls, 25,975 in / 4,574 out tokens
+
+---
