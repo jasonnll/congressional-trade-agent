@@ -2716,3 +2716,43 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 4,718 in / 674 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-18 19:18:48 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5550 (new: 18, stale: 7, sells: 5, skipped: 3, monitored only: 0, cross-source duplicates: 1177)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: AUGO (Sousa Mauad Bruno); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BORR (Snowling Harvey Edward); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: BORR (Mawjee Jehan); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Wiadrowski David); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Hulls Chris); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Synge James); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Haro Alex); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (COGHLAN JOHN PHILIP); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Burke Russell John); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Hulls Chris); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (Prober Charles J.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: LIF (COGHLAN JOHN PHILIP); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-18: 68 stock(s) at AI Score 10, 52 already held or queued, 0 new pick(s) queued, 16 wait for room in the sleeve
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BORR (Snowling Harvey Edward) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BORR (Mawjee Jehan) | Score: 7 | Should Trade: True | Tier: INSIDER
+  - *Buy skipped*: BBCI (illiquid: $5,757/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: BORR (Snowling Harvey Edward): INSIDER sleeve already holds it
+  - *Buy skipped*: BORR (Mawjee Jehan): INSIDER sleeve already holds it
+- Price since trade updated for 3088 of 3157 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $+2.90 (+0.93%) vs SPY $+4.53 (+1.45%); closed win rate –%
+- **Performance (Insiders & executive)**: 122 positions, $12,100 / $15,000 open; P&L $+120.15 (+0.88%) vs SPY $+194.82 (+1.43%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-935.08 (-6.23%) vs SPY $+141.02 (+0.94%); closed win rate –%
+- **Performance (AI-rejected signals)**: 44 positions, $4,300 / $15,000 open; P&L $+134.65 (+3.13%) vs SPY $+153.25 (+3.56%); closed win rate –%
+- Market overview: SPY +0.96%, DIA +1.09%, QQQ +1.26%, IWM +0.63% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,088 in / 1,306 out tokens; claude-sonnet-5-5: 3 calls, 7,088 in / 1,104 out tokens
+
+---
