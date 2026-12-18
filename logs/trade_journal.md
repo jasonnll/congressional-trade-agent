@@ -2674,3 +2674,45 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 14 calls, 33,072 in / 5,004 out tokens; claude-sonnet-5-5: 11 calls, 25,975 in / 4,574 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-18 14:36:01 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5532 (new: 4, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1177)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 9
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- Danelfin ranking 2026-12-18: 68 stock(s) at AI Score 10, 52 already held or queued, 0 new pick(s) queued, 16 wait for room in the sleeve
+- **EVALUATED**: LIS (Yu Jiang) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LIS (Liebenberg Christo Johannes) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+  - *Buy skipped*: JUSH (JUSH not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on LIF (Antonoff Lauren), hold up to 180d
+  - *Buy skipped*: LYCA (LYCA not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on TSSI (Woodward Peter H), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on XPRO (Jardon Michael), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on IE (Melvin Joseph Taylor), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on JMIA (Hiridjee Hassanein Shahreza), hold up to 180d
+  - *Buy skipped*: TEN (TSAKOS NIKOLAOS): REJECTED sleeve already holds it
+  - *Buy skipped*: TMCR (illiquid: $7,268/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ABSI (Pangalos Menelas N), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on XPRO (Drummond Robert Wayne Jr), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BPRE (KAMFAR RAMIN), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on FSCO (Forman Michael C.), hold up to 180d
+  - *Buy skipped*: LIS (LIS not tradable/fractionable on Alpaca)
+  - *Buy skipped*: LIS (LIS not tradable/fractionable on Alpaca)
+  - *Buy skipped*: SPTX (SPTX not tradable/fractionable on Alpaca)
+  - *Buy skipped*: SPTX (SPTX not tradable/fractionable on Alpaca)
+  - *Buy skipped*: SPTX (SPTX not tradable/fractionable on Alpaca)
+- Price since trade updated for 3070 of 3139 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $-0.47 (-0.15%) vs SPY $+0.48 (+0.15%); closed win rate –%
+- **Performance (Insiders & executive)**: 122 positions, $12,100 / $15,000 open; P&L $+46.37 (+0.34%) vs SPY $+43.87 (+0.32%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-988.51 (-6.59%) vs SPY $-51.63 (-0.34%); closed win rate –%
+- **Performance (AI-rejected signals)**: 44 positions, $4,300 / $15,000 open; P&L $+95.04 (+2.21%) vs SPY $+102.99 (+2.40%); closed win rate –%
+- Market overview: SPY -0.31%, DIA +0.09%, QQQ -0.24%, IWM +0.19% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 4,718 in / 674 out tokens
+
+---
