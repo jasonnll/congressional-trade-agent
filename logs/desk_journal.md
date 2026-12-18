@@ -957,3 +957,15 @@ Flagged 6, argued 3, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 3,506 in / 1,209 out tokens; claude-sonnet-5-5: 3 calls, 4,791 in / 1,130 out tokens
 
 ---
+# Desk run - 2026-12-18 16:52 UTC (PAPER)
+Flagged 5, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -29%, BCH -30%, AAVE -32%, LINK -37%, AVAX -40%, ETH -43%
+- Scout checked 18 stocks and 6 coins; flagged BB 5.4x, CCL 3.6x, NKE 2.3x, SNDK 2.1x, MU 2.0x
+- **NKE** 2.3x vol, -4.1% | News: Nike's fiscal Q2 2027 revenue ($11.02B) and EPS ($0.37) both missed analyst consensus, and analysts have since adjusted price targets, which likely explains the -4.1% move on 2.3x volume. | Charts: entry 32.65, target 37.42, stop 31.55, R:R 4.35 | Skeptic: **WAIT**: Nike is a franchise brand that could recover, but the entry is poor: the Q2 miss on revenue ($11.02B) and EPS ($0.37) was tagged Bearish, and the stock fell 4.13% on 2.3x volume, which looks like selling. It trades 6.1% below its 20-day SMA ($34.75) in a downtrend, down from $41.10 at the 60-day high, and the stop at $31.55 is only 1.0 ATR ($1.10) below entry, so ordinary noise could hit it. The 4.35 reward:risk depends on a $37.42 target that is 15% away and unlikely to be reached in a downtrend. Wait for the price to stabilize above support ($31.93) and reclaim the 20-day average.
+- **MU** 2.0x vol, -8.5% | News: No headline explains the drop: Micron posted record results and a $36B buyback, so the 8.5% decline may reflect sell-the-news or the Wells Fargo downgrade the day before, but the headlines don't confirm either cause. | Charts: entry 788.47, target 866, stop 638.86, R:R 0.52 | Skeptic: **WAIT**: Reward:risk to the first target is only 0.52 against the desk minimum of 1.5 (entry 788.47, target 866.0 is +77 vs stop 638.86 at -150). The stock fell 8.53% on 2.03x volume with no confirmed cause, and it sits 10.3% above its 20-day average of 714.6 and 29% below the 60-day high of 1108.57, so this is a volatile, unsettled entry. Micron may be a strong long-term story given record results and a $36B buyback, but a better entry is needed.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 2,723 in / 1,315 out tokens; claude-sonnet-5-5: 2 calls, 3,247 in / 474 out tokens
+
+---
