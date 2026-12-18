@@ -1001,3 +1001,14 @@ Flagged 2, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-18 20:53 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -28%, BCH -30%, AAVE -33%, LINK -38%, AVAX -41%, ADA -43%
+- Scout checked 18 stocks and 6 coins; flagged BB 3.0x, CCL 2.4x
+- **BB** 3.0x vol, +9.6% | News: Most likely the Q3 fiscal 2027 earnings report released after the close on 12-17, followed by RBC raising its price target to $11 from $9 on 12-18; the BIC share-cancellation item concerns a different company and is unrelated. | Charts: entry 12.8, target 13.62, stop 10.94, R:R 0.44 | Skeptic: **WAIT**: BB is up 21.4% in 5 days and 9.59% today on 3.02x volume, trading 25% above its 20-day SMA of $10.24. Reward:risk to the first target is 0.44 (entry $12.80, target $13.62, stop $10.94), far below the desk minimum of 1.5. The news is bullish (earnings plus an RBC target raise to $11), but the RBC $11 target is below the current price, and the long-term case is unproven. Wait for a pullback toward $10.2-11 support.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,231 in / 285 out tokens; claude-sonnet-5-5: 1 calls, 1,634 in / 194 out tokens
+
+---
