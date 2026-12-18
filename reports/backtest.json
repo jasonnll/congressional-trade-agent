@@ -1,300 +1,300 @@
 {
- "generated_at": "2026-12-14T22:23:23.986166+00:00",
+ "generated_at": "2026-12-18T22:25:41.930320+00:00",
  "rules_version": "2026-12-14.1",
- "congress_buys_in_ledger": 3470,
- "tickers_priced": 762,
+ "congress_buys_in_ledger": 3519,
+ "tickers_priced": 775,
  "period": [
   "2013-04-29",
-  "2026-12-10"
+  "2026-12-17"
  ],
  "scenarios": {
   "Current rules (sized, rule-based holds)": {
-   "trades": 806,
-   "open": 28,
-   "avg_return_pct": 12.04,
-   "avg_spy_pct": 9.51,
-   "avg_excess_pct": 2.53,
-   "median_excess_pct": -0.07,
+   "trades": 811,
+   "open": 31,
+   "avg_return_pct": 12.16,
+   "avg_spy_pct": 9.61,
+   "avg_excess_pct": 2.55,
+   "median_excess_pct": 0.01,
    "win_rate_pct": 72,
    "beat_spy_pct": 50,
-   "sized_return_pct": 13.47,
-   "sized_spy_pct": 10.49,
-   "member_sale_exits": 5,
+   "sized_return_pct": 13.63,
+   "sized_spy_pct": 10.59,
+   "member_sale_exits": 7,
    "excess_ci95_pct": [
-    0.99,
-    4.0
+    1.0,
+    3.99
    ],
-   "avg_excess_ew_pct": 0.95,
-   "ew_trades": 804,
+   "avg_excess_ew_pct": 1.06,
+   "ew_trades": 809,
    "excess_ew_ci95_pct": [
-    -0.54,
-    2.55
+    -0.44,
+    2.62
    ],
-   "candidates": 849
+   "candidates": 854
   },
   "Every Congress stock buy, 90-day hold": {
-   "trades": 3307,
-   "open": 463,
-   "avg_return_pct": 5.07,
-   "avg_spy_pct": 3.81,
-   "avg_excess_pct": 1.26,
-   "median_excess_pct": 0.04,
-   "win_rate_pct": 62,
-   "beat_spy_pct": 50,
-   "sized_return_pct": 5.07,
-   "sized_spy_pct": 3.81,
-   "member_sale_exits": 33,
+   "trades": 3354,
+   "open": 507,
+   "avg_return_pct": 5.46,
+   "avg_spy_pct": 4.4,
+   "avg_excess_pct": 1.06,
+   "median_excess_pct": -0.16,
+   "win_rate_pct": 63,
+   "beat_spy_pct": 49,
+   "sized_return_pct": 5.46,
+   "sized_spy_pct": 4.4,
+   "member_sale_exits": 36,
    "excess_ci95_pct": [
-    0.69,
-    1.86
+    0.5,
+    1.64
    ],
-   "avg_excess_ew_pct": 0.97,
-   "ew_trades": 3300,
+   "avg_excess_ew_pct": 1.08,
+   "ew_trades": 3347,
    "excess_ew_ci95_pct": [
-    0.43,
-    1.55
+    0.52,
+    1.67
    ],
-   "candidates": 3466
+   "candidates": 3515
   },
   "Hold 30 days (current entry rules)": {
-   "trades": 806,
-   "open": 2,
-   "avg_return_pct": 4.41,
-   "avg_spy_pct": 4.23,
-   "avg_excess_pct": 0.18,
-   "median_excess_pct": -0.26,
+   "trades": 811,
+   "open": 7,
+   "avg_return_pct": 4.43,
+   "avg_spy_pct": 4.24,
+   "avg_excess_pct": 0.19,
+   "median_excess_pct": -0.25,
    "win_rate_pct": 66,
    "beat_spy_pct": 49,
-   "sized_return_pct": 4.41,
-   "sized_spy_pct": 4.23,
+   "sized_return_pct": 4.43,
+   "sized_spy_pct": 4.24,
    "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -0.53,
-    0.92
+    -0.54,
+    0.9
    ],
-   "avg_excess_ew_pct": 1.88,
-   "ew_trades": 804,
+   "avg_excess_ew_pct": 1.89,
+   "ew_trades": 809,
    "excess_ew_ci95_pct": [
-    1.11,
-    2.61
+    1.16,
+    2.6
    ],
-   "candidates": 849
+   "candidates": 854
   },
   "Hold 60 days (current entry rules)": {
-   "trades": 806,
-   "open": 8,
-   "avg_return_pct": 1.22,
-   "avg_spy_pct": 1.63,
+   "trades": 811,
+   "open": 11,
+   "avg_return_pct": 1.27,
+   "avg_spy_pct": 1.68,
    "avg_excess_pct": -0.41,
    "median_excess_pct": -0.73,
-   "win_rate_pct": 52,
+   "win_rate_pct": 53,
    "beat_spy_pct": 46,
-   "sized_return_pct": 1.22,
-   "sized_spy_pct": 1.63,
-   "member_sale_exits": 3,
+   "sized_return_pct": 1.27,
+   "sized_spy_pct": 1.68,
+   "member_sale_exits": 5,
    "excess_ci95_pct": [
-    -1.38,
-    0.46
+    -1.39,
+    0.5
    ],
-   "avg_excess_ew_pct": 0.07,
-   "ew_trades": 804,
+   "avg_excess_ew_pct": 0.1,
+   "ew_trades": 809,
    "excess_ew_ci95_pct": [
-    -0.88,
-    1.01
+    -0.9,
+    1.08
    ],
-   "candidates": 849
+   "candidates": 854
   },
   "Hold 90 days (current entry rules)": {
-   "trades": 806,
-   "open": 23,
-   "avg_return_pct": 6.24,
-   "avg_spy_pct": 5.45,
-   "avg_excess_pct": 0.78,
+   "trades": 811,
+   "open": 26,
+   "avg_return_pct": 6.32,
+   "avg_spy_pct": 5.55,
+   "avg_excess_pct": 0.77,
+   "median_excess_pct": -0.21,
+   "win_rate_pct": 67,
+   "beat_spy_pct": 48,
+   "sized_return_pct": 6.32,
+   "sized_spy_pct": 5.55,
+   "member_sale_exits": 6,
+   "excess_ci95_pct": [
+    -0.46,
+    1.95
+   ],
+   "avg_excess_ew_pct": 0.47,
+   "ew_trades": 809,
+   "excess_ew_ci95_pct": [
+    -0.75,
+    1.63
+   ],
+   "candidates": 854
+  },
+  "Hold 180 days (current entry rules)": {
+   "trades": 811,
+   "open": 39,
+   "avg_return_pct": 17.87,
+   "avg_spy_pct": 13.52,
+   "avg_excess_pct": 4.35,
+   "median_excess_pct": 0.0,
+   "win_rate_pct": 76,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 17.87,
+   "sized_spy_pct": 13.52,
+   "member_sale_exits": 13,
+   "excess_ci95_pct": [
+    2.42,
+    6.3
+   ],
+   "avg_excess_ew_pct": 1.5,
+   "ew_trades": 809,
+   "excess_ew_ci95_pct": [
+    -0.46,
+    3.46
+   ],
+   "candidates": 854
+  },
+  "Hold 180 days, ignore member sales": {
+   "trades": 811,
+   "open": 41,
+   "avg_return_pct": 17.93,
+   "avg_spy_pct": 13.59,
+   "avg_excess_pct": 4.34,
+   "median_excess_pct": 0.01,
+   "win_rate_pct": 77,
+   "beat_spy_pct": 50,
+   "sized_return_pct": 17.93,
+   "sized_spy_pct": 13.59,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    2.41,
+    6.3
+   ],
+   "avg_excess_ew_pct": 1.53,
+   "ew_trades": 809,
+   "excess_ew_ci95_pct": [
+    -0.44,
+    3.49
+   ],
+   "candidates": 854
+  },
+  "Leaders & committee chairs only": {
+   "trades": 23,
+   "open": 6,
+   "avg_return_pct": 17.33,
+   "avg_spy_pct": 10.18,
+   "avg_excess_pct": 7.15,
+   "median_excess_pct": 3.12,
+   "win_rate_pct": 70,
+   "beat_spy_pct": 70,
+   "sized_return_pct": 17.33,
+   "sized_spy_pct": 10.18,
+   "member_sale_exits": 0,
+   "excess_ci95_pct": [
+    0.87,
+    13.77
+   ],
+   "avg_excess_ew_pct": 3.95,
+   "ew_trades": 22,
+   "excess_ew_ci95_pct": [
+    -2.25,
+    10.54
+   ],
+   "candidates": 24
+  },
+  "Rank-and-file members only": {
+   "trades": 788,
+   "open": 21,
+   "avg_return_pct": 6.32,
+   "avg_spy_pct": 5.6,
+   "avg_excess_pct": 0.72,
    "median_excess_pct": -0.45,
    "win_rate_pct": 67,
    "beat_spy_pct": 48,
-   "sized_return_pct": 6.24,
-   "sized_spy_pct": 5.45,
-   "member_sale_exits": 4,
+   "sized_return_pct": 6.32,
+   "sized_spy_pct": 5.6,
+   "member_sale_exits": 6,
    "excess_ci95_pct": [
-    -0.48,
-    1.93
+    -0.49,
+    1.94
    ],
-   "avg_excess_ew_pct": 0.42,
-   "ew_trades": 804,
+   "avg_excess_ew_pct": 0.44,
+   "ew_trades": 787,
    "excess_ew_ci95_pct": [
-    -0.75,
-    1.57
+    -0.8,
+    1.71
    ],
-   "candidates": 849
-  },
-  "Hold 180 days (current entry rules)": {
-   "trades": 806,
-   "open": 36,
-   "avg_return_pct": 17.79,
-   "avg_spy_pct": 13.41,
-   "avg_excess_pct": 4.38,
-   "median_excess_pct": -0.38,
-   "win_rate_pct": 76,
-   "beat_spy_pct": 49,
-   "sized_return_pct": 17.79,
-   "sized_spy_pct": 13.41,
-   "member_sale_exits": 11,
-   "excess_ci95_pct": [
-    2.38,
-    6.28
-   ],
-   "avg_excess_ew_pct": 1.42,
-   "ew_trades": 804,
-   "excess_ew_ci95_pct": [
-    -0.52,
-    3.38
-   ],
-   "candidates": 849
-  },
-  "Hold 180 days, ignore member sales": {
-   "trades": 806,
-   "open": 36,
-   "avg_return_pct": 17.84,
-   "avg_spy_pct": 13.47,
-   "avg_excess_pct": 4.37,
-   "median_excess_pct": -0.3,
-   "win_rate_pct": 77,
-   "beat_spy_pct": 50,
-   "sized_return_pct": 17.84,
-   "sized_spy_pct": 13.47,
-   "member_sale_exits": 0,
-   "excess_ci95_pct": [
-    2.39,
-    6.27
-   ],
-   "avg_excess_ew_pct": 1.44,
-   "ew_trades": 804,
-   "excess_ew_ci95_pct": [
-    -0.51,
-    3.39
-   ],
-   "candidates": 849
-  },
-  "Leaders & committee chairs only": {
-   "trades": 22,
-   "open": 5,
-   "avg_return_pct": 16.52,
-   "avg_spy_pct": 9.47,
-   "avg_excess_pct": 7.05,
-   "median_excess_pct": 4.09,
-   "win_rate_pct": 68,
-   "beat_spy_pct": 64,
-   "sized_return_pct": 16.52,
-   "sized_spy_pct": 9.47,
-   "member_sale_exits": 0,
-   "excess_ci95_pct": [
-    0.08,
-    14.34
-   ],
-   "avg_excess_ew_pct": 3.14,
-   "ew_trades": 21,
-   "excess_ew_ci95_pct": [
-    -4.0,
-    10.46
-   ],
-   "candidates": 23
-  },
-  "Rank-and-file members only": {
-   "trades": 784,
-   "open": 19,
-   "avg_return_pct": 6.25,
-   "avg_spy_pct": 5.52,
-   "avg_excess_pct": 0.73,
-   "median_excess_pct": -0.55,
-   "win_rate_pct": 67,
-   "beat_spy_pct": 48,
-   "sized_return_pct": 6.25,
-   "sized_spy_pct": 5.52,
-   "member_sale_exits": 4,
-   "excess_ci95_pct": [
-    -0.46,
-    1.99
-   ],
-   "avg_excess_ew_pct": 0.4,
-   "ew_trades": 783,
-   "excess_ew_ci95_pct": [
-    -0.83,
-    1.61
-   ],
-   "candidates": 826
+   "candidates": 830
   },
   "Batch-filing buys only (what the filter removes)": {
    "trades": 84,
    "open": 33,
-   "avg_return_pct": -0.03,
-   "avg_spy_pct": 0.8,
-   "avg_excess_pct": -0.83,
-   "median_excess_pct": 0.33,
-   "win_rate_pct": 48,
-   "beat_spy_pct": 52,
-   "sized_return_pct": -0.03,
-   "sized_spy_pct": 0.8,
+   "avg_return_pct": 0.41,
+   "avg_spy_pct": 2.5,
+   "avg_excess_pct": -2.1,
+   "median_excess_pct": -1.92,
+   "win_rate_pct": 50,
+   "beat_spy_pct": 43,
+   "sized_return_pct": 0.41,
+   "sized_spy_pct": 2.5,
    "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -3.52,
-    1.77
+    -4.71,
+    0.48
    ],
-   "avg_excess_ew_pct": -1.96,
+   "avg_excess_ew_pct": -2.4,
    "ew_trades": 84,
    "excess_ew_ci95_pct": [
-    -4.43,
-    0.49
+    -4.95,
+    0.17
    ],
    "candidates": 91
   },
   "$15k-$50k disclosed": {
-   "trades": 440,
-   "open": 20,
-   "avg_return_pct": 6.49,
-   "avg_spy_pct": 5.25,
-   "avg_excess_pct": 1.24,
-   "median_excess_pct": -0.41,
+   "trades": 443,
+   "open": 22,
+   "avg_return_pct": 6.61,
+   "avg_spy_pct": 5.41,
+   "avg_excess_pct": 1.2,
+   "median_excess_pct": -0.21,
    "win_rate_pct": 69,
    "beat_spy_pct": 48,
-   "sized_return_pct": 6.49,
-   "sized_spy_pct": 5.25,
-   "member_sale_exits": 2,
+   "sized_return_pct": 6.61,
+   "sized_spy_pct": 5.41,
+   "member_sale_exits": 3,
    "excess_ci95_pct": [
-    -0.38,
-    2.93
+    -0.45,
+    2.8
    ],
-   "avg_excess_ew_pct": 0.79,
-   "ew_trades": 439,
+   "avg_excess_ew_pct": 0.84,
+   "ew_trades": 442,
    "excess_ew_ci95_pct": [
-    -0.81,
-    2.47
+    -0.74,
+    2.49
    ],
-   "candidates": 463
+   "candidates": 466
   },
   "$50k-$250k disclosed": {
-   "trades": 300,
-   "open": 3,
-   "avg_return_pct": 6.73,
-   "avg_spy_pct": 6.38,
-   "avg_excess_pct": 0.36,
-   "median_excess_pct": 0.13,
+   "trades": 302,
+   "open": 4,
+   "avg_return_pct": 6.78,
+   "avg_spy_pct": 6.39,
+   "avg_excess_pct": 0.39,
+   "median_excess_pct": 0.27,
    "win_rate_pct": 67,
    "beat_spy_pct": 50,
-   "sized_return_pct": 6.73,
-   "sized_spy_pct": 6.38,
-   "member_sale_exits": 2,
+   "sized_return_pct": 6.78,
+   "sized_spy_pct": 6.39,
+   "member_sale_exits": 3,
    "excess_ci95_pct": [
-    -1.48,
-    2.19
+    -1.46,
+    2.17
    ],
-   "avg_excess_ew_pct": 0.21,
-   "ew_trades": 299,
+   "avg_excess_ew_pct": 0.27,
+   "ew_trades": 301,
    "excess_ew_ci95_pct": [
-    -1.66,
-    2.16
+    -1.63,
+    2.11
    ],
-   "candidates": 319
+   "candidates": 321
   },
   "$250k+ disclosed": {
    "trades": 66,
@@ -302,7 +302,7 @@
    "avg_return_pct": 2.31,
    "avg_spy_pct": 2.62,
    "avg_excess_pct": -0.31,
-   "median_excess_pct": -2.45,
+   "median_excess_pct": -2.44,
    "win_rate_pct": 52,
    "beat_spy_pct": 42,
    "sized_return_pct": 2.31,
@@ -321,94 +321,94 @@
    "candidates": 67
   },
   "Filed within 15 days": {
-   "trades": 314,
-   "open": 3,
-   "avg_return_pct": 6.87,
-   "avg_spy_pct": 5.81,
-   "avg_excess_pct": 1.06,
-   "median_excess_pct": -0.56,
-   "win_rate_pct": 69,
+   "trades": 315,
+   "open": 4,
+   "avg_return_pct": 6.93,
+   "avg_spy_pct": 5.83,
+   "avg_excess_pct": 1.1,
+   "median_excess_pct": -0.54,
+   "win_rate_pct": 70,
    "beat_spy_pct": 47,
-   "sized_return_pct": 6.87,
-   "sized_spy_pct": 5.81,
+   "sized_return_pct": 6.93,
+   "sized_spy_pct": 5.83,
    "member_sale_exits": 1,
    "excess_ci95_pct": [
-    -0.5,
-    2.65
+    -0.48,
+    2.68
    ],
-   "avg_excess_ew_pct": 0.51,
-   "ew_trades": 313,
+   "avg_excess_ew_pct": 0.57,
+   "ew_trades": 314,
    "excess_ew_ci95_pct": [
-    -1.15,
-    2.14
+    -1.1,
+    2.19
    ],
-   "candidates": 332
+   "candidates": 333
   },
   "Filed 16-30 days after trade": {
-   "trades": 380,
-   "open": 12,
-   "avg_return_pct": 6.95,
-   "avg_spy_pct": 5.74,
-   "avg_excess_pct": 1.2,
-   "median_excess_pct": 0.31,
+   "trades": 383,
+   "open": 13,
+   "avg_return_pct": 7.01,
+   "avg_spy_pct": 5.84,
+   "avg_excess_pct": 1.17,
+   "median_excess_pct": 0.51,
    "win_rate_pct": 68,
    "beat_spy_pct": 52,
-   "sized_return_pct": 6.95,
-   "sized_spy_pct": 5.74,
-   "member_sale_exits": 2,
+   "sized_return_pct": 7.01,
+   "sized_spy_pct": 5.84,
+   "member_sale_exits": 4,
    "excess_ci95_pct": [
-    -0.64,
-    3.02
-   ],
-   "avg_excess_ew_pct": 1.01,
-   "ew_trades": 379,
-   "excess_ew_ci95_pct": [
-    -0.7,
+    -0.71,
     2.9
    ],
-   "candidates": 395
+   "avg_excess_ew_pct": 1.04,
+   "ew_trades": 382,
+   "excess_ew_ci95_pct": [
+    -0.69,
+    2.81
+   ],
+   "candidates": 398
   },
   "Filed 31+ days after trade": {
-   "trades": 195,
-   "open": 14,
-   "avg_return_pct": 2.76,
-   "avg_spy_pct": 4.26,
-   "avg_excess_pct": -1.5,
+   "trades": 196,
+   "open": 15,
+   "avg_return_pct": 2.92,
+   "avg_spy_pct": 4.57,
+   "avg_excess_pct": -1.64,
    "median_excess_pct": -2.48,
-   "win_rate_pct": 55,
+   "win_rate_pct": 57,
    "beat_spy_pct": 41,
-   "sized_return_pct": 2.76,
-   "sized_spy_pct": 4.26,
+   "sized_return_pct": 2.92,
+   "sized_spy_pct": 4.57,
    "member_sale_exits": 2,
    "excess_ci95_pct": [
-    -4.11,
+    -4.2,
+    1.21
+   ],
+   "avg_excess_ew_pct": -1.51,
+   "ew_trades": 195,
+   "excess_ew_ci95_pct": [
+    -4.2,
     1.33
    ],
-   "avg_excess_ew_pct": -1.53,
-   "ew_trades": 194,
-   "excess_ew_ci95_pct": [
-    -4.07,
-    1.44
-   ],
-   "candidates": 211
+   "candidates": 212
   }
  },
  "by_member": {
   "Ashley Brooke Moody": {
    "trades": 14,
    "open": 0,
-   "avg_return_pct": 21.66,
+   "avg_return_pct": 21.67,
    "avg_spy_pct": 12.69,
    "avg_excess_pct": 8.98,
    "median_excess_pct": 2.49,
    "win_rate_pct": 64,
    "beat_spy_pct": 57,
-   "sized_return_pct": 21.66,
+   "sized_return_pct": 21.67,
    "sized_spy_pct": 12.69,
    "member_sale_exits": 1,
    "excess_ci95_pct": [
-    -4.3,
-    24.0
+    -4.29,
+    24.01
    ],
    "avg_excess_ew_pct": 13.98,
    "ew_trades": 14,
@@ -422,7 +422,7 @@
    "open": 0,
    "avg_return_pct": 10.63,
    "avg_spy_pct": 9.1,
-   "avg_excess_pct": 1.52,
+   "avg_excess_pct": 1.53,
    "median_excess_pct": -1.51,
    "win_rate_pct": 69,
    "beat_spy_pct": 42,
@@ -444,23 +444,23 @@
    "trades": 66,
    "open": 2,
    "avg_return_pct": 19.12,
-   "avg_spy_pct": 13.18,
-   "avg_excess_pct": 5.94,
-   "median_excess_pct": 2.41,
+   "avg_spy_pct": 13.23,
+   "avg_excess_pct": 5.88,
+   "median_excess_pct": 2.42,
    "win_rate_pct": 86,
    "beat_spy_pct": 59,
    "sized_return_pct": 19.12,
-   "sized_spy_pct": 13.18,
+   "sized_spy_pct": 13.23,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    0.36,
+    0.29,
     11.67
    ],
-   "avg_excess_ew_pct": 3.13,
+   "avg_excess_ew_pct": 3.12,
    "ew_trades": 66,
    "excess_ew_ci95_pct": [
-    -2.31,
-    8.79
+    -2.33,
+    8.78
    ]
   },
   "John Hoeven": {
@@ -469,7 +469,7 @@
    "avg_return_pct": 26.18,
    "avg_spy_pct": 18.79,
    "avg_excess_pct": 7.39,
-   "median_excess_pct": 2.3,
+   "median_excess_pct": 2.31,
    "win_rate_pct": 85,
    "beat_spy_pct": 53,
    "sized_return_pct": 26.18,
@@ -477,7 +477,7 @@
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     2.68,
-    12.58
+    12.59
    ],
    "avg_excess_ew_pct": 2.8,
    "ew_trades": 109,
@@ -513,17 +513,17 @@
    "trades": 28,
    "open": 0,
    "avg_return_pct": 19.92,
-   "avg_spy_pct": 17.25,
+   "avg_spy_pct": 17.24,
    "avg_excess_pct": 2.67,
    "median_excess_pct": 1.37,
    "win_rate_pct": 89,
    "beat_spy_pct": 54,
    "sized_return_pct": 19.92,
-   "sized_spy_pct": 17.25,
+   "sized_spy_pct": 17.24,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     -3.73,
-    9.06
+    9.07
    ],
    "avg_excess_ew_pct": -1.48,
    "ew_trades": 28,
@@ -627,24 +627,24 @@
   "Nancy Pelosi": {
    "trades": 52,
    "open": 3,
-   "avg_return_pct": 11.15,
-   "avg_spy_pct": 5.18,
-   "avg_excess_pct": 5.97,
-   "median_excess_pct": 2.24,
+   "avg_return_pct": 11.95,
+   "avg_spy_pct": 5.43,
+   "avg_excess_pct": 6.52,
+   "median_excess_pct": 2.41,
    "win_rate_pct": 63,
-   "beat_spy_pct": 56,
-   "sized_return_pct": 11.15,
-   "sized_spy_pct": 5.18,
+   "beat_spy_pct": 60,
+   "sized_return_pct": 11.95,
+   "sized_spy_pct": 5.43,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -2.17,
-    16.03
+    -1.34,
+    16.38
    ],
-   "avg_excess_ew_pct": 5.87,
+   "avg_excess_ew_pct": 6.54,
    "ew_trades": 52,
    "excess_ew_ci95_pct": [
-    -2.91,
-    16.42
+    -2.04,
+    17.14
    ]
   },
   "Richard Blumenthal": {
@@ -652,7 +652,7 @@
    "open": 0,
    "avg_return_pct": 10.06,
    "avg_spy_pct": -0.37,
-   "avg_excess_pct": 10.42,
+   "avg_excess_pct": 10.43,
    "median_excess_pct": 13.53,
    "win_rate_pct": 60,
    "beat_spy_pct": 60,
@@ -674,13 +674,13 @@
    "trades": 137,
    "open": 0,
    "avg_return_pct": 13.97,
-   "avg_spy_pct": 9.28,
+   "avg_spy_pct": 9.27,
    "avg_excess_pct": 4.69,
    "median_excess_pct": 1.77,
    "win_rate_pct": 85,
    "beat_spy_pct": 55,
    "sized_return_pct": 13.97,
-   "sized_spy_pct": 9.28,
+   "sized_spy_pct": 9.27,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     2.39,
@@ -696,24 +696,24 @@
   "Sheldon Whitehouse": {
    "trades": 14,
    "open": 1,
-   "avg_return_pct": 21.19,
-   "avg_spy_pct": 14.14,
-   "avg_excess_pct": 7.05,
+   "avg_return_pct": 22.09,
+   "avg_spy_pct": 14.45,
+   "avg_excess_pct": 7.64,
    "median_excess_pct": 3.64,
    "win_rate_pct": 71,
    "beat_spy_pct": 57,
-   "sized_return_pct": 21.19,
-   "sized_spy_pct": 14.14,
+   "sized_return_pct": 22.09,
+   "sized_spy_pct": 14.45,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -2.14,
-    16.71
+    -1.18,
+    17.29
    ],
-   "avg_excess_ew_pct": 4.41,
+   "avg_excess_ew_pct": 5.21,
    "ew_trades": 13,
    "excess_ew_ci95_pct": [
-    -5.31,
-    14.77
+    -4.12,
+    15.12
    ]
   },
   "Susan Margaret Collins": {
@@ -767,18 +767,18 @@
   "ashley-brooke-moody": {
    "trades": 14,
    "open": 0,
-   "avg_return_pct": 21.66,
+   "avg_return_pct": 21.67,
    "avg_spy_pct": 12.69,
    "avg_excess_pct": 8.98,
    "median_excess_pct": 2.49,
    "win_rate_pct": 64,
    "beat_spy_pct": 57,
-   "sized_return_pct": 21.66,
+   "sized_return_pct": 21.67,
    "sized_spy_pct": 12.69,
    "member_sale_exits": 1,
    "excess_ci95_pct": [
-    -4.3,
-    24.0
+    -4.29,
+    24.01
    ],
    "avg_excess_ew_pct": 13.98,
    "ew_trades": 14,
@@ -793,7 +793,7 @@
    "open": 0,
    "avg_return_pct": 10.63,
    "avg_spy_pct": 9.1,
-   "avg_excess_pct": 1.52,
+   "avg_excess_pct": 1.53,
    "median_excess_pct": -1.51,
    "win_rate_pct": 69,
    "beat_spy_pct": 42,
@@ -816,23 +816,23 @@
    "trades": 66,
    "open": 2,
    "avg_return_pct": 19.12,
-   "avg_spy_pct": 13.18,
-   "avg_excess_pct": 5.94,
-   "median_excess_pct": 2.41,
+   "avg_spy_pct": 13.23,
+   "avg_excess_pct": 5.88,
+   "median_excess_pct": 2.42,
    "win_rate_pct": 86,
    "beat_spy_pct": 59,
    "sized_return_pct": 19.12,
-   "sized_spy_pct": 13.18,
+   "sized_spy_pct": 13.23,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    0.36,
+    0.29,
     11.67
    ],
-   "avg_excess_ew_pct": 3.13,
+   "avg_excess_ew_pct": 3.12,
    "ew_trades": 66,
    "excess_ew_ci95_pct": [
-    -2.31,
-    8.79
+    -2.33,
+    8.78
    ],
    "name": "James Mountain Inhofe"
   },
@@ -842,7 +842,7 @@
    "avg_return_pct": 26.18,
    "avg_spy_pct": 18.79,
    "avg_excess_pct": 7.39,
-   "median_excess_pct": 2.3,
+   "median_excess_pct": 2.31,
    "win_rate_pct": 85,
    "beat_spy_pct": 53,
    "sized_return_pct": 26.18,
@@ -850,7 +850,7 @@
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     2.68,
-    12.58
+    12.59
    ],
    "avg_excess_ew_pct": 2.8,
    "ew_trades": 109,
@@ -888,17 +888,17 @@
    "trades": 28,
    "open": 0,
    "avg_return_pct": 19.92,
-   "avg_spy_pct": 17.25,
+   "avg_spy_pct": 17.24,
    "avg_excess_pct": 2.67,
    "median_excess_pct": 1.37,
    "win_rate_pct": 89,
    "beat_spy_pct": 54,
    "sized_return_pct": 19.92,
-   "sized_spy_pct": 17.25,
+   "sized_spy_pct": 17.24,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     -3.73,
-    9.06
+    9.07
    ],
    "avg_excess_ew_pct": -1.48,
    "ew_trades": 28,
@@ -983,24 +983,24 @@
   "nancy-pelosi": {
    "trades": 52,
    "open": 3,
-   "avg_return_pct": 11.15,
-   "avg_spy_pct": 5.18,
-   "avg_excess_pct": 5.97,
-   "median_excess_pct": 2.24,
+   "avg_return_pct": 11.95,
+   "avg_spy_pct": 5.43,
+   "avg_excess_pct": 6.52,
+   "median_excess_pct": 2.41,
    "win_rate_pct": 63,
-   "beat_spy_pct": 56,
-   "sized_return_pct": 11.15,
-   "sized_spy_pct": 5.18,
+   "beat_spy_pct": 60,
+   "sized_return_pct": 11.95,
+   "sized_spy_pct": 5.43,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -2.17,
-    16.03
+    -1.34,
+    16.38
    ],
-   "avg_excess_ew_pct": 5.87,
+   "avg_excess_ew_pct": 6.54,
    "ew_trades": 52,
    "excess_ew_ci95_pct": [
-    -2.91,
-    16.42
+    -2.04,
+    17.14
    ],
    "name": "Nancy Pelosi"
   },
@@ -1009,7 +1009,7 @@
    "open": 0,
    "avg_return_pct": 10.06,
    "avg_spy_pct": -0.37,
-   "avg_excess_pct": 10.42,
+   "avg_excess_pct": 10.43,
    "median_excess_pct": 13.53,
    "win_rate_pct": 60,
    "beat_spy_pct": 60,
@@ -1032,13 +1032,13 @@
    "trades": 137,
    "open": 0,
    "avg_return_pct": 13.97,
-   "avg_spy_pct": 9.28,
+   "avg_spy_pct": 9.27,
    "avg_excess_pct": 4.69,
    "median_excess_pct": 1.77,
    "win_rate_pct": 85,
    "beat_spy_pct": 55,
    "sized_return_pct": 13.97,
-   "sized_spy_pct": 9.28,
+   "sized_spy_pct": 9.27,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     2.39,
@@ -1055,24 +1055,24 @@
   "sheldon-whitehouse": {
    "trades": 14,
    "open": 1,
-   "avg_return_pct": 21.19,
-   "avg_spy_pct": 14.14,
-   "avg_excess_pct": 7.05,
+   "avg_return_pct": 22.09,
+   "avg_spy_pct": 14.45,
+   "avg_excess_pct": 7.64,
    "median_excess_pct": 3.64,
    "win_rate_pct": 71,
    "beat_spy_pct": 57,
-   "sized_return_pct": 21.19,
-   "sized_spy_pct": 14.14,
+   "sized_return_pct": 22.09,
+   "sized_spy_pct": 14.45,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -2.14,
-    16.71
+    -1.18,
+    17.29
    ],
-   "avg_excess_ew_pct": 4.41,
+   "avg_excess_ew_pct": 5.21,
    "ew_trades": 13,
    "excess_ew_ci95_pct": [
-    -5.31,
-    14.77
+    -4.12,
+    15.12
    ],
    "name": "Sheldon Whitehouse"
   },
@@ -1132,14 +1132,14 @@
    "avg_return_pct": 20.09,
    "avg_spy_pct": 14.05,
    "avg_excess_pct": 6.04,
-   "median_excess_pct": 0.99,
+   "median_excess_pct": 1.0,
    "win_rate_pct": 78,
    "beat_spy_pct": 53,
    "sized_return_pct": 20.09,
    "sized_spy_pct": 14.05,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -0.28,
+    -0.27,
     14.0
    ],
    "avg_excess_ew_pct": 3.35,
@@ -1168,7 +1168,7 @@
    "avg_excess_ew_pct": -0.7,
    "ew_trades": 27,
    "excess_ew_ci95_pct": [
-    -8.29,
+    -8.3,
     6.29
    ]
   },
@@ -1176,22 +1176,22 @@
    "trades": 34,
    "open": 1,
    "avg_return_pct": 19.42,
-   "avg_spy_pct": 16.19,
-   "avg_excess_pct": 3.23,
+   "avg_spy_pct": 16.24,
+   "avg_excess_pct": 3.18,
    "median_excess_pct": -0.98,
    "win_rate_pct": 88,
    "beat_spy_pct": 47,
    "sized_return_pct": 19.42,
-   "sized_spy_pct": 16.19,
+   "sized_spy_pct": 16.24,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     -5.36,
     12.29
    ],
-   "avg_excess_ew_pct": -0.61,
+   "avg_excess_ew_pct": -0.62,
    "ew_trades": 34,
    "excess_ew_ci95_pct": [
-    -9.09,
+    -9.12,
     8.55
    ]
   },
@@ -1199,39 +1199,39 @@
    "trades": 67,
    "open": 1,
    "avg_return_pct": 22.63,
-   "avg_spy_pct": 14.95,
-   "avg_excess_pct": 7.68,
-   "median_excess_pct": 0.96,
+   "avg_spy_pct": 14.97,
+   "avg_excess_pct": 7.65,
+   "median_excess_pct": 0.97,
    "win_rate_pct": 84,
    "beat_spy_pct": 54,
    "sized_return_pct": 22.63,
-   "sized_spy_pct": 14.95,
+   "sized_spy_pct": 14.97,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    1.97,
+    1.96,
     14.35
    ],
    "avg_excess_ew_pct": 4.52,
    "ew_trades": 66,
    "excess_ew_ci95_pct": [
-    -1.61,
-    11.41
+    -1.62,
+    11.4
    ]
   },
   "2018": {
    "trades": 57,
    "open": 0,
    "avg_return_pct": 17.7,
-   "avg_spy_pct": 13.91,
-   "avg_excess_pct": 3.79,
+   "avg_spy_pct": 13.9,
+   "avg_excess_pct": 3.8,
    "median_excess_pct": 0.71,
    "win_rate_pct": 84,
    "beat_spy_pct": 54,
    "sized_return_pct": 17.7,
-   "sized_spy_pct": 13.91,
+   "sized_spy_pct": 13.9,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
-    -0.33,
+    -0.32,
     7.95
    ],
    "avg_excess_ew_pct": 1.16,
@@ -1246,7 +1246,7 @@
    "open": 0,
    "avg_return_pct": 24.95,
    "avg_spy_pct": 15.18,
-   "avg_excess_pct": 9.76,
+   "avg_excess_pct": 9.77,
    "median_excess_pct": 1.16,
    "win_rate_pct": 83,
    "beat_spy_pct": 50,
@@ -1255,7 +1255,7 @@
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     2.1,
-    18.49
+    18.5
    ],
    "avg_excess_ew_pct": 6.73,
    "ew_trades": 35,
@@ -1314,13 +1314,13 @@
    "trades": 42,
    "open": 0,
    "avg_return_pct": -0.29,
-   "avg_spy_pct": -0.41,
+   "avg_spy_pct": -0.42,
    "avg_excess_pct": 0.13,
    "median_excess_pct": 0.74,
    "win_rate_pct": 48,
    "beat_spy_pct": 52,
    "sized_return_pct": -0.29,
-   "sized_spy_pct": -0.41,
+   "sized_spy_pct": -0.42,
    "member_sale_exits": 0,
    "excess_ci95_pct": [
     -4.45,
@@ -1338,7 +1338,7 @@
    "open": 0,
    "avg_return_pct": 30.21,
    "avg_spy_pct": 12.67,
-   "avg_excess_pct": 17.53,
+   "avg_excess_pct": 17.54,
    "median_excess_pct": -0.95,
    "win_rate_pct": 75,
    "beat_spy_pct": 50,
@@ -1361,7 +1361,7 @@
    "open": 0,
    "avg_return_pct": 6.95,
    "avg_spy_pct": 7.6,
-   "avg_excess_pct": -0.64,
+   "avg_excess_pct": -0.65,
    "median_excess_pct": -0.23,
    "win_rate_pct": 62,
    "beat_spy_pct": 46,
@@ -1403,57 +1403,57 @@
    ]
   },
   "2026": {
-   "trades": 111,
-   "open": 26,
-   "avg_return_pct": 5.22,
-   "avg_spy_pct": 4.14,
-   "avg_excess_pct": 1.08,
-   "median_excess_pct": -2.69,
-   "win_rate_pct": 59,
-   "beat_spy_pct": 45,
-   "sized_return_pct": 5.22,
-   "sized_spy_pct": 4.14,
-   "member_sale_exits": 1,
+   "trades": 116,
+   "open": 29,
+   "avg_return_pct": 6.32,
+   "avg_spy_pct": 5.0,
+   "avg_excess_pct": 1.32,
+   "median_excess_pct": -0.45,
+   "win_rate_pct": 60,
+   "beat_spy_pct": 49,
+   "sized_return_pct": 6.32,
+   "sized_spy_pct": 5.0,
+   "member_sale_exits": 3,
    "excess_ci95_pct": [
-    -2.7,
-    4.92
+    -2.18,
+    4.9
    ],
-   "avg_excess_ew_pct": 1.03,
-   "ew_trades": 111,
+   "avg_excess_ew_pct": 1.76,
+   "ew_trades": 116,
    "excess_ew_ci95_pct": [
-    -2.78,
-    4.85
+    -1.75,
+    5.4
    ]
   }
  },
  "scorecard": {
   "stake_per_buy": 100.0,
-  "last_close": "2026-12-14",
+  "last_close": "2026-12-18",
   "all": {
-   "trades": 806,
-   "open": 28,
-   "avg_return_pct": 12.04,
-   "avg_spy_pct": 9.51,
-   "avg_excess_pct": 2.53,
-   "median_excess_pct": -0.07,
+   "trades": 811,
+   "open": 31,
+   "avg_return_pct": 12.16,
+   "avg_spy_pct": 9.61,
+   "avg_excess_pct": 2.55,
+   "median_excess_pct": 0.01,
    "win_rate_pct": 72,
    "beat_spy_pct": 50,
-   "sized_return_pct": 12.04,
-   "sized_spy_pct": 9.51,
-   "member_sale_exits": 5,
+   "sized_return_pct": 12.16,
+   "sized_spy_pct": 9.61,
+   "member_sale_exits": 7,
    "excess_ci95_pct": [
-    0.99,
-    4.0
+    1.0,
+    3.99
    ],
-   "avg_excess_ew_pct": 0.95,
-   "ew_trades": 804,
+   "avg_excess_ew_pct": 1.06,
+   "ew_trades": 809,
    "excess_ew_ci95_pct": [
-    -0.54,
-    2.55
+    -0.44,
+    2.62
    ],
-   "recent_trades": 114,
-   "recent_avg_excess_pct": 0.73,
-   "recent_beat_spy_pct": 45,
+   "recent_trades": 119,
+   "recent_avg_excess_pct": 0.95,
+   "recent_beat_spy_pct": 49,
    "curve": [
     {
      "date": "2018-12-31",
@@ -1592,547 +1592,547 @@
      "date": "2020-07-31",
      "buys": 416,
      "invested": 41600.0,
-     "pnl": 80.12,
-     "spy_pnl": 399.39
+     "pnl": 80.09,
+     "spy_pnl": 399.35
     },
     {
      "date": "2020-08-31",
      "buys": 448,
      "invested": 44800.0,
-     "pnl": 3406.44,
-     "spy_pnl": 3324.06
+     "pnl": 3406.46,
+     "spy_pnl": 3322.31
     },
     {
      "date": "2020-09-30",
      "buys": 464,
      "invested": 46400.0,
-     "pnl": 1785.99,
-     "spy_pnl": 1548.93
+     "pnl": 1785.97,
+     "spy_pnl": 1548.84
     },
     {
      "date": "2020-10-31",
      "buys": 466,
      "invested": 46600.0,
-     "pnl": 1981.34,
-     "spy_pnl": 1459.01
+     "pnl": 1981.36,
+     "spy_pnl": 1458.04
     },
     {
      "date": "2020-11-30",
      "buys": 466,
      "invested": 46600.0,
-     "pnl": 6083.38,
-     "spy_pnl": 4373.57
+     "pnl": 6083.43,
+     "spy_pnl": 4373.1
     },
     {
      "date": "2020-12-31",
      "buys": 479,
      "invested": 47900.0,
-     "pnl": 7388.42,
-     "spy_pnl": 5372.96
+     "pnl": 7388.4,
+     "spy_pnl": 5371.61
     },
     {
      "date": "2021-01-31",
      "buys": 480,
      "invested": 48000.0,
-     "pnl": 8317.07,
-     "spy_pnl": 5929.51
+     "pnl": 8317.04,
+     "spy_pnl": 5928.03
     },
     {
      "date": "2021-02-28",
      "buys": 482,
      "invested": 48200.0,
-     "pnl": 8331.73,
-     "spy_pnl": 6024.08
+     "pnl": 8331.68,
+     "spy_pnl": 6022.61
     },
     {
      "date": "2021-03-31",
      "buys": 485,
      "invested": 48500.0,
-     "pnl": 8363.73,
-     "spy_pnl": 6117.17
+     "pnl": 8363.69,
+     "spy_pnl": 6115.7
     },
     {
      "date": "2021-04-30",
      "buys": 489,
      "invested": 48900.0,
-     "pnl": 8430.95,
-     "spy_pnl": 6166.3
+     "pnl": 8430.92,
+     "spy_pnl": 6164.81
     },
     {
      "date": "2021-05-31",
      "buys": 489,
      "invested": 48900.0,
-     "pnl": 8477.87,
-     "spy_pnl": 6172.46
+     "pnl": 8477.83,
+     "spy_pnl": 6170.97
     },
     {
      "date": "2021-06-30",
      "buys": 491,
      "invested": 49100.0,
-     "pnl": 8549.78,
-     "spy_pnl": 6199.57
+     "pnl": 8549.75,
+     "spy_pnl": 6198.1
     },
     {
      "date": "2021-07-31",
      "buys": 492,
      "invested": 49200.0,
-     "pnl": 8566.33,
-     "spy_pnl": 6227.24
+     "pnl": 8566.3,
+     "spy_pnl": 6225.74
     },
     {
      "date": "2021-08-31",
      "buys": 496,
      "invested": 49600.0,
-     "pnl": 8612.3,
-     "spy_pnl": 6257.51
+     "pnl": 8612.26,
+     "spy_pnl": 6256.01
     },
     {
      "date": "2021-09-30",
      "buys": 496,
      "invested": 49600.0,
-     "pnl": 8562.53,
-     "spy_pnl": 6226.14
+     "pnl": 8562.49,
+     "spy_pnl": 6224.64
     },
     {
      "date": "2021-10-31",
      "buys": 497,
      "invested": 49700.0,
-     "pnl": 8599.28,
-     "spy_pnl": 6263.62
+     "pnl": 8599.24,
+     "spy_pnl": 6262.13
     },
     {
      "date": "2021-11-30",
      "buys": 497,
      "invested": 49700.0,
-     "pnl": 8589.03,
-     "spy_pnl": 6266.18
+     "pnl": 8588.99,
+     "spy_pnl": 6264.69
     },
     {
      "date": "2021-12-31",
      "buys": 499,
      "invested": 49900.0,
-     "pnl": 8579.15,
-     "spy_pnl": 6285.67
+     "pnl": 8579.12,
+     "spy_pnl": 6284.19
     },
     {
      "date": "2022-01-31",
      "buys": 499,
      "invested": 49900.0,
-     "pnl": 8527.27,
-     "spy_pnl": 6260.23
+     "pnl": 8527.23,
+     "spy_pnl": 6258.74
     },
     {
      "date": "2022-02-28",
      "buys": 503,
      "invested": 50300.0,
-     "pnl": 8511.23,
-     "spy_pnl": 6250.51
+     "pnl": 8511.2,
+     "spy_pnl": 6249.02
     },
     {
      "date": "2022-03-31",
      "buys": 519,
      "invested": 51900.0,
-     "pnl": 8639.1,
-     "spy_pnl": 6346.4
+     "pnl": 8639.06,
+     "spy_pnl": 6344.91
     },
     {
      "date": "2022-04-30",
      "buys": 519,
      "invested": 51900.0,
-     "pnl": 8319.2,
-     "spy_pnl": 6160.66
+     "pnl": 8319.17,
+     "spy_pnl": 6159.17
     },
     {
      "date": "2022-05-31",
      "buys": 519,
      "invested": 51900.0,
-     "pnl": 8265.98,
-     "spy_pnl": 6146.22
+     "pnl": 8265.94,
+     "spy_pnl": 6144.74
     },
     {
      "date": "2022-06-30",
      "buys": 526,
      "invested": 52600.0,
-     "pnl": 8133.23,
-     "spy_pnl": 6024.32
+     "pnl": 8133.21,
+     "spy_pnl": 6022.82
     },
     {
      "date": "2022-07-31",
      "buys": 529,
      "invested": 52900.0,
-     "pnl": 8383.83,
-     "spy_pnl": 6237.69
+     "pnl": 8383.8,
+     "spy_pnl": 6236.17
     },
     {
      "date": "2022-08-31",
      "buys": 530,
      "invested": 53000.0,
-     "pnl": 8290.02,
-     "spy_pnl": 6134.46
+     "pnl": 8289.98,
+     "spy_pnl": 6132.93
     },
     {
      "date": "2022-09-30",
      "buys": 530,
      "invested": 53000.0,
-     "pnl": 8210.71,
-     "spy_pnl": 6082.38
+     "pnl": 8210.67,
+     "spy_pnl": 6080.87
     },
     {
      "date": "2022-10-31",
      "buys": 536,
      "invested": 53600.0,
-     "pnl": 8284.45,
-     "spy_pnl": 6136.51
+     "pnl": 8284.41,
+     "spy_pnl": 6134.99
     },
     {
      "date": "2022-11-30",
      "buys": 538,
      "invested": 53800.0,
-     "pnl": 8421.15,
-     "spy_pnl": 6195.41
+     "pnl": 8421.12,
+     "spy_pnl": 6193.88
     },
     {
      "date": "2022-12-31",
      "buys": 541,
      "invested": 54100.0,
-     "pnl": 8363.38,
-     "spy_pnl": 6131.86
+     "pnl": 8363.34,
+     "spy_pnl": 6130.33
     },
     {
      "date": "2023-01-31",
      "buys": 541,
      "invested": 54100.0,
-     "pnl": 8489.14,
-     "spy_pnl": 6191.51
+     "pnl": 8489.1,
+     "spy_pnl": 6189.99
     },
     {
      "date": "2023-02-28",
      "buys": 541,
      "invested": 54100.0,
-     "pnl": 8455.37,
-     "spy_pnl": 6170.23
+     "pnl": 8455.33,
+     "spy_pnl": 6168.71
     },
     {
      "date": "2023-03-31",
      "buys": 541,
      "invested": 54100.0,
-     "pnl": 8454.65,
-     "spy_pnl": 6197.52
+     "pnl": 8454.61,
+     "spy_pnl": 6195.99
     },
     {
      "date": "2023-04-30",
      "buys": 544,
      "invested": 54400.0,
-     "pnl": 8473.3,
-     "spy_pnl": 6209.93
+     "pnl": 8473.26,
+     "spy_pnl": 6208.4
     },
     {
      "date": "2023-05-31",
      "buys": 544,
      "invested": 54400.0,
-     "pnl": 8449.45,
-     "spy_pnl": 6213.94
+     "pnl": 8449.42,
+     "spy_pnl": 6212.42
     },
     {
      "date": "2023-06-30",
      "buys": 546,
      "invested": 54600.0,
-     "pnl": 8490.46,
-     "spy_pnl": 6254.94
+     "pnl": 8490.42,
+     "spy_pnl": 6253.43
     },
     {
      "date": "2023-07-31",
      "buys": 546,
      "invested": 54600.0,
-     "pnl": 8491.33,
-     "spy_pnl": 6268.62
+     "pnl": 8491.29,
+     "spy_pnl": 6267.11
     },
     {
      "date": "2023-08-31",
      "buys": 546,
      "invested": 54600.0,
-     "pnl": 8474.29,
-     "spy_pnl": 6261.4
+     "pnl": 8474.25,
+     "spy_pnl": 6259.88
     },
     {
      "date": "2023-09-30",
      "buys": 546,
      "invested": 54600.0,
-     "pnl": 8442.62,
-     "spy_pnl": 6241.08
+     "pnl": 8442.58,
+     "spy_pnl": 6239.57
     },
     {
      "date": "2023-10-31",
      "buys": 548,
      "invested": 54800.0,
-     "pnl": 8449.37,
-     "spy_pnl": 6230.91
+     "pnl": 8449.33,
+     "spy_pnl": 6229.4
     },
     {
      "date": "2023-11-30",
      "buys": 551,
      "invested": 55100.0,
-     "pnl": 8540.22,
-     "spy_pnl": 6267.37
+     "pnl": 8540.18,
+     "spy_pnl": 6265.85
     },
     {
      "date": "2023-12-31",
      "buys": 553,
      "invested": 55300.0,
-     "pnl": 8553.94,
-     "spy_pnl": 6298.85
+     "pnl": 8553.9,
+     "spy_pnl": 6297.33
     },
     {
      "date": "2024-01-31",
      "buys": 561,
      "invested": 56100.0,
-     "pnl": 8576.23,
-     "spy_pnl": 6320.63
+     "pnl": 8576.19,
+     "spy_pnl": 6319.12
     },
     {
      "date": "2024-02-29",
      "buys": 561,
      "invested": 56100.0,
-     "pnl": 8662.61,
-     "spy_pnl": 6401.9
+     "pnl": 8662.57,
+     "spy_pnl": 6400.39
     },
     {
      "date": "2024-03-31",
      "buys": 567,
      "invested": 56700.0,
-     "pnl": 8795.21,
-     "spy_pnl": 6469.0
+     "pnl": 8795.17,
+     "spy_pnl": 6467.5
     },
     {
      "date": "2024-04-30",
      "buys": 568,
      "invested": 56800.0,
-     "pnl": 8799.99,
-     "spy_pnl": 6395.12
+     "pnl": 8799.95,
+     "spy_pnl": 6393.62
     },
     {
      "date": "2024-05-31",
      "buys": 568,
      "invested": 56800.0,
-     "pnl": 9037.65,
-     "spy_pnl": 6474.24
+     "pnl": 9037.62,
+     "spy_pnl": 6472.72
     },
     {
      "date": "2024-06-30",
      "buys": 574,
      "invested": 57400.0,
-     "pnl": 9067.97,
-     "spy_pnl": 6522.51
+     "pnl": 9067.93,
+     "spy_pnl": 6520.99
     },
     {
      "date": "2024-07-31",
      "buys": 580,
      "invested": 58000.0,
-     "pnl": 9073.75,
-     "spy_pnl": 6543.81
+     "pnl": 9073.71,
+     "spy_pnl": 6542.27
     },
     {
      "date": "2024-08-31",
      "buys": 581,
      "invested": 58100.0,
-     "pnl": 9020.39,
-     "spy_pnl": 6589.49
+     "pnl": 9020.35,
+     "spy_pnl": 6587.96
     },
     {
      "date": "2024-09-30",
      "buys": 585,
      "invested": 58500.0,
-     "pnl": 9042.08,
-     "spy_pnl": 6620.52
+     "pnl": 9042.04,
+     "spy_pnl": 6619.02
     },
     {
      "date": "2024-10-31",
      "buys": 585,
      "invested": 58500.0,
-     "pnl": 9045.74,
-     "spy_pnl": 6604.56
+     "pnl": 9045.7,
+     "spy_pnl": 6603.07
     },
     {
      "date": "2024-11-30",
      "buys": 587,
      "invested": 58700.0,
-     "pnl": 9141.19,
-     "spy_pnl": 6706.75
+     "pnl": 9141.15,
+     "spy_pnl": 6705.25
     },
     {
      "date": "2024-12-31",
      "buys": 591,
      "invested": 59100.0,
-     "pnl": 9126.31,
-     "spy_pnl": 6672.74
+     "pnl": 9126.26,
+     "spy_pnl": 6671.23
     },
     {
      "date": "2025-01-31",
      "buys": 604,
      "invested": 60400.0,
-     "pnl": 9106.99,
-     "spy_pnl": 6704.22
+     "pnl": 9106.95,
+     "spy_pnl": 6702.72
     },
     {
      "date": "2025-02-28",
      "buys": 618,
      "invested": 61800.0,
-     "pnl": 9025.91,
-     "spy_pnl": 6682.33
+     "pnl": 9025.84,
+     "spy_pnl": 6680.76
     },
     {
      "date": "2025-03-31",
      "buys": 620,
      "invested": 62000.0,
-     "pnl": 8793.74,
-     "spy_pnl": 6487.91
+     "pnl": 8793.69,
+     "spy_pnl": 6486.36
     },
     {
      "date": "2025-04-30",
      "buys": 624,
      "invested": 62400.0,
-     "pnl": 8903.44,
-     "spy_pnl": 6485.76
+     "pnl": 8903.38,
+     "spy_pnl": 6484.24
     },
     {
      "date": "2025-05-31",
      "buys": 632,
      "invested": 63200.0,
-     "pnl": 9086.81,
-     "spy_pnl": 6653.96
+     "pnl": 9086.74,
+     "spy_pnl": 6652.4
     },
     {
      "date": "2025-06-30",
      "buys": 646,
      "invested": 64600.0,
-     "pnl": 9380.33,
-     "spy_pnl": 6822.65
+     "pnl": 9380.29,
+     "spy_pnl": 6821.13
     },
     {
      "date": "2025-07-31",
      "buys": 648,
      "invested": 64800.0,
-     "pnl": 9331.21,
-     "spy_pnl": 6911.67
+     "pnl": 9331.17,
+     "spy_pnl": 6910.12
     },
     {
      "date": "2025-08-31",
      "buys": 650,
      "invested": 65000.0,
      "pnl": 9237.27,
-     "spy_pnl": 6986.95
+     "spy_pnl": 6985.41
     },
     {
      "date": "2025-09-30",
      "buys": 652,
      "invested": 65200.0,
      "pnl": 9315.04,
-     "spy_pnl": 7067.79
+     "spy_pnl": 7066.26
     },
     {
      "date": "2025-10-31",
      "buys": 677,
      "invested": 67700.0,
-     "pnl": 9310.83,
-     "spy_pnl": 7173.07
+     "pnl": 9310.82,
+     "spy_pnl": 7171.56
     },
     {
      "date": "2025-11-30",
      "buys": 683,
      "invested": 68300.0,
      "pnl": 9268.35,
-     "spy_pnl": 7172.51
+     "spy_pnl": 7171.02
     },
     {
      "date": "2025-12-31",
      "buys": 692,
      "invested": 69200.0,
      "pnl": 9226.84,
-     "spy_pnl": 7169.67
+     "spy_pnl": 7168.18
     },
     {
      "date": "2026-01-31",
      "buys": 709,
      "invested": 70900.0,
-     "pnl": 9240.93,
-     "spy_pnl": 7237.05
+     "pnl": 9240.87,
+     "spy_pnl": 7235.49
     },
     {
      "date": "2026-02-28",
      "buys": 730,
      "invested": 73000.0,
-     "pnl": 9209.82,
-     "spy_pnl": 7219.57
+     "pnl": 9209.79,
+     "spy_pnl": 7218.03
     },
     {
      "date": "2026-03-31",
      "buys": 740,
      "invested": 74000.0,
-     "pnl": 8817.42,
-     "spy_pnl": 6923.29
+     "pnl": 8817.37,
+     "spy_pnl": 6921.76
     },
     {
      "date": "2026-04-30",
      "buys": 754,
      "invested": 75400.0,
-     "pnl": 9462.26,
-     "spy_pnl": 7514.72
+     "pnl": 9462.25,
+     "spy_pnl": 7513.19
     },
     {
      "date": "2026-05-31",
      "buys": 772,
      "invested": 77200.0,
-     "pnl": 9561.39,
-     "spy_pnl": 7859.29
+     "pnl": 9561.38,
+     "spy_pnl": 7857.7
     },
     {
      "date": "2026-06-30",
      "buys": 772,
      "invested": 77200.0,
-     "pnl": 9747.3,
-     "spy_pnl": 7796.29
+     "pnl": 9747.28,
+     "spy_pnl": 7794.75
     },
     {
      "date": "2026-07-31",
      "buys": 780,
      "invested": 78000.0,
-     "pnl": 9844.11,
-     "spy_pnl": 7791.68
+     "pnl": 9844.09,
+     "spy_pnl": 7790.14
     },
     {
      "date": "2026-08-31",
      "buys": 784,
      "invested": 78400.0,
-     "pnl": 9926.27,
-     "spy_pnl": 7906.88
+     "pnl": 9926.26,
+     "spy_pnl": 7905.34
     },
     {
      "date": "2026-09-30",
      "buys": 785,
      "invested": 78500.0,
-     "pnl": 9923.28,
-     "spy_pnl": 7900.27
+     "pnl": 9923.27,
+     "spy_pnl": 7898.71
     },
     {
      "date": "2026-10-31",
      "buys": 801,
      "invested": 80100.0,
-     "pnl": 9871.59,
-     "spy_pnl": 7870.83
+     "pnl": 9871.58,
+     "spy_pnl": 7869.26
     },
     {
      "date": "2026-11-30",
      "buys": 804,
      "invested": 80400.0,
      "pnl": 9814.41,
-     "spy_pnl": 7787.52
+     "spy_pnl": 7785.96
     },
     {
-     "date": "2026-12-14",
-     "buys": 806,
-     "invested": 80600.0,
-     "pnl": 9705.73,
-     "spy_pnl": 7668.77
+     "date": "2026-12-18",
+     "buys": 811,
+     "invested": 81100.0,
+     "pnl": 9860.2,
+     "spy_pnl": 7791.81
     }
    ]
   },
@@ -2140,18 +2140,18 @@
    "ashley-brooke-moody": {
     "trades": 14,
     "open": 0,
-    "avg_return_pct": 21.66,
+    "avg_return_pct": 21.67,
     "avg_spy_pct": 12.69,
     "avg_excess_pct": 8.98,
     "median_excess_pct": 2.49,
     "win_rate_pct": 64,
     "beat_spy_pct": 57,
-    "sized_return_pct": 21.66,
+    "sized_return_pct": 21.67,
     "sized_spy_pct": 12.69,
     "member_sale_exits": 1,
     "excess_ci95_pct": [
-     -4.3,
-     24.0
+     -4.29,
+     24.01
     ],
     "avg_excess_ew_pct": 13.98,
     "ew_trades": 14,
@@ -2168,7 +2168,7 @@
       "buys": 5,
       "invested": 500.0,
       "pnl": -24.25,
-      "spy_pnl": -5.1
+      "spy_pnl": -5.11
      },
      {
       "date": "2025-03-31",
@@ -2189,140 +2189,140 @@
       "buys": 14,
       "invested": 1400.0,
       "pnl": 76.3,
-      "spy_pnl": 40.56
+      "spy_pnl": 40.54
      },
      {
       "date": "2025-06-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 286.77,
+      "pnl": 286.81,
       "spy_pnl": 109.82
      },
      {
       "date": "2025-07-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 364.2,
-      "spy_pnl": 141.18
+      "pnl": 364.22,
+      "spy_pnl": 141.16
      },
      {
       "date": "2025-08-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 260.39,
-      "spy_pnl": 162.25
+      "pnl": 260.45,
+      "spy_pnl": 162.24
      },
      {
       "date": "2025-09-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 292.52,
-      "spy_pnl": 178.29
+      "pnl": 292.57,
+      "spy_pnl": 178.28
      },
      {
       "date": "2025-10-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2025-11-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2025-12-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-01-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-02-28",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-03-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-04-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-05-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-06-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-07-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-08-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-09-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-10-31",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
       "date": "2026-11-30",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 303.28,
-      "spy_pnl": 177.6
+      "pnl": 303.34,
+      "spy_pnl": 177.59
      }
     ]
    },
@@ -2331,7 +2331,7 @@
     "open": 0,
     "avg_return_pct": 10.63,
     "avg_spy_pct": 9.1,
-    "avg_excess_pct": 1.52,
+    "avg_excess_pct": 1.53,
     "median_excess_pct": -1.51,
     "win_rate_pct": 69,
     "beat_spy_pct": 42,
@@ -2356,547 +2356,547 @@
       "date": "2020-07-31",
       "buys": 71,
       "invested": 7100.0,
-      "pnl": 188.65,
-      "spy_pnl": 71.97
+      "pnl": 188.66,
+      "spy_pnl": 71.96
      },
      {
       "date": "2020-08-31",
       "buys": 76,
       "invested": 7600.0,
-      "pnl": 1094.04,
-      "spy_pnl": 578.1
+      "pnl": 1094.01,
+      "spy_pnl": 577.79
      },
      {
       "date": "2020-09-30",
       "buys": 85,
       "invested": 8500.0,
-      "pnl": 575.18,
-      "spy_pnl": 271.26
+      "pnl": 575.19,
+      "spy_pnl": 271.24
      },
      {
       "date": "2020-10-31",
       "buys": 85,
       "invested": 8500.0,
-      "pnl": 461.34,
-      "spy_pnl": 410.42
+      "pnl": 461.36,
+      "spy_pnl": 410.2
      },
      {
       "date": "2020-11-30",
       "buys": 85,
       "invested": 8500.0,
-      "pnl": 728.58,
-      "spy_pnl": 671.73
+      "pnl": 728.56,
+      "spy_pnl": 671.56
      },
      {
       "date": "2020-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 894.18,
-      "spy_pnl": 767.04
+      "pnl": 894.14,
+      "spy_pnl": 766.81
      },
      {
       "date": "2021-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 938.3,
-      "spy_pnl": 778.62
+      "pnl": 938.24,
+      "spy_pnl": 778.43
      },
      {
       "date": "2021-02-28",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 948.53,
-      "spy_pnl": 829.98
+      "pnl": 948.47,
+      "spy_pnl": 829.79
      },
      {
       "date": "2021-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 990.2,
-      "spy_pnl": 883.15
+      "pnl": 990.14,
+      "spy_pnl": 882.95
      },
      {
       "date": "2021-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1002.85,
-      "spy_pnl": 888.84
+      "pnl": 1002.79,
+      "spy_pnl": 888.65
      },
      {
       "date": "2021-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1012.41,
-      "spy_pnl": 889.58
+      "pnl": 1012.35,
+      "spy_pnl": 889.38
      },
      {
       "date": "2021-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2021-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-02-28",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2022-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-02-28",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2023-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-02-29",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2024-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-02-28",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2025-12-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-01-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-02-28",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-03-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-04-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-05-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-06-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-07-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-08-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-09-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-10-31",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
       "date": "2026-11-30",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 98,
       "invested": 9800.0,
-      "pnl": 1041.32,
-      "spy_pnl": 892.0
+      "pnl": 1041.26,
+      "spy_pnl": 891.8
      }
     ]
    },
@@ -2904,27 +2904,27 @@
     "trades": 66,
     "open": 2,
     "avg_return_pct": 19.12,
-    "avg_spy_pct": 13.18,
-    "avg_excess_pct": 5.94,
-    "median_excess_pct": 2.41,
+    "avg_spy_pct": 13.23,
+    "avg_excess_pct": 5.88,
+    "median_excess_pct": 2.42,
     "win_rate_pct": 86,
     "beat_spy_pct": 59,
     "sized_return_pct": 19.12,
-    "sized_spy_pct": 13.18,
+    "sized_spy_pct": 13.23,
     "member_sale_exits": 0,
     "excess_ci95_pct": [
-     0.36,
+     0.29,
      11.67
     ],
-    "avg_excess_ew_pct": 3.13,
+    "avg_excess_ew_pct": 3.12,
     "ew_trades": 66,
     "excess_ew_ci95_pct": [
-     -2.31,
-     8.79
+     -2.33,
+     8.78
     ],
     "name": "James Mountain Inhofe",
     "recent_trades": 3,
-    "recent_avg_excess_pct": -12.13,
+    "recent_avg_excess_pct": -13.35,
     "recent_beat_spy_pct": 33,
     "verdict": "beating",
     "curve": [
@@ -2932,547 +2932,547 @@
       "date": "2020-07-31",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": -113.32,
-      "spy_pnl": 62.85
+      "pnl": -113.34,
+      "spy_pnl": 62.84
      },
      {
       "date": "2020-08-31",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 315.17,
-      "spy_pnl": 500.28
+      "pnl": 315.2,
+      "spy_pnl": 500.01
      },
      {
       "date": "2020-09-30",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 2.71,
-      "spy_pnl": 248.89
+      "pnl": 2.68,
+      "spy_pnl": 248.85
      },
      {
       "date": "2020-10-31",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 196.63,
-      "spy_pnl": 250.92
+      "pnl": 196.64,
+      "spy_pnl": 250.77
      },
      {
       "date": "2020-11-30",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 830.22,
-      "spy_pnl": 637.18
+      "pnl": 830.24,
+      "spy_pnl": 637.09
      },
      {
       "date": "2020-12-31",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 1017.77,
-      "spy_pnl": 779.92
+      "pnl": 1017.78,
+      "spy_pnl": 779.7
      },
      {
       "date": "2021-01-31",
       "buys": 62,
       "invested": 6200.0,
-      "pnl": 1304.49,
-      "spy_pnl": 877.75
+      "pnl": 1304.51,
+      "spy_pnl": 877.5
      },
      {
       "date": "2021-02-28",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1301.04,
-      "spy_pnl": 875.24
+      "pnl": 1301.06,
+      "spy_pnl": 874.99
      },
      {
       "date": "2021-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1299.93,
-      "spy_pnl": 879.62
+      "pnl": 1299.95,
+      "spy_pnl": 879.38
      },
      {
       "date": "2021-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1304.36,
-      "spy_pnl": 885.08
+      "pnl": 1304.38,
+      "spy_pnl": 884.83
      },
      {
       "date": "2021-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-07-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-08-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-09-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-10-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-11-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2021-12-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-01-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-02-28",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-07-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-08-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-09-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-10-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-11-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2022-12-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-01-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-02-28",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-07-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-08-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-09-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-10-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-11-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2023-12-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-01-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-02-29",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-07-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-08-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-09-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-10-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-11-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2024-12-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-01-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-02-28",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-07-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-08-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-09-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-10-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-11-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2025-12-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-01-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-02-28",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-03-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-04-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-05-31",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-06-30",
       "buys": 63,
       "invested": 6300.0,
-      "pnl": 1312.46,
-      "spy_pnl": 884.28
+      "pnl": 1312.48,
+      "spy_pnl": 884.03
      },
      {
       "date": "2026-07-31",
       "buys": 64,
       "invested": 6400.0,
-      "pnl": 1294.89,
-      "spy_pnl": 883.97
+      "pnl": 1294.91,
+      "spy_pnl": 883.72
      },
      {
       "date": "2026-08-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 1308.55,
-      "spy_pnl": 885.9
+      "pnl": 1308.57,
+      "spy_pnl": 885.66
      },
      {
       "date": "2026-09-30",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 1306.46,
-      "spy_pnl": 885.21
+      "pnl": 1306.48,
+      "spy_pnl": 884.96
      },
      {
       "date": "2026-10-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 1270.37,
-      "spy_pnl": 883.46
+      "pnl": 1270.39,
+      "spy_pnl": 883.22
      },
      {
       "date": "2026-11-30",
       "buys": 66,
       "invested": 6600.0,
-      "pnl": 1261.83,
-      "spy_pnl": 877.17
+      "pnl": 1261.85,
+      "spy_pnl": 876.92
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 66,
       "invested": 6600.0,
-      "pnl": 1261.83,
-      "spy_pnl": 870.04
+      "pnl": 1261.85,
+      "spy_pnl": 873.44
      }
     ]
    },
@@ -3482,7 +3482,7 @@
     "avg_return_pct": 26.18,
     "avg_spy_pct": 18.79,
     "avg_excess_pct": 7.39,
-    "median_excess_pct": 2.3,
+    "median_excess_pct": 2.31,
     "win_rate_pct": 85,
     "beat_spy_pct": 53,
     "sized_return_pct": 26.18,
@@ -3490,7 +3490,7 @@
     "member_sale_exits": 0,
     "excess_ci95_pct": [
      2.68,
-     12.58
+     12.59
     ],
     "avg_excess_ew_pct": 2.8,
     "ew_trades": 109,
@@ -3639,547 +3639,547 @@
       "date": "2020-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": -55.47,
-      "spy_pnl": 110.49
+      "pnl": -55.45,
+      "spy_pnl": 110.48
      },
      {
       "date": "2020-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 547.02,
-      "spy_pnl": 879.52
+      "pnl": 547.05,
+      "spy_pnl": 879.06
      },
      {
       "date": "2020-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 388.81,
-      "spy_pnl": 437.56
+      "pnl": 388.8,
+      "spy_pnl": 437.5
      },
      {
       "date": "2020-10-31",
       "buys": 110,
       "invested": 11000.0,
       "pnl": 335.0,
-      "spy_pnl": 186.42
+      "spy_pnl": 186.21
      },
      {
       "date": "2020-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2010.57,
+      "pnl": 2010.59,
       "spy_pnl": 1345.19
      },
      {
       "date": "2020-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2448.33,
-      "spy_pnl": 1773.41
+      "pnl": 2448.35,
+      "spy_pnl": 1773.02
      },
      {
       "date": "2021-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-02-28",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2021-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-02-28",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2022-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-02-28",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2023-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-02-29",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2024-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-02-28",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2025-12-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-01-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-02-28",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-03-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-04-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-05-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-06-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-07-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-08-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-09-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-10-31",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
       "date": "2026-11-30",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 110,
       "invested": 11000.0,
-      "pnl": 2879.58,
-      "spy_pnl": 2066.9
+      "pnl": 2879.59,
+      "spy_pnl": 2066.4
      }
     ]
    },
@@ -4265,7 +4265,7 @@
       "buys": 3,
       "invested": 300.0,
       "pnl": 6.63,
-      "spy_pnl": 18.93
+      "spy_pnl": 18.92
      },
      {
       "date": "2021-10-31",
@@ -4342,7 +4342,7 @@
       "buys": 6,
       "invested": 600.0,
       "pnl": -10.33,
-      "spy_pnl": 33.07
+      "spy_pnl": 33.06
      },
      {
       "date": "2022-09-30",
@@ -4370,7 +4370,7 @@
       "buys": 11,
       "invested": 1100.0,
       "pnl": -30.27,
-      "spy_pnl": 35.12
+      "spy_pnl": 35.11
      },
      {
       "date": "2023-01-31",
@@ -4384,21 +4384,21 @@
       "buys": 11,
       "invested": 1100.0,
       "pnl": -2.08,
-      "spy_pnl": 53.36
+      "spy_pnl": 53.35
      },
      {
       "date": "2023-03-31",
       "buys": 11,
       "invested": 1100.0,
       "pnl": -7.67,
-      "spy_pnl": 68.66
+      "spy_pnl": 68.65
      },
      {
       "date": "2023-04-30",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 2.73,
-      "spy_pnl": 76.09
+      "spy_pnl": 76.08
      },
      {
       "date": "2023-05-31",
@@ -4503,7 +4503,7 @@
       "buys": 14,
       "invested": 1400.0,
       "pnl": 19.87,
-      "spy_pnl": 106.68
+      "spy_pnl": 106.67
      },
      {
       "date": "2024-08-31",
@@ -4517,14 +4517,14 @@
       "buys": 16,
       "invested": 1600.0,
       "pnl": 0.63,
-      "spy_pnl": 121.84
+      "spy_pnl": 121.85
      },
      {
       "date": "2024-10-31",
       "buys": 16,
       "invested": 1600.0,
       "pnl": 1.5,
-      "spy_pnl": 117.74
+      "spy_pnl": 117.75
      },
      {
       "date": "2024-11-30",
@@ -4552,7 +4552,7 @@
       "buys": 16,
       "invested": 1600.0,
       "pnl": 26.35,
-      "spy_pnl": 142.39
+      "spy_pnl": 142.38
      },
      {
       "date": "2025-03-31",
@@ -4573,7 +4573,7 @@
       "buys": 20,
       "invested": 2000.0,
       "pnl": 16.08,
-      "spy_pnl": 133.93
+      "spy_pnl": 133.92
      },
      {
       "date": "2025-06-30",
@@ -4587,14 +4587,14 @@
       "buys": 22,
       "invested": 2200.0,
       "pnl": -122.93,
-      "spy_pnl": 175.5
+      "spy_pnl": 175.49
      },
      {
       "date": "2025-08-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": -125.9,
-      "spy_pnl": 188.84
+      "spy_pnl": 188.83
      },
      {
       "date": "2025-09-30",
@@ -4702,7 +4702,7 @@
       "spy_pnl": 239.71
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 26,
       "invested": 2600.0,
       "pnl": -245.63,
@@ -4714,17 +4714,17 @@
     "trades": 28,
     "open": 0,
     "avg_return_pct": 19.92,
-    "avg_spy_pct": 17.25,
+    "avg_spy_pct": 17.24,
     "avg_excess_pct": 2.67,
     "median_excess_pct": 1.37,
     "win_rate_pct": 89,
     "beat_spy_pct": 54,
     "sized_return_pct": 19.92,
-    "sized_spy_pct": 17.25,
+    "sized_spy_pct": 17.24,
     "member_sale_exits": 0,
     "excess_ci95_pct": [
      -3.73,
-     9.06
+     9.07
     ],
     "avg_excess_ew_pct": -1.48,
     "ew_trades": 28,
@@ -4740,547 +4740,547 @@
       "date": "2020-07-31",
       "buys": 27,
       "invested": 2700.0,
-      "pnl": -43.33,
+      "pnl": -43.35,
       "spy_pnl": 27.37
      },
      {
       "date": "2020-08-31",
       "buys": 27,
       "invested": 2700.0,
-      "pnl": 91.45,
-      "spy_pnl": 217.86
+      "pnl": 91.46,
+      "spy_pnl": 217.75
      },
      {
       "date": "2020-09-30",
       "buys": 27,
       "invested": 2700.0,
-      "pnl": -62.28,
-      "spy_pnl": 108.39
+      "pnl": -62.29,
+      "spy_pnl": 108.37
      },
      {
       "date": "2020-10-31",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": -46.61,
-      "spy_pnl": 63.76
+      "pnl": -46.63,
+      "spy_pnl": 63.7
      },
      {
       "date": "2020-11-30",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": 350.24,
-      "spy_pnl": 316.78
+      "pnl": 350.23,
+      "spy_pnl": 316.77
      },
      {
       "date": "2020-12-31",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": 485.3,
-      "spy_pnl": 410.28
+      "pnl": 485.28,
+      "spy_pnl": 410.18
      },
      {
       "date": "2021-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 549.67,
-      "spy_pnl": 470.66
+      "spy_pnl": 470.55
      },
      {
       "date": "2021-02-28",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": 549.71,
-      "spy_pnl": 473.64
+      "pnl": 549.7,
+      "spy_pnl": 473.52
      },
      {
       "date": "2021-03-31",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": 551.38,
-      "spy_pnl": 478.58
+      "pnl": 551.37,
+      "spy_pnl": 478.47
      },
      {
       "date": "2021-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2021-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-02-28",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-03-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2022-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-02-28",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-03-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2023-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-02-29",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-03-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2024-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-02-28",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-03-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2025-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-01-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-02-28",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-03-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-04-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-05-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-06-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-07-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-08-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-09-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-10-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
       "date": "2026-11-30",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 28,
       "invested": 2800.0,
       "pnl": 557.75,
-      "spy_pnl": 482.97
+      "spy_pnl": 482.85
      }
     ]
    },
@@ -5357,7 +5357,7 @@
       "buys": 3,
       "invested": 300.0,
       "pnl": -6.02,
-      "spy_pnl": 16.37
+      "spy_pnl": 16.38
      },
      {
       "date": "2022-01-31",
@@ -5399,7 +5399,7 @@
       "buys": 7,
       "invested": 700.0,
       "pnl": 32.19,
-      "spy_pnl": 9.74
+      "spy_pnl": 9.75
      },
      {
       "date": "2022-07-31",
@@ -5420,245 +5420,245 @@
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2022-10-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2022-11-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2022-12-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-01-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-02-28",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-03-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-04-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-05-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-06-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-07-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-08-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-09-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-10-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-11-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2023-12-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-01-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-02-29",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-03-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-04-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-05-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-06-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-07-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-08-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-09-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-10-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-11-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2024-12-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-01-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-02-28",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-03-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-04-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-05-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-06-30",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-07-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 38.59,
-      "spy_pnl": 23.42
+      "spy_pnl": 23.43
      },
      {
       "date": "2025-08-31",
@@ -5672,7 +5672,7 @@
       "buys": 10,
       "invested": 1000.0,
       "pnl": 45.67,
-      "spy_pnl": 35.51
+      "spy_pnl": 35.52
      },
      {
       "date": "2025-10-31",
@@ -5686,98 +5686,98 @@
       "buys": 13,
       "invested": 1300.0,
       "pnl": 60.05,
-      "spy_pnl": 44.41
+      "spy_pnl": 44.42
      },
      {
       "date": "2025-12-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 54.41,
-      "spy_pnl": 43.65
+      "spy_pnl": 43.66
      },
      {
       "date": "2026-01-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 49.56,
-      "spy_pnl": 48.13
+      "spy_pnl": 48.14
      },
      {
       "date": "2026-02-28",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-03-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-04-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-05-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-06-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-07-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-08-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-09-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-10-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
       "date": "2026-11-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 32.69,
-      "spy_pnl": 44.9
+      "spy_pnl": 44.91
      }
     ]
    },
@@ -5842,13 +5842,13 @@
       "buys": 3,
       "invested": 300.0,
       "pnl": 6.64,
-      "spy_pnl": 14.9
+      "spy_pnl": 14.91
      },
      {
       "date": "2024-12-31",
       "buys": 6,
       "invested": 600.0,
-      "pnl": -0.47,
+      "pnl": -0.48,
       "spy_pnl": 7.29
      },
      {
@@ -5856,168 +5856,168 @@
       "buys": 18,
       "invested": 1800.0,
       "pnl": 22.51,
-      "spy_pnl": 19.87
+      "spy_pnl": 19.88
      },
      {
       "date": "2025-02-28",
       "buys": 26,
       "invested": 2600.0,
-      "pnl": -44.45,
-      "spy_pnl": 12.22
+      "pnl": -44.49,
+      "spy_pnl": 12.17
      },
      {
       "date": "2025-03-31",
       "buys": 26,
       "invested": 2600.0,
-      "pnl": -176.98,
-      "spy_pnl": -115.58
+      "pnl": -176.99,
+      "spy_pnl": -115.6
      },
      {
       "date": "2025-04-30",
       "buys": 27,
       "invested": 2700.0,
-      "pnl": -126.26,
-      "spy_pnl": -131.37
+      "pnl": -126.28,
+      "spy_pnl": -131.38
      },
      {
       "date": "2025-05-31",
       "buys": 27,
       "invested": 2700.0,
-      "pnl": -24.7,
-      "spy_pnl": -46.43
+      "pnl": -24.72,
+      "spy_pnl": -46.45
      },
      {
       "date": "2025-06-30",
       "buys": 39,
       "invested": 3900.0,
-      "pnl": -9.81,
-      "spy_pnl": 14.49
+      "pnl": -9.86,
+      "spy_pnl": 14.48
      },
      {
       "date": "2025-07-31",
       "buys": 39,
       "invested": 3900.0,
-      "pnl": 25.9,
-      "spy_pnl": 51.32
+      "pnl": 25.88,
+      "spy_pnl": 51.3
      },
      {
       "date": "2025-08-31",
       "buys": 39,
       "invested": 3900.0,
-      "pnl": 29.25,
-      "spy_pnl": 84.31
+      "pnl": 29.23,
+      "spy_pnl": 84.3
      },
      {
       "date": "2025-09-30",
       "buys": 39,
       "invested": 3900.0,
-      "pnl": 21.28,
-      "spy_pnl": 102.75
+      "pnl": 21.26,
+      "spy_pnl": 102.74
      },
      {
       "date": "2025-10-31",
       "buys": 42,
       "invested": 4200.0,
-      "pnl": 37.73,
-      "spy_pnl": 113.84
+      "pnl": 37.71,
+      "spy_pnl": 113.83
      },
      {
       "date": "2025-11-30",
       "buys": 43,
       "invested": 4300.0,
-      "pnl": 44.81,
+      "pnl": 44.79,
       "spy_pnl": 117.05
      },
      {
       "date": "2025-12-31",
       "buys": 45,
       "invested": 4500.0,
-      "pnl": 48.66,
+      "pnl": 48.64,
       "spy_pnl": 117.27
      },
      {
       "date": "2026-01-31",
       "buys": 45,
       "invested": 4500.0,
-      "pnl": 14.47,
-      "spy_pnl": 123.2
+      "pnl": 14.45,
+      "spy_pnl": 123.19
      },
      {
       "date": "2026-02-28",
       "buys": 55,
       "invested": 5500.0,
-      "pnl": 33.73,
+      "pnl": 33.71,
       "spy_pnl": 131.44
      },
      {
       "date": "2026-03-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": -83.67,
-      "spy_pnl": 22.52
+      "pnl": -83.69,
+      "spy_pnl": 22.53
      },
      {
       "date": "2026-04-30",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 275.98,
-      "spy_pnl": 244.53
+      "pnl": 275.96,
+      "spy_pnl": 244.55
      },
      {
       "date": "2026-05-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 293.44,
-      "spy_pnl": 331.38
+      "pnl": 293.42,
+      "spy_pnl": 331.39
      },
      {
       "date": "2026-06-30",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 321.52,
-      "spy_pnl": 330.24
+      "pnl": 321.49,
+      "spy_pnl": 330.26
      },
      {
       "date": "2026-07-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 321.17,
-      "spy_pnl": 330.26
+      "pnl": 321.15,
+      "spy_pnl": 330.28
      },
      {
       "date": "2026-08-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 312.4,
-      "spy_pnl": 333.24
+      "pnl": 312.38,
+      "spy_pnl": 333.26
      },
      {
       "date": "2026-09-30",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 314.96,
-      "spy_pnl": 333.74
+      "pnl": 314.94,
+      "spy_pnl": 333.75
      },
      {
       "date": "2026-10-31",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 314.96,
-      "spy_pnl": 333.74
+      "pnl": 314.94,
+      "spy_pnl": 333.75
      },
      {
       "date": "2026-11-30",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 314.96,
-      "spy_pnl": 333.74
+      "pnl": 314.94,
+      "spy_pnl": 333.75
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 65,
       "invested": 6500.0,
-      "pnl": 314.96,
-      "spy_pnl": 333.74
+      "pnl": 314.94,
+      "spy_pnl": 333.75
      }
     ]
    },
@@ -6054,134 +6054,134 @@
       "buys": 19,
       "invested": 1900.0,
       "pnl": -30.66,
-      "spy_pnl": 56.73
+      "spy_pnl": 56.74
      },
      {
       "date": "2025-11-30",
       "buys": 21,
       "invested": 2100.0,
       "pnl": -66.43,
-      "spy_pnl": 60.54
+      "spy_pnl": 60.56
      },
      {
       "date": "2025-12-31",
       "buys": 28,
       "invested": 2800.0,
       "pnl": -69.93,
-      "spy_pnl": 57.42
+      "spy_pnl": 57.45
      },
      {
       "date": "2026-01-31",
       "buys": 28,
       "invested": 2800.0,
-      "pnl": 16.85,
-      "spy_pnl": 105.49
+      "pnl": 16.84,
+      "spy_pnl": 105.47
      },
      {
       "date": "2026-02-28",
       "buys": 37,
       "invested": 3700.0,
-      "pnl": 67.96,
-      "spy_pnl": 101.68
+      "pnl": 67.98,
+      "spy_pnl": 101.66
      },
      {
       "date": "2026-03-31",
       "buys": 37,
       "invested": 3700.0,
       "pnl": -81.48,
-      "spy_pnl": 23.81
+      "spy_pnl": 23.79
      },
      {
       "date": "2026-04-30",
       "buys": 51,
       "invested": 5100.0,
-      "pnl": -48.6,
-      "spy_pnl": 211.15
+      "pnl": -48.61,
+      "spy_pnl": 211.13
      },
      {
       "date": "2026-05-31",
       "buys": 68,
       "invested": 6800.0,
-      "pnl": 37.61,
-      "spy_pnl": 378.58
+      "pnl": 37.6,
+      "spy_pnl": 378.53
      },
      {
       "date": "2026-06-30",
       "buys": 68,
       "invested": 6800.0,
-      "pnl": 243.27,
-      "spy_pnl": 335.77
+      "pnl": 243.25,
+      "spy_pnl": 335.74
      },
      {
       "date": "2026-07-31",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 411.1,
-      "spy_pnl": 345.44
+      "pnl": 411.08,
+      "spy_pnl": 345.41
      },
      {
       "date": "2026-08-31",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 477.67,
-      "spy_pnl": 441.43
+      "pnl": 477.66,
+      "spy_pnl": 441.39
      },
      {
       "date": "2026-09-30",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 374.51,
-      "spy_pnl": 437.83
+      "pnl": 374.5,
+      "spy_pnl": 437.78
      },
      {
       "date": "2026-10-31",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 421.83,
-      "spy_pnl": 453.32
+      "pnl": 421.82,
+      "spy_pnl": 453.27
      },
      {
       "date": "2026-11-30",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 426.78,
-      "spy_pnl": 447.79
+      "pnl": 426.76,
+      "spy_pnl": 447.74
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 74,
       "invested": 7400.0,
-      "pnl": 426.78,
-      "spy_pnl": 447.79
+      "pnl": 426.76,
+      "spy_pnl": 447.74
      }
     ]
    },
    "nancy-pelosi": {
     "trades": 52,
     "open": 3,
-    "avg_return_pct": 11.15,
-    "avg_spy_pct": 5.18,
-    "avg_excess_pct": 5.97,
-    "median_excess_pct": 2.24,
+    "avg_return_pct": 11.95,
+    "avg_spy_pct": 5.43,
+    "avg_excess_pct": 6.52,
+    "median_excess_pct": 2.41,
     "win_rate_pct": 63,
-    "beat_spy_pct": 56,
-    "sized_return_pct": 11.15,
-    "sized_spy_pct": 5.18,
+    "beat_spy_pct": 60,
+    "sized_return_pct": 11.95,
+    "sized_spy_pct": 5.43,
     "member_sale_exits": 0,
     "excess_ci95_pct": [
-     -2.17,
-     16.03
+     -1.34,
+     16.38
     ],
-    "avg_excess_ew_pct": 5.87,
+    "avg_excess_ew_pct": 6.54,
     "ew_trades": 52,
     "excess_ew_ci95_pct": [
-     -2.91,
-     16.42
+     -2.04,
+     17.14
     ],
     "name": "Nancy Pelosi",
     "recent_trades": 16,
-    "recent_avg_excess_pct": -11.77,
-    "recent_beat_spy_pct": 19,
+    "recent_avg_excess_pct": -9.97,
+    "recent_beat_spy_pct": 31,
     "verdict": "unproven",
     "curve": [
      {
@@ -6196,7 +6196,7 @@
       "buys": 2,
       "invested": 200.0,
       "pnl": 13.7,
-      "spy_pnl": 16.14
+      "spy_pnl": 16.13
      },
      {
       "date": "2020-09-30",
@@ -6217,14 +6217,14 @@
       "buys": 3,
       "invested": 300.0,
       "pnl": 51.94,
-      "spy_pnl": 31.71
+      "spy_pnl": 31.72
      },
      {
       "date": "2020-12-31",
       "buys": 3,
       "invested": 300.0,
       "pnl": 90.25,
-      "spy_pnl": 43.74
+      "spy_pnl": 43.73
      },
      {
       "date": "2021-01-31",
@@ -6252,49 +6252,49 @@
       "buys": 6,
       "invested": 600.0,
       "pnl": 122.55,
-      "spy_pnl": 81.96
+      "spy_pnl": 81.95
      },
      {
       "date": "2021-05-31",
       "buys": 6,
       "invested": 600.0,
       "pnl": 143.7,
-      "spy_pnl": 84.1
+      "spy_pnl": 84.09
      },
      {
       "date": "2021-06-30",
       "buys": 6,
       "invested": 600.0,
       "pnl": 156.55,
-      "spy_pnl": 91.39
+      "spy_pnl": 91.38
      },
      {
       "date": "2021-07-31",
       "buys": 7,
       "invested": 700.0,
       "pnl": 170.74,
-      "spy_pnl": 99.77
+      "spy_pnl": 99.76
      },
      {
       "date": "2021-08-31",
       "buys": 8,
       "invested": 800.0,
       "pnl": 206.5,
-      "spy_pnl": 110.55
+      "spy_pnl": 110.54
      },
      {
       "date": "2021-09-30",
       "buys": 8,
       "invested": 800.0,
       "pnl": 185.08,
-      "spy_pnl": 101.67
+      "spy_pnl": 101.66
      },
      {
       "date": "2021-10-31",
       "buys": 8,
       "invested": 800.0,
       "pnl": 218.62,
-      "spy_pnl": 115.39
+      "spy_pnl": 115.38
      },
      {
       "date": "2021-11-30",
@@ -6308,14 +6308,14 @@
       "buys": 8,
       "invested": 800.0,
       "pnl": 233.71,
-      "spy_pnl": 123.34
+      "spy_pnl": 123.33
      },
      {
       "date": "2022-01-31",
       "buys": 8,
       "invested": 800.0,
       "pnl": 211.34,
-      "spy_pnl": 117.69
+      "spy_pnl": 117.68
      },
      {
       "date": "2022-02-28",
@@ -6328,7 +6328,7 @@
       "date": "2022-03-31",
       "buys": 19,
       "invested": 1900.0,
-      "pnl": 307.33,
+      "pnl": 307.32,
       "spy_pnl": 181.95
      },
      {
@@ -6336,399 +6336,399 @@
       "buys": 19,
       "invested": 1900.0,
       "pnl": 124.54,
-      "spy_pnl": 78.86
+      "spy_pnl": 78.85
      },
      {
       "date": "2022-05-31",
       "buys": 19,
       "invested": 1900.0,
-      "pnl": 106.45,
+      "pnl": 106.44,
       "spy_pnl": 81.55
      },
      {
       "date": "2022-06-30",
       "buys": 19,
       "invested": 1900.0,
-      "pnl": -12.19,
-      "spy_pnl": -6.44
+      "pnl": -12.18,
+      "spy_pnl": -6.45
      },
      {
       "date": "2022-07-31",
       "buys": 20,
       "invested": 2000.0,
-      "pnl": 138.67,
-      "spy_pnl": 91.09
+      "pnl": 138.68,
+      "spy_pnl": 91.07
      },
      {
       "date": "2022-08-31",
       "buys": 20,
       "invested": 2000.0,
-      "pnl": 133.57,
-      "spy_pnl": 54.49
+      "pnl": 133.56,
+      "spy_pnl": 54.47
      },
      {
       "date": "2022-09-30",
       "buys": 20,
       "invested": 2000.0,
       "pnl": 117.43,
-      "spy_pnl": 39.74
+      "spy_pnl": 39.73
      },
      {
       "date": "2022-10-31",
       "buys": 21,
       "invested": 2100.0,
-      "pnl": 119.86,
-      "spy_pnl": 52.59
+      "pnl": 119.85,
+      "spy_pnl": 52.57
      },
      {
       "date": "2022-11-30",
       "buys": 21,
       "invested": 2100.0,
-      "pnl": 148.31,
-      "spy_pnl": 63.91
+      "pnl": 148.3,
+      "spy_pnl": 63.89
      },
      {
       "date": "2022-12-31",
       "buys": 21,
       "invested": 2100.0,
       "pnl": 121.06,
-      "spy_pnl": 51.53
+      "spy_pnl": 51.5
      },
      {
       "date": "2023-01-31",
       "buys": 21,
       "invested": 2100.0,
       "pnl": 141.0,
-      "spy_pnl": 61.53
+      "spy_pnl": 61.52
      },
      {
       "date": "2023-02-28",
       "buys": 21,
       "invested": 2100.0,
       "pnl": 131.48,
-      "spy_pnl": 58.73
+      "spy_pnl": 58.71
      },
      {
       "date": "2023-03-31",
       "buys": 21,
       "invested": 2100.0,
       "pnl": 145.06,
-      "spy_pnl": 62.75
+      "spy_pnl": 62.73
      },
      {
       "date": "2023-04-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 155.25,
-      "spy_pnl": 65.12
+      "spy_pnl": 65.1
      },
      {
       "date": "2023-05-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 160.18,
-      "spy_pnl": 65.6
+      "spy_pnl": 65.58
      },
      {
       "date": "2023-06-30",
       "buys": 24,
       "invested": 2400.0,
       "pnl": 175.86,
-      "spy_pnl": 76.84
+      "spy_pnl": 76.82
      },
      {
       "date": "2023-07-31",
       "buys": 24,
       "invested": 2400.0,
-      "pnl": 177.48,
-      "spy_pnl": 87.15
+      "pnl": 177.47,
+      "spy_pnl": 87.13
      },
      {
       "date": "2023-08-31",
       "buys": 24,
       "invested": 2400.0,
-      "pnl": 165.73,
-      "spy_pnl": 81.78
+      "pnl": 165.72,
+      "spy_pnl": 81.75
      },
      {
       "date": "2023-09-30",
       "buys": 24,
       "invested": 2400.0,
       "pnl": 142.88,
-      "spy_pnl": 66.66
+      "spy_pnl": 66.63
      },
      {
       "date": "2023-10-31",
       "buys": 24,
       "invested": 2400.0,
-      "pnl": 153.08,
-      "spy_pnl": 62.96
+      "pnl": 153.07,
+      "spy_pnl": 62.94
      },
      {
       "date": "2023-11-30",
       "buys": 24,
       "invested": 2400.0,
-      "pnl": 175.88,
-      "spy_pnl": 80.61
+      "pnl": 175.87,
+      "spy_pnl": 80.59
      },
      {
       "date": "2023-12-31",
       "buys": 25,
       "invested": 2500.0,
       "pnl": 177.64,
-      "spy_pnl": 87.31
+      "spy_pnl": 87.29
      },
      {
       "date": "2024-01-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 231.45,
-      "spy_pnl": 91.93
+      "spy_pnl": 91.92
      },
      {
       "date": "2024-02-29",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 304.43,
-      "spy_pnl": 102.63
+      "spy_pnl": 102.61
      },
      {
       "date": "2024-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 350.82,
-      "spy_pnl": 109.68
+      "spy_pnl": 109.66
      },
      {
       "date": "2024-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 334.77,
-      "spy_pnl": 100.79
+      "spy_pnl": 100.77
      },
      {
       "date": "2024-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 430.63,
-      "spy_pnl": 111.47
+      "spy_pnl": 111.45
      },
      {
       "date": "2024-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 513.39,
-      "spy_pnl": 119.91
+      "spy_pnl": 119.89
      },
      {
       "date": "2024-07-31",
       "buys": 31,
       "invested": 3100.0,
-      "pnl": 486.6,
-      "spy_pnl": 118.26
+      "pnl": 486.59,
+      "spy_pnl": 118.24
      },
      {
       "date": "2024-08-31",
       "buys": 32,
       "invested": 3200.0,
       "pnl": 513.6,
-      "spy_pnl": 139.13
+      "spy_pnl": 139.11
      },
      {
       "date": "2024-09-30",
       "buys": 32,
       "invested": 3200.0,
-      "pnl": 532.52,
-      "spy_pnl": 152.57
+      "pnl": 532.51,
+      "spy_pnl": 152.55
      },
      {
       "date": "2024-10-31",
       "buys": 32,
       "invested": 3200.0,
       "pnl": 568.17,
-      "spy_pnl": 146.41
+      "spy_pnl": 146.4
      },
      {
       "date": "2024-11-30",
       "buys": 32,
       "invested": 3200.0,
       "pnl": 577.91,
-      "spy_pnl": 183.9
+      "spy_pnl": 183.89
      },
      {
       "date": "2024-12-31",
       "buys": 33,
       "invested": 3300.0,
       "pnl": 646.75,
-      "spy_pnl": 166.28
+      "spy_pnl": 166.26
      },
      {
       "date": "2025-01-31",
       "buys": 34,
       "invested": 3400.0,
-      "pnl": 594.4,
-      "spy_pnl": 174.21
+      "pnl": 594.39,
+      "spy_pnl": 174.2
      },
      {
       "date": "2025-02-28",
       "buys": 34,
       "invested": 3400.0,
       "pnl": 601.46,
-      "spy_pnl": 171.59
+      "spy_pnl": 171.58
      },
      {
       "date": "2025-03-31",
       "buys": 34,
       "invested": 3400.0,
       "pnl": 578.03,
-      "spy_pnl": 160.65
+      "spy_pnl": 160.63
      },
      {
       "date": "2025-04-30",
       "buys": 34,
       "invested": 3400.0,
       "pnl": 578.4,
-      "spy_pnl": 158.9
+      "spy_pnl": 158.88
      },
      {
       "date": "2025-05-31",
       "buys": 34,
       "invested": 3400.0,
-      "pnl": 615.57,
-      "spy_pnl": 170.66
+      "pnl": 615.56,
+      "spy_pnl": 170.64
      },
      {
       "date": "2025-06-30",
       "buys": 34,
       "invested": 3400.0,
       "pnl": 638.3,
-      "spy_pnl": 176.81
+      "spy_pnl": 176.8
      },
      {
       "date": "2025-07-31",
       "buys": 36,
       "invested": 3600.0,
       "pnl": 660.23,
-      "spy_pnl": 181.0
+      "spy_pnl": 180.98
      },
      {
       "date": "2025-08-31",
       "buys": 36,
       "invested": 3600.0,
-      "pnl": 662.83,
-      "spy_pnl": 185.2
+      "pnl": 662.82,
+      "spy_pnl": 185.18
      },
      {
       "date": "2025-09-30",
       "buys": 36,
       "invested": 3600.0,
-      "pnl": 686.61,
-      "spy_pnl": 192.54
+      "pnl": 686.6,
+      "spy_pnl": 192.52
      },
      {
       "date": "2025-10-31",
       "buys": 36,
       "invested": 3600.0,
-      "pnl": 715.34,
-      "spy_pnl": 197.67
+      "pnl": 715.33,
+      "spy_pnl": 197.65
      },
      {
       "date": "2025-11-30",
       "buys": 36,
       "invested": 3600.0,
       "pnl": 739.44,
-      "spy_pnl": 198.1
+      "spy_pnl": 198.08
      },
      {
       "date": "2025-12-31",
       "buys": 36,
       "invested": 3600.0,
       "pnl": 698.93,
-      "spy_pnl": 198.25
+      "spy_pnl": 198.23
      },
      {
       "date": "2026-01-31",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 689.35,
-      "spy_pnl": 199.89
+      "spy_pnl": 199.86
      },
      {
       "date": "2026-02-28",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 625.25,
-      "spy_pnl": 189.3
+      "spy_pnl": 189.27
      },
      {
       "date": "2026-03-31",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 540.14,
-      "spy_pnl": 125.05
+      "spy_pnl": 125.03
      },
      {
       "date": "2026-04-30",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 731.96,
-      "spy_pnl": 253.56
+      "spy_pnl": 253.54
      },
      {
       "date": "2026-05-31",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 741.18,
-      "spy_pnl": 324.94
+      "spy_pnl": 324.91
      },
      {
       "date": "2026-06-30",
       "buys": 49,
       "invested": 4900.0,
       "pnl": 690.29,
-      "spy_pnl": 310.32
+      "spy_pnl": 310.3
      },
      {
       "date": "2026-07-31",
       "buys": 49,
       "invested": 4900.0,
-      "pnl": 658.04,
-      "spy_pnl": 295.7
+      "pnl": 658.03,
+      "spy_pnl": 295.68
      },
      {
       "date": "2026-08-31",
       "buys": 52,
       "invested": 5200.0,
-      "pnl": 650.11,
-      "spy_pnl": 296.13
+      "pnl": 650.1,
+      "spy_pnl": 296.11
      },
      {
       "date": "2026-09-30",
       "buys": 52,
       "invested": 5200.0,
       "pnl": 750.44,
-      "spy_pnl": 295.09
+      "spy_pnl": 295.07
      },
      {
       "date": "2026-10-31",
       "buys": 52,
       "invested": 5200.0,
       "pnl": 620.23,
-      "spy_pnl": 292.49
+      "spy_pnl": 292.47
      },
      {
       "date": "2026-11-30",
       "buys": 52,
       "invested": 5200.0,
       "pnl": 603.63,
-      "spy_pnl": 283.23
+      "spy_pnl": 283.21
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 52,
       "invested": 5200.0,
-      "pnl": 579.77,
-      "spy_pnl": 269.59
+      "pnl": 621.23,
+      "spy_pnl": 282.25
      }
     ]
    },
@@ -6737,7 +6737,7 @@
     "open": 0,
     "avg_return_pct": 10.06,
     "avg_spy_pct": -0.37,
-    "avg_excess_pct": 10.42,
+    "avg_excess_pct": 10.43,
     "median_excess_pct": 13.53,
     "win_rate_pct": 60,
     "beat_spy_pct": 60,
@@ -6777,7 +6777,7 @@
       "buys": 4,
       "invested": 400.0,
       "pnl": -44.12,
-      "spy_pnl": -16.58
+      "spy_pnl": -16.57
      },
      {
       "date": "2022-06-30",
@@ -6798,7 +6798,7 @@
       "buys": 5,
       "invested": 500.0,
       "pnl": -83.11,
-      "spy_pnl": -34.22
+      "spy_pnl": -34.23
      },
      {
       "date": "2022-09-30",
@@ -6819,133 +6819,133 @@
       "buys": 9,
       "invested": 900.0,
       "pnl": 70.51,
-      "spy_pnl": 5.96
+      "spy_pnl": 5.95
      },
      {
       "date": "2022-12-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 56.46,
-      "spy_pnl": -24.68
+      "spy_pnl": -24.69
      },
      {
       "date": "2023-01-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 90.64,
-      "spy_pnl": -12.77
+      "spy_pnl": -12.78
      },
      {
       "date": "2023-02-28",
       "buys": 9,
       "invested": 900.0,
       "pnl": 99.37,
-      "spy_pnl": -15.53
+      "spy_pnl": -15.54
      },
      {
       "date": "2023-03-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 92.3,
-      "spy_pnl": -11.58
+      "spy_pnl": -11.59
      },
      {
       "date": "2023-04-30",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-05-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-06-30",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-07-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-08-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-09-30",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-10-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-11-30",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2023-12-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-01-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-02-29",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-03-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-04-30",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-05-31",
       "buys": 9,
       "invested": 900.0,
       "pnl": 85.24,
-      "spy_pnl": -11.76
+      "spy_pnl": -11.77
      },
      {
       "date": "2024-06-30",
@@ -6966,21 +6966,21 @@
       "buys": 10,
       "invested": 1000.0,
       "pnl": 93.79,
-      "spy_pnl": -8.18
+      "spy_pnl": -8.19
      },
      {
       "date": "2024-09-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 106.88,
-      "spy_pnl": -5.93
+      "spy_pnl": -5.94
      },
      {
       "date": "2024-10-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 109.3,
-      "spy_pnl": -6.96
+      "spy_pnl": -6.97
      },
      {
       "date": "2024-11-30",
@@ -7158,7 +7158,7 @@
       "spy_pnl": -3.66
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 100.59,
@@ -7170,13 +7170,13 @@
     "trades": 137,
     "open": 0,
     "avg_return_pct": 13.97,
-    "avg_spy_pct": 9.28,
+    "avg_spy_pct": 9.27,
     "avg_excess_pct": 4.69,
     "median_excess_pct": 1.77,
     "win_rate_pct": 85,
     "beat_spy_pct": 55,
     "sized_return_pct": 13.97,
-    "sized_spy_pct": 9.28,
+    "sized_spy_pct": 9.27,
     "member_sale_exits": 0,
     "excess_ci95_pct": [
      2.39,
@@ -7196,575 +7196,575 @@
       "date": "2020-07-31",
       "buys": 100,
       "invested": 10000.0,
-      "pnl": 113.49,
+      "pnl": 113.48,
       "spy_pnl": 81.09
      },
      {
       "date": "2020-08-31",
       "buys": 127,
       "invested": 12700.0,
-      "pnl": 1136.27,
-      "spy_pnl": 785.21
+      "pnl": 1136.26,
+      "spy_pnl": 784.79
      },
      {
       "date": "2020-09-30",
       "buys": 134,
       "invested": 13400.0,
-      "pnl": 807.59,
-      "spy_pnl": 302.2
+      "pnl": 807.62,
+      "spy_pnl": 302.25
      },
      {
       "date": "2020-10-31",
       "buys": 134,
       "invested": 13400.0,
-      "pnl": 837.4,
-      "spy_pnl": 308.22
+      "pnl": 837.41,
+      "spy_pnl": 308.01
      },
      {
       "date": "2020-11-30",
       "buys": 134,
       "invested": 13400.0,
-      "pnl": 1606.64,
-      "spy_pnl": 987.43
+      "pnl": 1606.67,
+      "spy_pnl": 987.32
      },
      {
       "date": "2020-12-31",
       "buys": 134,
       "invested": 13400.0,
       "pnl": 1846.51,
-      "spy_pnl": 1162.0
+      "spy_pnl": 1161.73
      },
      {
       "date": "2021-01-31",
       "buys": 134,
       "invested": 13400.0,
       "pnl": 1914.68,
-      "spy_pnl": 1217.82
+      "spy_pnl": 1217.56
      },
      {
       "date": "2021-02-28",
       "buys": 134,
       "invested": 13400.0,
       "pnl": 1918.61,
-      "spy_pnl": 1257.32
+      "spy_pnl": 1257.06
      },
      {
       "date": "2021-03-31",
       "buys": 134,
       "invested": 13400.0,
-      "pnl": 1936.37,
-      "spy_pnl": 1269.74
+      "pnl": 1936.36,
+      "spy_pnl": 1269.48
      },
      {
       "date": "2021-04-30",
       "buys": 135,
       "invested": 13500.0,
-      "pnl": 1936.37,
-      "spy_pnl": 1269.74
+      "pnl": 1936.36,
+      "spy_pnl": 1269.48
      },
      {
       "date": "2021-05-31",
       "buys": 135,
       "invested": 13500.0,
-      "pnl": 1928.46,
-      "spy_pnl": 1270.4
+      "pnl": 1928.45,
+      "spy_pnl": 1270.14
      },
      {
       "date": "2021-06-30",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1940.01,
-      "spy_pnl": 1272.65
+      "spy_pnl": 1272.39
      },
      {
       "date": "2021-07-31",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2021-08-31",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2021-09-30",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2021-10-31",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2021-11-30",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2021-12-31",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2022-01-31",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2022-02-28",
       "buys": 135,
       "invested": 13500.0,
       "pnl": 1941.39,
-      "spy_pnl": 1275.68
+      "spy_pnl": 1275.42
      },
      {
       "date": "2022-03-31",
       "buys": 136,
       "invested": 13600.0,
       "pnl": 1943.95,
-      "spy_pnl": 1277.48
+      "spy_pnl": 1277.22
      },
      {
       "date": "2022-04-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1934.08,
-      "spy_pnl": 1268.49
+      "pnl": 1934.07,
+      "spy_pnl": 1268.23
      },
      {
       "date": "2022-05-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1928.9,
-      "spy_pnl": 1268.73
+      "pnl": 1928.89,
+      "spy_pnl": 1268.47
      },
      {
       "date": "2022-06-30",
       "buys": 136,
       "invested": 13600.0,
       "pnl": 1921.93,
-      "spy_pnl": 1261.06
+      "spy_pnl": 1260.8
      },
      {
       "date": "2022-07-31",
       "buys": 136,
       "invested": 13600.0,
       "pnl": 1936.99,
-      "spy_pnl": 1268.94
+      "spy_pnl": 1268.68
      },
      {
       "date": "2022-08-31",
       "buys": 136,
       "invested": 13600.0,
       "pnl": 1933.95,
-      "spy_pnl": 1265.09
+      "spy_pnl": 1264.83
      },
      {
       "date": "2022-09-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2022-10-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2022-11-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2022-12-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-01-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-02-28",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-03-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-04-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-05-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-06-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-07-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-08-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-09-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-10-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-11-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2023-12-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-01-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-02-29",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-03-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-04-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-05-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-06-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-07-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-08-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-09-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-10-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-11-30",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2024-12-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2025-01-31",
       "buys": 136,
       "invested": 13600.0,
-      "pnl": 1932.37,
-      "spy_pnl": 1263.96
+      "pnl": 1932.36,
+      "spy_pnl": 1263.7
      },
      {
       "date": "2025-02-28",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1937.69,
-      "spy_pnl": 1262.94
+      "pnl": 1937.68,
+      "spy_pnl": 1262.68
      },
      {
       "date": "2025-03-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1926.82,
-      "spy_pnl": 1257.45
+      "pnl": 1926.81,
+      "spy_pnl": 1257.19
      },
      {
       "date": "2025-04-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1935.05,
-      "spy_pnl": 1256.57
+      "pnl": 1935.04,
+      "spy_pnl": 1256.31
      },
      {
       "date": "2025-05-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1916.96,
-      "spy_pnl": 1262.47
+      "pnl": 1916.95,
+      "spy_pnl": 1262.21
      },
      {
       "date": "2025-06-30",
       "buys": 137,
       "invested": 13700.0,
       "pnl": 1921.71,
-      "spy_pnl": 1267.55
+      "spy_pnl": 1267.28
      },
      {
       "date": "2025-07-31",
       "buys": 137,
       "invested": 13700.0,
       "pnl": 1917.21,
-      "spy_pnl": 1269.9
+      "spy_pnl": 1269.64
      },
      {
       "date": "2025-08-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2025-09-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2025-10-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2025-11-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2025-12-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-01-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-02-28",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-03-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-04-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-05-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-06-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-07-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-08-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-09-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-10-31",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
       "date": "2026-11-30",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 137,
       "invested": 13700.0,
-      "pnl": 1913.39,
-      "spy_pnl": 1270.91
+      "pnl": 1913.38,
+      "spy_pnl": 1270.65
      }
     ]
    },
    "sheldon-whitehouse": {
     "trades": 14,
     "open": 1,
-    "avg_return_pct": 21.19,
-    "avg_spy_pct": 14.14,
-    "avg_excess_pct": 7.05,
+    "avg_return_pct": 22.09,
+    "avg_spy_pct": 14.45,
+    "avg_excess_pct": 7.64,
     "median_excess_pct": 3.64,
     "win_rate_pct": 71,
     "beat_spy_pct": 57,
-    "sized_return_pct": 21.19,
-    "sized_spy_pct": 14.14,
+    "sized_return_pct": 22.09,
+    "sized_spy_pct": 14.45,
     "member_sale_exits": 0,
     "excess_ci95_pct": [
-     -2.14,
-     16.71
+     -1.18,
+     17.29
     ],
-    "avg_excess_ew_pct": 4.41,
+    "avg_excess_ew_pct": 5.21,
     "ew_trades": 13,
     "excess_ew_ci95_pct": [
-     -5.31,
-     14.77
+     -4.12,
+     15.12
     ],
     "name": "Sheldon Whitehouse",
     "recent_trades": 1,
-    "recent_avg_excess_pct": -16.04,
+    "recent_avg_excess_pct": -7.75,
     "recent_beat_spy_pct": 0,
     "verdict": "unproven",
     "curve": [
@@ -7864,21 +7864,21 @@
       "buys": 10,
       "invested": 1000.0,
       "pnl": 61.56,
-      "spy_pnl": 72.62
+      "spy_pnl": 72.58
      },
      {
       "date": "2020-09-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 53.31,
-      "spy_pnl": 36.13
+      "spy_pnl": 36.12
      },
      {
       "date": "2020-10-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 39.01,
-      "spy_pnl": 13.46
+      "spy_pnl": 13.44
      },
      {
       "date": "2020-11-30",
@@ -7892,511 +7892,511 @@
       "buys": 10,
       "invested": 1000.0,
       "pnl": 260.7,
-      "spy_pnl": 149.48
+      "spy_pnl": 149.45
      },
      {
       "date": "2021-01-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-02-28",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-03-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-04-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-05-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-06-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-07-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-08-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-09-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-10-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-11-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2021-12-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-01-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-02-28",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-03-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-04-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-05-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-06-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-07-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-08-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-09-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-10-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-11-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2022-12-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-01-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-02-28",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-03-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-04-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-05-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-06-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-07-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-08-31",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-09-30",
       "buys": 10,
       "invested": 1000.0,
       "pnl": 299.13,
-      "spy_pnl": 174.64
+      "spy_pnl": 174.6
      },
      {
       "date": "2023-10-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 287.08,
-      "spy_pnl": 166.42
+      "spy_pnl": 166.38
      },
      {
       "date": "2023-11-30",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 297.86,
-      "spy_pnl": 183.89
+      "spy_pnl": 183.85
      },
      {
       "date": "2023-12-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 299.82,
-      "spy_pnl": 193.53
+      "spy_pnl": 193.48
      },
      {
       "date": "2024-01-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 312.61,
-      "spy_pnl": 197.02
+      "spy_pnl": 196.98
      },
      {
       "date": "2024-02-29",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 327.96,
-      "spy_pnl": 208.62
+      "spy_pnl": 208.58
      },
      {
       "date": "2024-03-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 329.95,
-      "spy_pnl": 216.27
+      "spy_pnl": 216.23
      },
      {
       "date": "2024-04-30",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-05-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-06-30",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-07-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-08-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-09-30",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-10-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 322.22,
-      "spy_pnl": 210.61
+      "spy_pnl": 210.57
      },
      {
       "date": "2024-11-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 322.11,
-      "spy_pnl": 211.74
+      "spy_pnl": 211.7
      },
      {
       "date": "2024-12-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.16,
-      "spy_pnl": 209.32
+      "spy_pnl": 209.27
      },
      {
       "date": "2025-01-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 324.16,
-      "spy_pnl": 211.96
+      "spy_pnl": 211.92
      },
      {
       "date": "2025-02-28",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 337.98,
-      "spy_pnl": 210.64
+      "spy_pnl": 210.59
      },
      {
       "date": "2025-03-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 326.03,
-      "spy_pnl": 205.09
+      "spy_pnl": 205.04
      },
      {
       "date": "2025-04-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 335.08,
-      "spy_pnl": 204.2
+      "spy_pnl": 204.16
      },
      {
       "date": "2025-05-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-06-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-07-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-08-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-09-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-10-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-11-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2025-12-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-01-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-02-28",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-03-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-04-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-05-31",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-06-30",
       "buys": 13,
       "invested": 1300.0,
       "pnl": 319.72,
-      "spy_pnl": 205.0
+      "spy_pnl": 204.95
      },
      {
       "date": "2026-07-31",
       "buys": 14,
       "invested": 1400.0,
       "pnl": 300.04,
-      "spy_pnl": 204.36
+      "spy_pnl": 204.32
      },
      {
       "date": "2026-08-31",
       "buys": 14,
       "invested": 1400.0,
       "pnl": 304.58,
-      "spy_pnl": 207.03
+      "spy_pnl": 206.99
      },
      {
       "date": "2026-09-30",
       "buys": 14,
       "invested": 1400.0,
       "pnl": 307.58,
-      "spy_pnl": 206.68
+      "spy_pnl": 206.64
      },
      {
       "date": "2026-10-31",
       "buys": 14,
       "invested": 1400.0,
       "pnl": 283.94,
-      "spy_pnl": 205.8
+      "spy_pnl": 205.76
      },
      {
       "date": "2026-11-30",
       "buys": 14,
       "invested": 1400.0,
       "pnl": 293.86,
-      "spy_pnl": 202.65
+      "spy_pnl": 202.61
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 14,
       "invested": 1400.0,
-      "pnl": 296.71,
-      "spy_pnl": 198.02
+      "pnl": 309.3,
+      "spy_pnl": 202.28
      }
     ]
    },
@@ -8438,539 +8438,539 @@
       "buys": 22,
       "invested": 2200.0,
       "pnl": 121.35,
-      "spy_pnl": 177.52
+      "spy_pnl": 177.42
      },
      {
       "date": "2020-09-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 54.97,
-      "spy_pnl": 88.31
+      "spy_pnl": 88.3
      },
      {
       "date": "2020-10-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 163.24,
-      "spy_pnl": 155.95
+      "spy_pnl": 155.88
      },
      {
       "date": "2020-11-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 172.13,
-      "spy_pnl": 166.99
+      "spy_pnl": 166.92
      },
      {
       "date": "2020-12-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 173.41,
-      "spy_pnl": 171.06
+      "spy_pnl": 170.99
      },
      {
       "date": "2021-01-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-02-28",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-03-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-04-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-05-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-06-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-07-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-08-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-09-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-10-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-11-30",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2021-12-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2022-01-31",
       "buys": 22,
       "invested": 2200.0,
       "pnl": 169.8,
-      "spy_pnl": 173.86
+      "spy_pnl": 173.79
      },
      {
       "date": "2022-02-28",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 166.45,
-      "spy_pnl": 173.41
+      "spy_pnl": 173.34
      },
      {
       "date": "2022-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 201.09,
-      "spy_pnl": 188.71
+      "spy_pnl": 188.64
      },
      {
       "date": "2022-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 142.22,
-      "spy_pnl": 152.09
+      "spy_pnl": 152.02
      },
      {
       "date": "2022-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-07-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-08-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-09-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-10-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-11-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2022-12-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-01-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-02-28",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-07-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-08-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-09-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-10-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-11-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2023-12-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-01-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-02-29",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-07-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-08-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-09-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-10-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-11-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2024-12-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-01-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-02-28",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-07-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-08-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-09-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-10-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-11-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2025-12-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-01-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-02-28",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-03-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-04-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-05-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-06-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-07-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-08-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-09-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-10-31",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
       "date": "2026-11-30",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 26,
       "invested": 2600.0,
       "pnl": 115.2,
-      "spy_pnl": 133.75
+      "spy_pnl": 133.68
      }
     ]
    },
@@ -9033,21 +9033,21 @@
       "buys": 12,
       "invested": 1200.0,
       "pnl": 53.84,
-      "spy_pnl": 47.46
+      "spy_pnl": 47.48
      },
      {
       "date": "2024-05-31",
       "buys": 12,
       "invested": 1200.0,
       "pnl": 144.94,
-      "spy_pnl": 87.95
+      "spy_pnl": 87.94
      },
      {
       "date": "2024-06-30",
       "buys": 15,
       "invested": 1500.0,
       "pnl": 89.22,
-      "spy_pnl": 118.09
+      "spy_pnl": 118.08
      },
      {
       "date": "2024-07-31",
@@ -9082,7 +9082,7 @@
       "buys": 15,
       "invested": 1500.0,
       "pnl": 11.96,
-      "spy_pnl": 171.35
+      "spy_pnl": 171.36
      },
      {
       "date": "2024-12-31",
@@ -9253,7 +9253,7 @@
       "spy_pnl": 173.56
      },
      {
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "buys": 15,
       "invested": 1500.0,
       "pnl": -26.18,

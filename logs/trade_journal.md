@@ -2756,3 +2756,30 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,088 in / 1,306 out tokens; claude-sonnet-5-5: 3 calls, 7,088 in / 1,104 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-18 22:17:56 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5561 (new: 11, stale: 0, sells: 5, skipped: 3, monitored only: 0, cross-source duplicates: 1177)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-14.1
+- *Insider sale noted, position kept*: BKV (Hinojosa Javier); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-18: 68 stock(s) at AI Score 10, 52 already held or queued, 0 new pick(s) queued, 16 wait for room in the sleeve
+- **EVALUATED**: TLN (Thomas H. Kean, Jr.) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: MTZ (Thomas H. Kean, Jr.) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: AKAM (Thomas H. Kean, Jr.) | Score: 6 | Should Trade: True | Tier: STANDARD
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3098 of 3168 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $+4.01 (+1.28%) vs SPY $+5.11 (+1.64%); closed win rate –%
+- **Performance (Insiders & executive)**: 122 positions, $12,100 / $15,000 open; P&L $+144.80 (+1.06%) vs SPY $+216.90 (+1.59%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-996.01 (-6.64%) vs SPY $+168.77 (+1.13%); closed win rate –%
+- **Performance (AI-rejected signals)**: 44 positions, $4,300 / $15,000 open; P&L $+130.72 (+3.04%) vs SPY $+160.51 (+3.73%); closed win rate –%
+- Market overview: SPY +1.15%, DIA +1.08%, QQQ +1.54%, IWM +0.71% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,469 in / 1,454 out tokens; claude-sonnet-5-5: 3 calls, 7,469 in / 1,363 out tokens
+
+---
