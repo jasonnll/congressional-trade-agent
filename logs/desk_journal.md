@@ -980,3 +980,14 @@ Flagged 2, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,231 in / 311 out tokens; claude-sonnet-5-5: 1 calls, 1,660 in / 171 out tokens
 
 ---
+# Desk run - 2026-12-18 19:00 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -29%, BCH -30%, AAVE -32%, LINK -38%, AVAX -40%, ADA -43%
+- Scout checked 19 stocks and 6 coins; flagged BB 3.6x, CCL 2.6x
+- **CCL** 2.6x vol, +7.3% | News: No headline today clearly explains the +7.3% move on 2.6x volume; the nearest catalyst is Barclays' modest price target raise to $34 from $33 posted a day earlier, with the Holland America itinerary news as background. | Charts: entry 31.49, target 34.58, stop 28.92, R:R 1.2 | Skeptic: **WAIT**: Reward:risk is 1.2 against the desk minimum of 1.5 (entry 31.49, target 34.58, stop 28.92). The stock is also 9.1% above its 20-day average (28.86) after a +7.3% one-day pop on 2.6x volume with no clear catalyst, only a minor Barclays PT raise to $34 from $33. Carnival is a leveraged, cyclical cruise operator, so chasing the spike at the 20-day high of 31.75 is poor. A pullback toward 29-30 would give a better entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,120 in / 451 out tokens; claude-sonnet-5-5: 1 calls, 1,566 in / 205 out tokens
+
+---
