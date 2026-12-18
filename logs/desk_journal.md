@@ -933,3 +933,14 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-18 14:52 UTC (PAPER)
+Flagged 1, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-14.1
+- Top crypto by 90-day return: LTC -29%, BCH -31%, AAVE -34%, LINK -38%, AVAX -41%, ADA -44%
+- Scout checked 16 stocks and 6 coins; flagged BB 3.2x
+- **BB** 3.2x vol, +14.8% | News: Most likely the fiscal Q3 2027 earnings release (revenue $163.7M, updated guidance) published the evening before, followed by RBC raising its price target to $11 from $9 the next morning; the headlines don't state whether results beat expectations. | Charts: entry 13.41, target 15.64, stop 11.55, R:R 1.2 | Skeptic: **WAIT**: Price of $13.41 is 30.5% above the 20-day SMA ($10.27) after a +14.8% day on 3.17x volume and a +27.2% 5-day run. Reward:risk is 1.2 versus the desk minimum of 1.5, and the $11.55 stop sits well below the $10.19 10-day support only after a big gap, so an entry here chases a spike. The earnings beat is not confirmed by the headlines, and RBC's $11 target is below the current price. BlackBerry's multi-year compounding case (QNX, auto software) is plausible but not proven by these inputs, so wait for a pullback toward $11-12.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,137 in / 481 out tokens; claude-sonnet-5-5: 1 calls, 1,560 in / 236 out tokens
+
+---
