@@ -1,0 +1,36 @@
+name: Lobbying Growth Report
+
+# Read-only (2026-12-19): ranks the companies seen in Congress/insider filings by quarter-over-quarter growth in federal
+# lobbying spend (Senate LDA database) and commits reports/lobbying_growth.md / .json. Never places trades and never
+# commits the ledger. Slow on purpose: the Senate API allows about 15 requests a minute without a key.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build the screen (read-only)
+        env:
+          LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
+          DB_PATH: "data/ledger.db"
+        run: python -m src.lobbying_growth
+      - name: Commit report
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -- data/  # the report only reads the ledger; drop cache and migration writes
+          git add reports/lobbying_growth.md reports/lobbying_growth.json
+          git diff --staged --quiet || (git commit -m "lobbying growth: update report [skip netlify]" && git pull --rebase && git push)

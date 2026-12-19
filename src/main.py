@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, danelfin, database as db, desk_store, market, performance, score_test, track_record
+from src import broker, config, danelfin, database as db, desk_store, govdata, market, performance, score_test, track_record
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -377,6 +377,15 @@ def evaluate_pending(today: date, log: List[str], client: Optional[Any] = None,
     for row in queue[: config.MAX_AI_EVALUATIONS_PER_RUN]:
         is_congress = (row.get("filer_type") or "congress") == "congress"
         filing = dict(row, committees=committees.get(row["member_slug"], []) if is_congress else [])
+        if (row.get("filer_type") or "congress") in ("congress", "insider"):
+            try:
+                dc = govdata.convergence(filing, today)  # advisory context for the AI; None = nothing found or read
+            except Exception as e:  # advisory data must never block scoring
+                govdata.failures.append(f"{row['ticker']}: {type(e).__name__}: {e}"[:150])
+                dc = None
+            if dc:
+                filing["signal_context"] = dict(_ctx(row), dc_convergence=dc)
+                db.update_signal_context(row["trade_uid"], filing["signal_context"])
         try:
             ev = evaluate_filing_signal(filing, client=client)
         except AnalystAuthError as e:
@@ -883,6 +892,7 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
     today = now.astimezone(ET).date()
     db.init_db()
     ai_usage.clear()
+    govdata.failures.clear()
     log: List[str] = [f"- Rules version {config.RULES_VERSION}"]
     stats: Dict[str, Any] = {"fetched": 0, "new": 0, "stale": 0, "sells": 0, "skipped": 0, "to_ai": 0,
                              "monitored": 0, "duplicates": 0, "evaluated": 0, "opened": 0, "pol_exits": 0,
@@ -904,6 +914,9 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
     if use_ai:
         congress_catchup(today, log)
         stats["evaluated"] = evaluate_pending(today, log, client=ai_client, health=services)
+        if govdata.failures:  # fail-open: those signals were scored without convergence context
+            log.append(f"- DC convergence: {len(govdata.failures)} lookup(s) failed, scored without it "
+                       f"({'; '.join(govdata.failures[:3])})")
     if trade:
         broker_phase(now, stats, log, health=services)
     record_service_health(services, now)

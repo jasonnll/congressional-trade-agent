@@ -56,6 +56,7 @@ def isolated_env(tmp_path, monkeypatch):
     from src import house_clerk
     monkeypatch.setattr(house_clerk, "read_scanned_ptr", lambda doc, cached: False)  # no AI PDF reads by default
     monkeypatch.setattr(config, "SCREEN_MODEL", "")
+    monkeypatch.setattr(config, "CONVERGENCE_ENABLED", False)  # no lobbying/contract lookups unless a test turns them on
     # The fake broker fills at $200 against $100 fake closes, which would trip the circuit breaker in every test.
     monkeypatch.setattr(config, "BREAKER_MIN_INVESTED", float("inf"))
     # Score-scaled sizing (2026-12-03) is tested in test_score_test.py; elsewhere sizes are the evidence-based ones.
