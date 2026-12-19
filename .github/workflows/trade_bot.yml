@@ -42,6 +42,7 @@ jobs:
           TRACEFOUR_API_KEY: ${{ secrets.TRACEFOUR_API_KEY }}
           # Danelfin AI sleeve (2026-12-04): free key from danelfin.com/pricing/api. Without it the sleeve stays idle.
           DANELFIN_API_KEY: ${{ secrets.DANELFIN_API_KEY }}
+          LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
           DB_PATH: "data/ledger.db"
           DESK_DB_PATH: "data/desk.db"   # read only: the trading desk's holdings, for the ledger check and exits
           # Mirror buys from every House member, not just TARGET_MEMBERS (all are still subject to the entry rules).

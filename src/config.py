@@ -127,6 +127,21 @@ DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall b
 DANELFIN_MAX_CALLS_PER_DAY = 12     # keeps the free tier's 500 calls/month safe even on a bad day
 DANELFIN_TEST_START = "2026-12-04"
 
+# --- DC convergence (2026-12-19, owner's request; the idea behind Quiver's "DC Insider" strategy) -------------------
+# A Congress or insider buy in a company that also lobbies Washington and wins federal contracts is a stronger signal
+# than the buy alone. src/govdata.py looks the company up in the Senate lobbying database and USAspending.gov (free,
+# matched by exact normalized company name, so recall is low and precision high) and the result goes to the AI as
+# context. Advisory only: it adds at most 1 to a score (system prompt), never blocks, forces or sizes a trade, and any
+# failure is fail-open. CONVERGENCE_ENABLED = False turns it off.
+CONVERGENCE_ENABLED = True
+LDA_API_KEY = _secret("LDA_API_KEY")        # optional: raises the Senate API rate limit
+GOVDATA_CACHE_DAYS = 30
+GOVDATA_MAX_PAGES = 4                       # LDA result pages (25 filings each) read per company and year
+GOVDATA_PAUSE_SECONDS = 4.5                 # anonymous LDA limit is about 15 requests a minute
+GOVDATA_QUARTER_SETTLE_DAYS = 30            # a quarter counts once it ended this long ago (LDA reports are due after 20)
+GOVDATA_MIN_LOBBYING_USD = 100_000          # a quarter below this is not "lobbying" for the signal or for growth %
+GOVDATA_MIN_CONTRACT_USD = 10_000_000       # 12 months of federal contracts below this is not "contracts"
+
 # --- AI-rejected sleeve (2026-12-11, at the owner's request) ------------------------------------------
 # AI-rejected signals were beating SPY (and the approved ones) in the AI filter check, so they are now traded too, in
 # their own REJECTED sleeve, to see how they do over time. Every buy the AI scored under its filer type's pass mark,
@@ -331,7 +346,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-14.1"  # DESK universe: operating-company stocks + top-performing established crypto only
+RULES_VERSION = "2026-12-19.1"  # DC convergence context for the AI (lobbying + federal contracts); advisory, +1 at most
+# 2026-12-14.1: DESK universe: operating-company stocks + top-performing established crypto only
 # 2026-12-13.2: DESK rotation: a full desk sells its weakest holding for a conviction-8+ buy
 # 2026-12-13.1: new DESK sleeve (4-bot desk, stocks + crypto, $10k cap, long-term holds); no other sleeve changed
 # 2026-12-11.1: new REJECTED sleeve (AI-rejected buys, $100 each, $15k cap); no other sleeve changed

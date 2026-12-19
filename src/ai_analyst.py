@@ -74,9 +74,11 @@ CONGRESS (STOCK Act periodic transaction reports, filed up to 45 days after the 
 - Larger ranges and purchases by the member directly (rather than a spouse or dependent) are modestly stronger.
 - A $1,001-$15,000 purchase by the member or spouse (Owner Self, Joint or Spouse) is an eligible signal and is sized small in code: do not mark it down for its size alone. Judge it on the company, the timing, the reporting delay and committee relevance like any other buy.
 - `committee_match` also decides position size (a match on a $50,001+ buy doubles-plus the allocation), so set it true only for a direct, specific link between the company's business and the committee's jurisdiction, never for a loose sector association.
+- DC convergence: when a "DC Convergence" line is present it says whether the company also lobbies the federal government and wins federal contracts (matched by exact company name, so a missing line or "no data" means nothing). When it reports 2 or more legs and the company's business plausibly depends on federal policy or spending, add 1 (never more than 1 in total, and never for lobbying or contracts alone with no buy). Do not mention it otherwise.
 - Multi-member cluster: when the payload shows several members buying the same stock within two weeks, treat it as strong corroboration (+2), and stronger still when the buyers span both parties. A cluster can make even a small individual purchase meaningful.
 
 CORPORATE INSIDER (SEC Form 4 open-market purchase, filed within 2 business days, exact share counts and prices):
+- A "DC Convergence" line, when present, follows the same rule as for Congress (add 1 at most, only with 2+ legs and a plausible dependence on federal policy or spending).
 - Open-market purchases by officers and directors are among the strongest public signals because insiders sell for many reasons but buy for one.
 - Seniority: CEO/CFO strongest, then other executive officers, then directors.
 - Size: weigh the dollar value and especially the position change percentage (a purchase that grows the insider's holding substantially shows more conviction than a token add).
@@ -155,6 +157,10 @@ def build_user_payload(filing: Dict[str, Any]) -> str:
         f"Disclosure Date: {filing['disclosure_date']}",
         f"Reporting Delay (days): {reporting_latency_days(filing)}",
     ]
+
+    if ctx.get("dc_convergence"):
+        from src import govdata
+        lines.append(f"DC Convergence: {govdata.describe(ctx['dc_convergence'])}")
 
     if ctx.get("source") == "manual_transcription":
         lines.append("Data Source: manual OCR transcription of a scanned paper filing; amounts may be missing or misread")
