@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-from src import broker, config, danelfin, database as db, desk_store, govdata, market, performance, score_test, track_record
+from src import broker, config, danelfin, database as db, desk_store, govdata, lobbying_sleeve, market, performance, score_test, track_record
 from src.ai_analyst import USAGE as ai_usage
 from src.ai_analyst import AnalystAuthError, AnalystUnavailable, evaluate_filing_signal, usage_line
 from src.house_clerk import NON_DISCRETIONARY, load_committees, load_leaders
@@ -541,6 +541,8 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
     """Dollar size of a buy: bigger for stronger evidence, never above MAX_NOTIONAL_PER_TRADE."""
     if tier == "DANELFIN":  # equal size for every pick, so the sleeve compares pick for pick
         return min(config.DANELFIN_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
+    if tier == "LOBBYING":  # equal size for every pick
+        return min(config.LOBBYING_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
     if tier == "REJECTED":  # flat size: every AI rejection counts the same, no evidence or score sizing
         return min(config.REJECTED_NOTIONAL, config.MAX_NOTIONAL_PER_TRADE)
     if tier == "INSIDER":
@@ -911,6 +913,12 @@ def run_pipeline(trade: bool = True, use_ai: bool = True, now: Optional[datetime
         except Exception as e:  # an outside data source must never block the rest of the run
             logger.warning("Danelfin picks not queued: %s", e)
             log.append(f"- Danelfin picks not queued: {type(e).__name__}: {e}")
+    if trade or use_ai:  # LOBBYING sleeve (off by default): picks come from the committed Lobbying Growth report
+        try:
+            stats["lobbying_queued"] = lobbying_sleeve.queue_picks(today, log, health=services)
+        except Exception as e:  # must never block the rest of the run
+            logger.warning("Lobbying picks not queued: %s", e)
+            log.append(f"- Lobbying picks not queued: {type(e).__name__}: {e}")
     if use_ai:
         congress_catchup(today, log)
         stats["evaluated"] = evaluate_pending(today, log, client=ai_client, health=services)

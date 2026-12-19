@@ -35,7 +35,8 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "INSIDER_SLEEVE_EXPOSURE", 7500.0)
     monkeypatch.setattr(config, "DANELFIN_SLEEVE_EXPOSURE", 5000.0)
     monkeypatch.setattr(config, "SLEEVE_CAPS", {"STANDARD": 5000.0, "HIGH": 5000.0, "INSIDER": 7500.0, "DANELFIN": 5000.0,
-                                                 "REJECTED": 5000.0})
+                                                 "REJECTED": 5000.0, "LOBBYING": 5000.0})
+    monkeypatch.setattr(config, "LOBBYING_SLEEVE_EXPOSURE", 5000.0)
     monkeypatch.setattr(config, "REJECTED_SLEEVE_EXPOSURE", 5000.0)
     monkeypatch.setattr(config, "TRACK_RECORD_PATH", str(tmp_path / "backtest.json"))  # no member lags unless a test says so
     monkeypatch.setattr(config, "ALPACA_API_KEY", "test-key")
