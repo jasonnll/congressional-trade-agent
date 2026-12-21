@@ -1695,3 +1695,14 @@ Flagged 3, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-21 17:52 UTC (PAPER)
+Flagged 1, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -34%, AAVE -38%, LINK -41%, ETH -46%, BTC -48%, AVAX -49%
+- Scout checked 13 stocks and 6 coins; flagged ASTS 5.9x
+- **ASTS** 5.9x vol, +14.0% | News: A single headline reports AST SpaceMobile is exploring direct-to-laptop satellite broadband, which is a plausible catalyst for the 14% move on 5.9x volume, though it is only an exploratory report and no other news is provided. | Charts: entry 32.06, target 35.45, stop 25.75, R:R 0.54 | Skeptic: **WAIT**: Reward:risk to the first target is 0.54 against the desk minimum of 1.5 (entry 32.06, target 35.45, stop 25.75). The stock is 20.1% above its 20-day average of 26.70 and up 37% in 5 days on a single exploratory headline, so this is chasing a spike. The long-term story (direct-to-device satellite broadband) is credible, but ASTS is still well below its 60-day high of 65.36 and has been volatile (ATR 2.52), so a pullback entry is better.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,020 in / 172 out tokens; claude-sonnet-5-5: 1 calls, 1,497 in / 196 out tokens
+
+---
