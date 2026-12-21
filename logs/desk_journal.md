@@ -1673,3 +1673,15 @@ Flagged 1, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,020 in / 165 out tokens; claude-sonnet-5-5: 1 calls, 1,494 in / 214 out tokens
 
 ---
+# Desk run - 2026-12-21 15:52 UTC (PAPER)
+Flagged 3, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -34%, AAVE -38%, LINK -41%, ETH -46%, BTC -48%, AVAX -49%
+- Scout checked 12 stocks and 6 coins; flagged ASTS 7.3x, ONDS 2.4x, SNDK 2.2x
+- **ONDS** 2.4x vol, +10.2% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 5.18, target 7.9, stop 4.35, R:R 3.28 | Skeptic: **WAIT**: ONDS is up 39.8% in 5 days and trades 25.1% above its 20-day average ($4.14), with no news in the last 48 hours, so this looks like a chase of a flow-driven spike at $5.18, just under the 20-day high of $5.39. The 3.28 reward:risk clears the 1.5 minimum, but the $4.35 stop sits only about 0.83 below entry (~2.5 ATR) in a stock that just round-tripped from 5.96 to 3.64, so a normal pullback toward the SMA20 would stop it out. Drone/defense is a plausible long-term theme (general knowledge), but the entry is poor and the business case is unverified here.
+- **SNDK** 2.2x vol, -3.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 88.75, target 106.46, stop 79.94, R:R 2.01 | Skeptic: **WAIT**: The stop at 79.94 is only about 1 ATR (8.7) below the 88.75 entry, and the closes swing 5-10% a day (e.g. 101.17 to 90.86), so ordinary noise could trigger it. Volume is 2.23x on a -3.87% day with no news, which looks like selling or flow, and the price is below the 20-day average (89.21). The history also shows an unadjusted ~10x gap (754.98 to 79.25, 60-day high 1800.98), so the data can't be fully trusted. NAND flash is cyclical, so I'd want a wider stop or a clean base before committing.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 2 calls, 2,715 in / 953 out tokens
+
+---
