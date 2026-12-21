@@ -2819,3 +2819,41 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 10 calls, 25,922 in / 4,174 out tokens; claude-sonnet-5-5: 7 calls, 18,138 in / 3,293 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-21 14:35:44 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5262 (new: 3, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1125)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 6
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-21: 68 stock(s) at AI Score 10, 49 already held or queued, 0 new pick(s) queued, 19 wait for room in the sleeve
+- **EVALUATED**: TROX (Srivisal John) | Score: 8 | Should Trade: True | Tier: INSIDER
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying TRONOX: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - *Buy skipped*: TROX (Srivisal John): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ANGX (Sarowitz Steven I), hold up to 180d
+  - *Buy skipped*: LX (illiquid: price $1.01 < $2.00)
+  - *Buy skipped*: IESC (Fouts John Louis): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on TLSI (Stansky Michael P), hold up to 180d
+  - **EXECUTED BUY** (STANDARD sleeve): $50.00 on AKAM (Thomas H. Kean, Jr.), hold up to 90d
+  - **EXECUTED BUY** (STANDARD sleeve): $50.00 on TLN (Thomas H. Kean, Jr.), hold up to 90d
+  - *Buy skipped*: ELUT (illiquid: price $1.05 < $2.00)
+  - *Buy skipped*: PFX (illiquid: $299/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: FSCO (Forman Michael C.): REJECTED sleeve already holds it
+  - *Buy skipped*: YSG (illiquid: $15,578/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on UEC (Abraham Spencer), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on MTZ (Thomas H. Kean, Jr.), hold up to 90d
+  - *Buy skipped*: MDAI (illiquid: price $0.69 < $2.00)
+- Price since trade updated for 3137 of 3205 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+8.91 (+2.46%) vs SPY $+6.48 (+1.79%); closed win rate –%
+- **Performance (Insiders & executive)**: 123 positions, $12,300 / $15,000 open; P&L $+237.51 (+1.73%) vs SPY $+270.40 (+1.97%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-949.07 (-6.33%) vs SPY $+234.67 (+1.56%); closed win rate –%
+- **Performance (AI-rejected signals)**: 46 positions, $4,500 / $15,000 open; P&L $+131.23 (+2.92%) vs SPY $+179.95 (+4.00%); closed win rate –%
+- Market overview: SPY +0.44%, DIA +0.47%, QQQ -0.13%, IWM +0.37% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,647 in / 419 out tokens; claude-sonnet-5-5: 1 calls, 2,647 in / 191 out tokens
+
+---
