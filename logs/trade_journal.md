@@ -2883,3 +2883,31 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-21 22:17:53 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5305 (new: 35, stale: 0, sells: 8, skipped: 23, monitored only: 0, cross-source duplicates: 1125)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-21: 68 stock(s) at AI Score 10, 49 already held or queued, 0 new pick(s) queued, 19 wait for room in the sleeve
+- **EVALUATED**: CRH (Buckley Peter J.) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: MCHP (Sanghi Steve) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ANGX (Sarowitz Steven I) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ANT (John James) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 4 lookup(s) failed, scored without it (lobbying CRH PUBLIC: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying MICROCHIP TECHNOLOGY: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying ANGEL STUDIOS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3177 of 3248 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+8.46 (+2.33%) vs SPY $+6.97 (+1.92%); closed win rate –%
+- **Performance (Insiders & executive)**: 123 positions, $12,300 / $15,000 open; P&L $+173.22 (+1.26%) vs SPY $+288.59 (+2.11%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-928.33 (-6.19%) vs SPY $+257.17 (+1.71%); closed win rate –%
+- **Performance (AI-rejected signals)**: 46 positions, $4,500 / $15,000 open; P&L $+142.25 (+3.16%) vs SPY $+186.47 (+4.14%); closed win rate –%
+- Market overview: SPY +0.58%, DIA +0.39%, QQQ +0.03%, IWM +0.31% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 10,442 in / 1,729 out tokens; claude-sonnet-5-5: 6 calls, 20,631 in / 4,296 out tokens
+
+---
