@@ -2783,3 +2783,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,469 in / 1,454 out tokens; claude-sonnet-5-5: 3 calls, 7,469 in / 1,363 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-21 13:18:01 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5259 (new: 43, stale: 0, sells: 2, skipped: 31, monitored only: 0, cross-source duplicates: 1125)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: SANM (Johnson Susan A); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: SANM (Venkatesh Vishnu); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-21: 68 stock(s) at AI Score 10, 49 already held or queued, 0 new pick(s) queued, 19 wait for room in the sleeve
+- **EVALUATED**: ANGX (Sarowitz Steven I) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: FSCO (Forman Michael C.) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: IESC (Fouts John Louis) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: TLSI (Stansky Michael P) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ELUT (RAKIN KEVIN) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: PFX (Lorber David A) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MDAI (DiMaio John Michael) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: UEC (Abraham Spencer) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 10 lookup(s) failed, scored without it (lobbying ANGEL STUDIOS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying FS CREDIT OPPORTUNITIES: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying LEXINFINTECH: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3134 of 3202 recent filings
+- **Performance (Congress standard)**: 8 positions, $312 / $15,000 open; P&L $+3.96 (+1.27%) vs SPY $+5.11 (+1.64%); closed win rate –%
+- **Performance (Insiders & executive)**: 122 positions, $12,100 / $15,000 open; P&L $+144.30 (+1.06%) vs SPY $+216.90 (+1.59%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-996.01 (-6.64%) vs SPY $+168.77 (+1.13%); closed win rate –%
+- **Performance (AI-rejected signals)**: 44 positions, $4,300 / $15,000 open; P&L $+129.72 (+3.02%) vs SPY $+160.51 (+3.73%); closed win rate –%
+- Market overview: SPY +1.15%, DIA +1.08%, QQQ +1.54%, IWM +0.71% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 25,922 in / 4,174 out tokens; claude-sonnet-5-5: 7 calls, 18,138 in / 3,293 out tokens
+
+---
