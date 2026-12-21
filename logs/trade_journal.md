@@ -2857,3 +2857,29 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,647 in / 419 out tokens; claude-sonnet-5-5: 1 calls, 2,647 in / 191 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-21 19:17:47 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5270 (new: 8, stale: 4, sells: 0, skipped: 4, monitored only: 0, cross-source duplicates: 1125)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: TLSI (Marshall Richard Henry); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TLSI (Marshak Richard); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TLSI (Stevens Jennifer); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: TLSI (Marshak Richard); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-21: 68 stock(s) at AI Score 10, 49 already held or queued, 0 new pick(s) queued, 19 wait for room in the sleeve
+- Price since trade updated for 3143 of 3213 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+7.93 (+2.19%) vs SPY $+6.44 (+1.78%); closed win rate –%
+- **Performance (Insiders & executive)**: 123 positions, $12,300 / $15,000 open; P&L $+167.34 (+1.22%) vs SPY $+267.62 (+1.95%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-927.88 (-6.19%) vs SPY $+231.67 (+1.54%); closed win rate –%
+- **Performance (AI-rejected signals)**: 46 positions, $4,500 / $15,000 open; P&L $+137.68 (+3.06%) vs SPY $+178.78 (+3.97%); closed win rate –%
+- Market overview: SPY +0.41%, DIA +0.30%, QQQ -0.27%, IWM +0.19% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
