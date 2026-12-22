@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 from src import config, database as db
 
 SLEEVE_ORDER = ("STANDARD", "HIGH", "INSIDER", "DANELFIN", "REJECTED")
+SHORT_LABELS = {"DANELFIN": "Danelfin"}
 
 
 def _sleeve(tier: Optional[str]) -> str:
@@ -141,9 +142,13 @@ def portfolio(now: Optional[datetime] = None) -> Dict[str, Any]:
             "total_pnl": _r(unrealized + sum(realized)),
         }
     keys = ("exposure", "cost", "value", "unrealized", "realized", "total_pnl", "cap", "room")
-    total = {k: _r(sum(s[k] for s in sleeves.values())) for k in keys}
-    total.update(holdings=len(holdings), closed=sum(s["closed"] for s in sleeves.values()),
-                 unrealized_pct=_pct(total["unrealized"], total["cost"]), label="All sleeves")
+    # The total row leaves out the benchmark sleeves (config.COMBINED_EXCLUDED_SLEEVES, Danelfin since 2026-12-22).
+    counted = {k: v for k, v in sleeves.items() if k not in config.COMBINED_EXCLUDED_SLEEVES}
+    left_out = ", ".join(SHORT_LABELS.get(k, k) for k in SLEEVE_ORDER if k in config.COMBINED_EXCLUDED_SLEEVES)
+    total = {k: _r(sum(s[k] for s in counted.values())) for k in keys}
+    total.update(holdings=sum(s["holdings"] for s in counted.values()), closed=sum(s["closed"] for s in counted.values()),
+                 unrealized_pct=_pct(total["unrealized"], total["cost"]),
+                 label=f"All sleeves excl. {left_out}" if left_out else "All sleeves")
 
     sells = [{"id": h["id"], "ticker": h["ticker"], "sleeve": h["sleeve"], "filer": h["filer"],
               "filer_type": h["filer_type"], "shares": h["shares"], "value": h["value"], "gain": h["gain"],
