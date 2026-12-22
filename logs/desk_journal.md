@@ -1928,3 +1928,13 @@ Flagged 2, argued 2, bought 0, sold 0
 - **AI usage this run**: claude-sonnet-5-5: 2 calls, 2,711 in / 442 out tokens
 
 ---
+# Desk run - 2026-12-22 16:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -32%, AAVE -35%, LINK -39%, ETH -45%, AVAX -46%, BTC -46%
+- Scout checked 8 stocks and 6 coins; flagged USAR 3.4x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
