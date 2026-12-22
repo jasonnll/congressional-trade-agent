@@ -1916,3 +1916,15 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-22 15:52 UTC (PAPER)
+Flagged 2, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -32%, AAVE -35%, LINK -39%, ETH -45%, AVAX -45%, BTC -46%
+- Scout checked 8 stocks and 6 coins; flagged MP 7.5x, USAR 3.7x
+- **MP** 7.5x vol, +12.8% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 40.43, target 48.63, stop 33.63, R:R 1.21 | Skeptic: **WAIT**: MP (MP Materials, rare earths; general knowledge) is a plausible multi-year story, but reward:risk is only 1.21 vs the desk minimum 1.5. It is also chasing a spike: +12.78% today, +21.9% in 5 days, 10.2% above the 20-day SMA of 36.7, at 7.47x volume with no news, so the volume looks flow-driven. A better entry would be a pullback toward the SMA20 (~36.7).
+- **USAR** 3.7x vol, +8.6% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 5.62, target 8.42, stop 4.2, R:R 1.96 | Skeptic: **WAIT**: USAR (US Rare Earth, a pre-revenue critical minerals story per general knowledge) bounced 8.59% on 3.68x volume with no news, so the flow may be speculative. At $5.625 it is 10.7% below its 20-day average of $6.30 and far under the 60-day high of $14.74. The 5-day gain of 20.1% off a $4.44 low looks like a dead-cat bounce, not a confirmed reversal. Reward:risk of 1.96 passes the 1.5 minimum, but the $4.20 stop is only about 2x ATR ($0.68) and a retest of the $4.44-$4.68 lows would trigger it. Wait for a base or a reclaim of the 20-day average.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 2 calls, 2,711 in / 442 out tokens
+
+---
