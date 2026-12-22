@@ -1948,3 +1948,14 @@ Flagged 1, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-22 18:52 UTC (PAPER)
+Flagged 1, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -33%, AAVE -36%, LINK -39%, ETH -45%, AVAX -46%, BTC -46%
+- Scout checked 10 stocks and 6 coins; flagged USAR 2.2x
+- **USAR** 2.2x vol, +9.1% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 5.65, target 8.42, stop 4.2, R:R 1.91 | Skeptic: **WAIT**: USAR (USA Rare Earth, pre-revenue by my general knowledge) is a speculative rare-earth name with no news behind the 2.22x volume and +9.07% pop. It has bounced +20.6% in 5 days off a 4.44 low and is still 10.3% below its SMA20 (6.30), down from a 60-day high of 14.74. The 1.91 reward:risk clears the 1.5 minimum, but the 1.45 stop (about 2 ATR) sits in a volatile, falling-knife chart, so this is a dead-cat-bounce risk. Wait for a base and a reclaim of the SMA20.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,352 in / 234 out tokens
+
+---
