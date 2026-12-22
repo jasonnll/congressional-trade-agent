@@ -2977,3 +2977,29 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,589 in / 338 out tokens; claude-sonnet-5-5: 1 calls, 2,589 in / 170 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-22 19:17:51 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5292 (new: 11, stale: 1, sells: 3, skipped: 7, monitored only: 0, cross-source duplicates: 1124)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: CRH (Buckley Peter J.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: MCHP (Bjornholt James Eric); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NNI (DUNLAP MICHAEL S); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NNI (DUNLAP MICHAEL S); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-22: 68 stock(s) at AI Score 10, 48 already held or queued, 0 new pick(s) queued, 20 wait for room in the sleeve
+- Price since trade updated for 3220 of 3293 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+4.81 (+1.33%) vs SPY $+4.89 (+1.35%); closed win rate –%
+- **Performance (Insiders & executive)**: 127 positions, $12,800 / $15,000 open; P&L $+82.17 (+0.58%) vs SPY $+218.02 (+1.54%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-938.55 (-6.26%) vs SPY $+171.02 (+1.14%); closed win rate –%
+- **Performance (AI-rejected signals)**: 52 positions, $5,100 / $15,000 open; P&L $+115.58 (+2.27%) vs SPY $+160.04 (+3.14%); closed win rate –%
+- Market overview: SPY -0.58%, DIA -0.19%, QQQ -1.54%, IWM -0.72% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
