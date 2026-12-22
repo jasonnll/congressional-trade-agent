@@ -3003,3 +3003,44 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-22 22:18:04 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5336 (new: 43, stale: 0, sells: 11, skipped: 16, monitored only: 0, cross-source duplicates: 1125)
+- **AI Signals Evaluated**: 16
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: GNL (KAUFFMAN ROBERT I); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-22: 68 stock(s) at AI Score 10, 48 already held or queued, 0 new pick(s) queued, 20 wait for room in the sleeve
+- **EVALUATED**: KOD (BAKER BROS. ADVISORS LP) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XZO (Mitchell Kevin Andrew) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GBDC (Rival Anita J.) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XZO (Baker Brook Armstrong) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BRK.B (Jared Moskowitz) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: ANT (Jared Moskowitz) | Score: 7 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: TRV (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: AXP (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SPCX (Jared Moskowitz) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SEIC (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MNST (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: HCA (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CTAS (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CASY (Jared Moskowitz) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GOOG (Jared Moskowitz) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 16 lookup(s) failed, scored without it (lobbying KODIAK SCIENCES: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying LEXINFINTECH: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying EXZEO: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3263 of 3336 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+5.92 (+1.63%) vs SPY $+5.50 (+1.52%); closed win rate –%
+- **Performance (Insiders & executive)**: 127 positions, $12,800 / $15,000 open; P&L $+61.46 (+0.43%) vs SPY $+238.61 (+1.68%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-907.14 (-6.05%) vs SPY $+196.42 (+1.31%); closed win rate –%
+- **Performance (AI-rejected signals)**: 52 positions, $5,100 / $15,000 open; P&L $+122.82 (+2.41%) vs SPY $+167.74 (+3.29%); closed win rate –%
+- Market overview: SPY -0.40%, DIA -0.03%, QQQ -1.30%, IWM -0.75% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 16 calls, 43,327 in / 7,303 out tokens; claude-sonnet-5-5: 8 calls, 21,309 in / 3,065 out tokens
+
+---
