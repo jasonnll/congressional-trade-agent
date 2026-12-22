@@ -2911,3 +2911,34 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 10,442 in / 1,729 out tokens; claude-sonnet-5-5: 6 calls, 20,631 in / 4,296 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-22 13:17:41 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5278 (new: 31, stale: 0, sells: 1, skipped: 24, monitored only: 0, cross-source duplicates: 1124)
+- **AI Signals Evaluated**: 6
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: HOOD (Bazzano Dara); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-22: 68 stock(s) at AI Score 10, 48 already held or queued, 0 new pick(s) queued, 20 wait for room in the sleeve
+- **EVALUATED**: NNI (DUNLAP MICHAEL S) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: KNOP (Seglem Trygve) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: NNI (DUNLAP MICHAEL S) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: UTI (Coliseum Capital Management, LLC) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NOV (MELCHER PATRICIA B) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 6 lookup(s) failed, scored without it (lobbying NELNET: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying KNOT OFFSHORE PARTNERS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NELNET: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3206 of 3279 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+8.46 (+2.33%) vs SPY $+6.97 (+1.92%); closed win rate –%
+- **Performance (Insiders & executive)**: 123 positions, $12,300 / $15,000 open; P&L $+172.74 (+1.26%) vs SPY $+288.59 (+2.11%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-929.74 (-6.20%) vs SPY $+257.17 (+1.71%); closed win rate –%
+- **Performance (AI-rejected signals)**: 46 positions, $4,500 / $15,000 open; P&L $+142.25 (+3.16%) vs SPY $+186.47 (+4.14%); closed win rate –%
+- Market overview: SPY +0.58%, DIA +0.39%, QQQ +0.03%, IWM +0.31% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 6 calls, 15,600 in / 2,740 out tokens; claude-sonnet-5-5: 8 calls, 21,056 in / 3,755 out tokens
+
+---
