@@ -2942,3 +2942,38 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 6 calls, 15,600 in / 2,740 out tokens; claude-sonnet-5-5: 8 calls, 21,056 in / 3,755 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-22 14:35:47 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5281 (new: 3, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1124)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 10
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-22: 68 stock(s) at AI Score 10, 48 already held or queued, 0 new pick(s) queued, 20 wait for room in the sleeve
+- **EVALUATED**: BORR (Troim Tor Olav) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying BORR DRILLING: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on NNI (DUNLAP MICHAEL S), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on CRH (Buckley Peter J.), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on KNOP (Seglem Trygve), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on MCHP (Sanghi Steve), hold up to 180d
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): REJECTED sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BORR (Troim Tor Olav), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on UTI (Coliseum Capital Management, LLC), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ANGX (Sarowitz Steven I), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NOV (MELCHER PATRICIA B), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NNI (DUNLAP MICHAEL S), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ANT (John James), hold up to 90d
+- Price since trade updated for 3209 of 3282 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+4.04 (+1.11%) vs SPY $+4.92 (+1.36%); closed win rate –%
+- **Performance (Insiders & executive)**: 127 positions, $12,800 / $15,000 open; P&L $+91.56 (+0.64%) vs SPY $+218.72 (+1.54%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-915.20 (-6.10%) vs SPY $+171.77 (+1.15%); closed win rate –%
+- **Performance (AI-rejected signals)**: 52 positions, $5,100 / $15,000 open; P&L $+130.77 (+2.56%) vs SPY $+160.25 (+3.14%); closed win rate –%
+- Market overview: SPY -0.54%, DIA +0.02%, QQQ -1.53%, IWM -0.40% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,589 in / 338 out tokens; claude-sonnet-5-5: 1 calls, 2,589 in / 170 out tokens
+
+---
