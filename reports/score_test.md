@@ -1,6 +1,6 @@
 # Score test: AI 6 vs 7 vs 8+
 
-Generated 2026-12-22 22:18 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
+Generated 2026-12-23 13:17 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
 
 Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Every sleeve sizes by score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $250 per trade). The scoring rubric did not change.
 
@@ -22,12 +22,12 @@ Stock return from the first close on/after the decision date, minus SPY over the
 | Group | Score | Decisions | Approved | Priced | Avg vs SPY | Median vs SPY | Beat SPY |
 |---|---|---|---|---|---|---|---|
 | Congress | 5 or lower (rejected) | 70 | 0 | 57 | -0.46 pts | -1.64 pts | 39% |
-| Congress | 6 | 9 | 9 | 9 (too few) | +3.01 pts | +2.89 pts | 67% |
+| Congress | 6 | 10 | 10 | 9 (too few) | +3.01 pts | +2.89 pts | 67% |
 | Congress | 7 | 1 | 1 | 0 | - | - | - |
 | Congress | 8+ | 0 | 0 | 0 | - | - | - |
-| Insiders & executive | 5 or lower (rejected) | 95 | 0 | 87 | -0.47 pts | -1.26 pts | 39% |
-| Insiders & executive | 6 | 63 | 0 | 54 | -1.85 pts | -1.56 pts | 43% |
-| Insiders & executive | 7 | 94 | 94 | 89 | -1.09 pts | -1.60 pts | 39% |
-| Insiders & executive | 8+ | 28 | 28 | 25 | -1.51 pts | -3.80 pts | 40% |
+| Insiders & executive | 5 or lower (rejected) | 97 | 0 | 87 | -0.47 pts | -1.26 pts | 39% |
+| Insiders & executive | 6 | 67 | 0 | 55 | -1.81 pts | -1.55 pts | 44% |
+| Insiders & executive | 7 | 96 | 96 | 89 | -1.09 pts | -1.60 pts | 39% |
+| Insiders & executive | 8+ | 29 | 29 | 25 | -1.51 pts | -3.80 pts | 40% |
 
 Groups under 20 results are marked *too few*: differences there are noise. Holds run 90-180 days, so early numbers mostly reflect a few weeks of price moves.

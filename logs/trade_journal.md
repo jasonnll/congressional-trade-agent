@@ -3044,3 +3044,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 16 calls, 43,327 in / 7,303 out tokens; claude-sonnet-5-5: 8 calls, 21,309 in / 3,065 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-23 13:17:50 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5359 (new: 51, stale: 0, sells: 19, skipped: 22, monitored only: 0, cross-source duplicates: 1112)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: INTR (de Souza Maia Maria Fernanda Nazareth Teixeira); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: NVDA (John Boozman) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: DMRA (Fairmount Funds Management LLC) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NAT (Hansson Alexander) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLSI (Hallock Kenneth) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PSUS (Bakst Evan) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: JUSH (Cacioppo James) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: AOUT (Gluchowski Gregory J. Jr.) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XZO (Bulku Suela) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TSM (Hsu Kuo-Chin) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 10 lookup(s) failed, scored without it (lobbying NVIDIA: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying DAMORA THERAPEUTICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NORDIC AMERICAN TANKERS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3291 of 3368 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+5.92 (+1.63%) vs SPY $+5.50 (+1.52%); closed win rate –%
+- **Performance (Insiders & executive)**: 127 positions, $12,800 / $15,000 open; P&L $+61.46 (+0.43%) vs SPY $+238.61 (+1.68%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-907.14 (-6.05%) vs SPY $+196.42 (+1.31%); closed win rate –%
+- **Performance (AI-rejected signals)**: 52 positions, $5,100 / $15,000 open; P&L $+121.53 (+2.38%) vs SPY $+167.74 (+3.29%); closed win rate –%
+- Market overview: SPY -0.40%, DIA -0.03%, QQQ -1.30%, IWM -0.75% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 26,784 in / 4,214 out tokens; claude-sonnet-5-5: 9 calls, 24,187 in / 3,315 out tokens
+
+---
