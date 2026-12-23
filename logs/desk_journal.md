@@ -2162,3 +2162,15 @@ Flagged 4, argued 3, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,067 in / 182 out tokens; claude-sonnet-5-5: 3 calls, 4,235 in / 590 out tokens
 
 ---
+# Desk run - 2026-12-23 15:52 UTC (PAPER)
+Flagged 5, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -39%, LTC -42%, LINK -42%, ETH -44%, AVAX -45%, BTC -45%
+- Scout checked 10 stocks and 6 coins; flagged NUAI 6.8x, MP 6.0x, UUUU 5.7x, USAR 5.7x, SPCX 2.1x
+- **MP** 6.0x vol, +7.3% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 43.84, target 48.63, stop 36.62, R:R 0.66 | Skeptic: **WAIT**: MP (MP Materials, a rare-earth producer, per general knowledge) may have a real multi-year story, but at $43.84 it is 18.1% above its 20-day average after a 34.8% 5-day run on 5.97x volume with no news, so this looks like chasing flow. Reward:risk to the $48.63 target is 0.66 against the desk minimum of 1.5, and the $36.62 stop is a wide 7.22 below entry.
+- **SPCX** 2.1x vol, +5.7% | News: Most likely the Starship Flight 16 success and the distribution of SpaceX shares to Trump Account holders, which is fresh attention on the name; the index inclusion may add passive demand, but none of these headlines state a direct cause for today's +5.7% move. | Charts: entry 158.95, target 176.39, stop 141.97, R:R 1.03 | Skeptic: **WAIT**: Reward:risk to the first target is 1.03 (target 176.39 vs stop 141.97), below the desk minimum of 1.5. Price is also 11.8% above the 20-day average of 142.14, up 8% in 5 days on 2.09x volume, with no headline stating a direct cause for today's +5.7%, so this is chasing a spike near the 20-day high of 159.88.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,239 in / 318 out tokens; claude-sonnet-5-5: 2 calls, 3,014 in / 323 out tokens
+
+---
