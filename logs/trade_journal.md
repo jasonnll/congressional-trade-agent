@@ -3170,3 +3170,31 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 7 calls, 18,830 in / 4,109 out tokens; claude-sonnet-5-5: 5 calls, 13,410 in / 2,445 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-23 22:17:52 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8433 (new: 13, stale: 0, sells: 1, skipped: 9, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: BETA (Hunter Mark William); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: RCT (Senn Nikolaus Beat) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NXRT (DONDERO JAMES D) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: FBLG (Lewis Jon Slade) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 3 lookup(s) failed, scored without it (lobbying REDCLOUD: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NEXPOINT RESIDENTIAL TRUST: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying FIBROBIOLOGICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6212 of 6366 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+14.91 (+3.22%) vs SPY $+8.45 (+1.83%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+143.57 (+0.99%) vs SPY $+342.61 (+2.35%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-857.76 (-5.72%) vs SPY $+318.64 (+2.12%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.83 (+1.94%) vs SPY $+210.23 (+3.05%); closed win rate –%
+- Market overview: SPY +0.80%, DIA +0.61%, QQQ +1.20%, IWM +0.46% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,785 in / 1,371 out tokens; claude-sonnet-5-5: 1 calls, 2,586 in / 365 out tokens
+
+---
