@@ -2149,3 +2149,16 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-23 14:52 UTC (PAPER)
+Flagged 4, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -39%, LTC -42%, LINK -43%, ETH -44%, BTC -45%, AVAX -45%
+- Scout checked 11 stocks and 6 coins; flagged NUAI 3.4x, UUUU 2.9x, USAR 2.7x, MP 2.2x
+- **NUAI** 3.4x vol, +14.3% | News: The move is most likely driven by the announced 15-year powered land lease for 180 MW of data center capacity (about $5.2 billion in contract value) by subsidiary Texas Critical Data Centers LLC. | Charts: entry 5.84, target 6.97, stop 4.07, R:R 0.64 | Skeptic: **SKIP**: Reward:risk to the first target is 0.64 against the desk minimum of 1.5 (entry 5.84, target 6.97 = +1.13 vs stop 4.07 = -1.77). The stock is also extended: +16.2% above its 20-day SMA of 5.03, up 24.9% in 5 days, and has gone from 2.33 to 5.84 in 30 sessions, with a -25% single-day drop (5.34 to 3.98) showing how violent its swings are. The $5.2B lease headline is bullish, but this is a small-cap, speculative data-center/energy story and the lease is a chase at the spike.
+- **UUUU** 2.9x vol, +12.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 6.88, target 11.56, stop 5.67, R:R 3.88 | Skeptic: **WAIT**: UUUU (Energy Fuels, uranium/rare earths, general knowledge) is a plausible multi-year theme, but at $6.88 it is 19.2% above its 20-day average ($5.77) after a 34% 5-day run and a 12.9% pop on 2.85x volume with no news in 48 hours, which looks like flow-driven chasing. The 3.88 reward:risk depends on a stop at $5.67, which is 1.2 away (about 2.5 ATR), so a normal pullback toward the SMA20 would hit it.
+- **USAR** 2.7x vol, +19.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 6.67, target 8.42, stop 4.87, R:R 0.98 | Skeptic: **SKIP**: Reward:risk is 0.98 against the desk minimum of 1.5 (target 8.42 vs stop 4.87, about $1.75 upside against $1.80 risk). The stock is up 19.87% today and 50.1% in 5 days on 2.74x volume with no news, so this looks like a flow-driven bounce off 4.44 and still sits well below the 60-day high of 14.74.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,067 in / 182 out tokens; claude-sonnet-5-5: 3 calls, 4,235 in / 590 out tokens
+
+---
