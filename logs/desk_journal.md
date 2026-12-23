@@ -2194,3 +2194,15 @@ Flagged 4, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-23 18:52 UTC (PAPER)
+Flagged 4, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -38%, LTC -40%, LINK -42%, AVAX -44%, ETH -44%, BTC -44%
+- Scout checked 12 stocks and 6 coins; flagged UUUU 4.5x, MP 4.5x, USAR 3.9x, NUAI 3.9x
+- **UUUU** 4.5x vol, +13.0% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 6.88, target 11.56, stop 5.67, R:R 3.86 | Skeptic: **WAIT**: UUUU (Energy Fuels, uranium/rare earths, general knowledge) is a plausible multi-year theme, but at $6.88 it is 19.3% above its 20-day average ($5.76), up 34.1% in 5 days and 12.97% today on 4.5x volume with no news, which looks like flow-driven chasing. The 3.86 reward:risk depends on a $5.67 stop only 1.21 away (~2.5 ATR) sitting inside a recent $5.13-$6.43 range, so a normal pullback toward the SMA20 could stop it out.
+- **MP** 4.5x vol, +8.7% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 44.39, target 48.63, stop 37.04, R:R 0.58 | Skeptic: **WAIT**: MP (MP Materials, rare-earth miner; general knowledge) has a credible multi-year story, but the entry is poor: price is 19.5% above the 20-day SMA (37.14) after a 36.5% 5-day run on 4.47x volume with no news, and reward:risk to the 60-day high target (48.63) is only 0.58 against a 1.5 minimum, with a $7.35 stop risk versus $4.24 upside.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 2 calls, 2,721 in / 384 out tokens
+
+---
