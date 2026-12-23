@@ -3080,3 +3080,51 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 10 calls, 26,784 in / 4,214 out tokens; claude-sonnet-5-5: 9 calls, 24,187 in / 3,315 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-23 14:35:44 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5359 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1112)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 19
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on KOD (BAKER BROS. ADVISORS LP), hold up to 180d
+  - *Buy skipped*: JUSH (JUSH not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (STANDARD sleeve): $100.00 on ANT (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on NAT (Hansson Alexander), hold up to 180d
+  - *Buy skipped*: GLSI (GLSI not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DMRA (Fairmount Funds Management LLC), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on XZO (Mitchell Kevin Andrew), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GBDC (Rival Anita J.), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on AOUT (Gluchowski Gregory J. Jr.), hold up to 180d
+  - *Buy skipped*: XZO (Bulku Suela): REJECTED sleeve already holds it
+  - *Buy skipped*: XZO (Baker Brook Armstrong): REJECTED sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on TSM (Hsu Kuo-Chin), hold up to 180d
+  - *Buy skipped*: NVDA (John Boozman): STANDARD sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GOOG (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on PSUS (Bakst Evan), hold up to 180d
+  - *Buy skipped*: LX (illiquid: price $0.97 < $2.00)
+  - *Buy skipped*: YSG (illiquid: $18,193/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SPCX (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CASY (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CTAS (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on HCA (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on MNST (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SEIC (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on AXP (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on TRV (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BRK.B (Jared Moskowitz), hold up to 90d
+- Price since trade updated for 3291 of 3368 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+6.54 (+1.41%) vs SPY $+6.49 (+1.40%); closed win rate –%
+- **Performance (Insiders & executive)**: 129 positions, $13,050 / $15,000 open; P&L $+129.39 (+0.90%) vs SPY $+273.51 (+1.89%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-891.43 (-5.94%) vs SPY $+237.02 (+1.58%); closed win rate –%
+- **Performance (AI-rejected signals)**: 68 positions, $6,700 / $15,000 open; P&L $+124.35 (+1.86%) vs SPY $+182.09 (+2.72%); closed win rate –%
+- Market overview: SPY +0.03%, DIA +0.19%, QQQ -0.09%, IWM +0.17% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
