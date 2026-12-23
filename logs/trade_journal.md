@@ -3128,3 +3128,45 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-23 19:17:40 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8420 (new: 2985, stale: 0, sells: 1269, skipped: 1709, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 7
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: GBDC (Rival Anita J.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (BORGESON JOHN A.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (PERLROTH VICTOR); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (BORGESON JOHN A.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: PSUS (TEACHER RETIREMENT SYSTEM OF TEXAS); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: ANT (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: NVDA (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: META (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: ESOA (REYNOLDS MARSHALL T) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ESOA (REYNOLDS DOUGLAS V) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: DXCM (Byron Donalds) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SBAC (Lucy McBath) | Score: 2 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 7 lookup(s) failed, scored without it (lobbying ANTHROPIC PBC: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NVIDIA: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying META PLATFORMS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ESOA (REYNOLDS MARSHALL T), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ESOA (REYNOLDS DOUGLAS V), hold up to 180d
+  - *Buy skipped*: META (Lucy McBath): STANDARD sleeve already holds it
+  - *Buy skipped*: NVDA (Lucy McBath): STANDARD sleeve already holds it
+  - *Buy skipped*: ANT (Lucy McBath): STANDARD sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DXCM (Byron Donalds), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SBAC (Lucy McBath), hold up to 90d
+- Price since trade updated for 6208 of 6353 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+13.20 (+2.85%) vs SPY $+7.45 (+1.61%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+157.88 (+1.09%) vs SPY $+307.22 (+2.11%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-873.60 (-5.82%) vs SPY $+276.67 (+1.84%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.97 (+1.94%) vs SPY $+195.74 (+2.84%); closed win rate –%
+- Market overview: SPY +0.54%, DIA +0.46%, QQQ +0.79%, IWM +0.28% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 7 calls, 18,830 in / 4,109 out tokens; claude-sonnet-5-5: 5 calls, 13,410 in / 2,445 out tokens
+
+---
