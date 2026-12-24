@@ -2396,3 +2396,14 @@ Flagged 0, argued 0, bought 0, sold 0
 - **AI usage this run**: no AI calls
 
 ---
+# Desk run - 2026-12-24 14:53 UTC (PAPER)
+Flagged 1, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -38%, ETH -41%, BTC -42%, LTC -42%, LINK -43%, AVAX -44%
+- Scout checked 11 stocks and 6 coins; flagged XIFR 9.9x
+- **XIFR** 9.9x vol, +95.7% | News: The likely driver is the definitive agreement to be acquired by an Ares Management infrastructure fund in an all-cash deal valued at $11.00 per unit, though the headlines provided don't show the prior price, so the size of the jump can't be confirmed from them. | Charts: entry 10.79, target 12.56, stop 9.3, R:R 1.2 | Skeptic: **SKIP**: The ~96% jump to $10.79 is a cash-takeout repricing toward the $11.00 deal price, so upside is capped at about $0.21 (~2%) and there is no multi-year compounding left to own. The 1.2 reward:risk is under the desk's 1.5 minimum, and the $9.30 stop is only a deal-break risk guard, with downside to the ~$5.50 pre-deal price.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,043 in / 541 out tokens; claude-sonnet-5-5: 1 calls, 1,511 in / 160 out tokens
+
+---
