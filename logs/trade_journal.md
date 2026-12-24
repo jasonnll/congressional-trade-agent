@@ -3229,3 +3229,35 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 7 calls, 18,235 in / 3,013 out tokens; claude-sonnet-5-5: 5 calls, 13,054 in / 2,462 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-24 14:36:03 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8449 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on GLNG (Staubo Karl Fredrik), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on PRLD (ORBIMED ADVISORS LLC), hold up to 180d
+  - *Buy skipped*: JUSH (JUSH not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GLNG (Troim Tor Olav), hold up to 180d
+  - *Buy skipped*: RAVE (illiquid: $3,644/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): REJECTED sleeve already holds it
+  - *Buy skipped*: DKI (illiquid: price $1.02 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NXRT (DONDERO JAMES D), hold up to 180d
+  - *Buy skipped*: RCT (illiquid: price $1.07 < $2.00)
+  - *Buy skipped*: FBLG (illiquid: price $0.04 < $2.00)
+- Price since trade updated for 6229 of 6382 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.72 (+4.70%) vs SPY $+11.22 (+2.43%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+177.32 (+1.20%) vs SPY $+421.45 (+2.85%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-819.27 (-5.46%) vs SPY $+408.57 (+2.72%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+161.53 (+2.28%) vs SPY $+252.03 (+3.55%); closed win rate –%
+- Market overview: SPY +0.51%, DIA +0.58%, QQQ +0.57%, IWM +0.48% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
