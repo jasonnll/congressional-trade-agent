@@ -3198,3 +3198,34 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 3 calls, 7,785 in / 1,371 out tokens; claude-sonnet-5-5: 1 calls, 2,586 in / 365 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-24 13:18:09 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8449 (new: 16, stale: 0, sells: 0, skipped: 9, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 7
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+- **EVALUATED**: PRLD (ORBIMED ADVISORS LLC) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLNG (Troim Tor Olav) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GLNG (Staubo Karl Fredrik) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: DKI (Hong Zhifang) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: JUSH (Cacioppo James) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: RAVE (Rooney Jay) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 7 lookup(s) failed, scored without it (lobbying PRELUDE THERAPEUTICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying GOLAR LNG: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying BLUEROCK PRIVATE REAL ESTATE FUND: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6229 of 6382 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+14.91 (+3.22%) vs SPY $+8.45 (+1.83%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+142.84 (+0.98%) vs SPY $+342.61 (+2.35%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-857.76 (-5.72%) vs SPY $+318.64 (+2.12%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.83 (+1.94%) vs SPY $+210.23 (+3.05%); closed win rate –%
+- Market overview: SPY +0.80%, DIA +0.61%, QQQ +1.20%, IWM +0.46% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 7 calls, 18,235 in / 3,013 out tokens; claude-sonnet-5-5: 5 calls, 13,054 in / 2,462 out tokens
+
+---
