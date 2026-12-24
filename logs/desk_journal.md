@@ -2418,3 +2418,14 @@ Flagged 2, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,361 in / 252 out tokens
 
 ---
+# Desk run - 2026-12-24 16:52 UTC (PAPER)
+Flagged 3, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -38%, BTC -41%, ETH -41%, LTC -42%, LINK -43%, AVAX -43%
+- Scout checked 11 stocks and 6 coins; flagged XIFR 11.9x, MSTR 2.9x, IREN 2.2x
+- **IREN** 2.2x vol, +8.3% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 13.7, target 17.16, stop 10.75, R:R 1.17 | Skeptic: **SKIP**: Reward:risk is 1.17 against the desk minimum of 1.5 (target 17.16 vs stop 10.75 on a 13.70 entry, about +25% vs -22%). The stock is also 69% below its 60-day high of 43.9 and has been choppy, closing between 11.54 and 19.48 over the last 30 sessions. With no news behind the 2.17x volume and 8.3% pop, this looks like a flow-driven bounce in a broken, volatile trend rather than a clean multi-year entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,351 in / 196 out tokens
+
+---
