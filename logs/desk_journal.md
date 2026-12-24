@@ -2407,3 +2407,14 @@ Flagged 1, argued 1, bought 0, sold 0
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,043 in / 541 out tokens; claude-sonnet-5-5: 1 calls, 1,511 in / 160 out tokens
 
 ---
+# Desk run - 2026-12-24 15:53 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: AAVE -38%, BTC -41%, ETH -41%, LTC -42%, LINK -42%, AVAX -43%
+- Scout checked 10 stocks and 6 coins; flagged XIFR 15.5x, MSTR 2.5x
+- **MSTR** 2.5x vol, +6.1% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 65.12, target 87.33, stop 54.02, R:R 2.0 | Skeptic: **WAIT**: MSTR is a leveraged bitcoin-treasury vehicle (general knowledge) in a steep downtrend: it fell from ~114 to a low near 53.66 and sits 62% below its 60-day high of 170.07. Today's +6.08% on 2.45x volume has no news behind it, so it looks flow-driven and is only a bounce, still below the 20-day SMA of 66.16. The 2.0 R:R relies on a target at the 87.33 20-day high, a 34% rally that needs a full trend reversal, and the 54.02 stop sits just above the recent 53.66 low, where stops get run. Wait for a higher low and a reclaim of the 20-day SMA.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,361 in / 252 out tokens
+
+---
