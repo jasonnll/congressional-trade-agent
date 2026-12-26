@@ -219,7 +219,7 @@ def _sleeve(p: Dict[str, Any]) -> str:
 
 
 def rebuild_history(today: date, closes: Dict[str, Series]) -> List[Dict[str, Any]]:
-    """Daily rows for each sleeve (STANDARD, HIGH, INSIDER) and for ALL, from the first fill to today."""
+    """Daily rows for each sleeve and for ALL (every sleeve except COMBINED_EXCLUDED_SLEEVES), from the first fill."""
     spy = closes.get(BENCHMARK, [])
     positions = [p for p in db.positions_with_filings() if p["entry_price"] is not None]
     if not positions or not spy:
@@ -240,7 +240,8 @@ def rebuild_history(today: date, closes: Dict[str, Series]) -> List[Dict[str, An
                 continue
             exit_day = _day(p["exit_filled_at"] or p["closed_at"]) if p["status"] == "CLOSED" else None
             closed = bool(exit_day and day >= exit_day)
-            for key in ("ALL", _sleeve(p)):
+            sleeve = _sleeve(p)
+            for key in ((sleeve,) if sleeve in config.COMBINED_EXCLUDED_SLEEVES else ("ALL", sleeve)):
                 a = acc[key]
                 a["invested"] += p["notional_amount"]
                 a["value"] += v
@@ -338,6 +339,11 @@ def update(now: datetime, log: Optional[List[str]] = None) -> Dict[str, Any]:
     score_outcomes(today, closes)
     s = summary()
     update_risk_state(s, now, log)
+    t = s["totals"]
+    if t["positions"]:
+        left_out = ", ".join(config.SLEEVE_LABELS.get(k, k) for k in sorted(config.COMBINED_EXCLUDED_SLEEVES))
+        log.append(f"- **Performance (combined, excl. {left_out})**: {t['positions']} positions; P&L "
+                   f"${t['pnl']:+,.2f} ({t['pnl_pct']:+.2f}%) vs SPY ${t['spy_pnl']:+,.2f} ({t['spy_pnl_pct']:+.2f}%)")
     for key, t in s["sleeves"].items():
         if t["positions"]:
             log.append(f"- **Performance ({t['label']})**: {t['positions']} positions, "
@@ -348,7 +354,9 @@ def update(now: datetime, log: Optional[List[str]] = None) -> Dict[str, Any]:
 
 
 def update_risk_state(s: Dict[str, Any], now: datetime, log: List[str]) -> None:
-    """Portfolio circuit breaker: pause new buys when trailing SPY badly, resume after recovery (hysteresis)."""
+    """Portfolio circuit breaker: pause new buys when trailing SPY badly, resume after recovery (hysteresis).
+
+    Reads the combined totals, which leave out COMBINED_EXCLUDED_SLEEVES (Danelfin since 2026-12-22)."""
     t = s["totals"]
     invested = t.get("invested") or 0
     excess_pct = round((t.get("excess") or 0) / invested * 100, 2) if invested else 0.0
@@ -423,7 +431,10 @@ def summary() -> Dict[str, Any]:
             label = p["watchlist_group"] or SOURCE_LABELS.get(p["filer_type"] or "congress", p["filer_type"])
             positions.append({**m, "id": p["id"], "ticker": p["ticker"], "source": label, "sleeve": _sleeve(p),
                               "filer": p["member_name"] or p["member_slug"]})
-    totals = _totals(positions, raw)
+    # Combined figures leave out the benchmark sleeves (COMBINED_EXCLUDED_SLEEVES); they still get their own row.
+    totals = _totals([m for m in positions if m["sleeve"] not in config.COMBINED_EXCLUDED_SLEEVES],
+                     [p for p in raw if _sleeve(p) not in config.COMBINED_EXCLUDED_SLEEVES])
+    totals["excluded_sleeves"] = [config.SLEEVE_LABELS.get(k, k) for k in sorted(config.COMBINED_EXCLUDED_SLEEVES)]
 
     sleeves = {}
     for key, tier in config.TIERS.items():

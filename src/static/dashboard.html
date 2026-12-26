@@ -330,7 +330,7 @@
           <div class="chart-legend" id="chartLegend"></div>
           <div class="chart-wrap" id="chartWrap"><svg id="chart" role="img" aria-label="Return on deployed capital for each sleeve compared with SPY over the same dates"></svg><div class="tip" id="tip"></div></div>
           <details><summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th>Date</th><th>Sleeve</th><th class="num">Invested</th><th class="num">P&amp;L</th><th class="num">Return</th><th class="num">SPY return</th><th class="num">Open</th><th class="num">Closed</th></tr></thead><tbody id="histTable"></tbody></table></div></details>
-          <h3 class="sub" style="margin-top:16px">All sleeves combined</h3>
+          <h3 class="sub" style="margin-top:16px" id="perfCombinedTitle">All sleeves combined</h3>
           <div class="perf-kpis">
             <div><div class="label">Mirror P&amp;L</div><div class="value" id="pPnl">–</div><div class="note" id="pPnlNote"></div></div>
             <div><div class="label">Same $ in SPY</div><div class="value" id="pSpy">–</div><div class="note" id="pSpyNote"></div></div>
@@ -577,6 +577,8 @@ function renderPerf() {
     return;
   }
   const cls = (n) => n > 0 ? "up" : n < 0 ? "down" : "";
+  const leftOut = (t.excluded_sleeves || []).join(", ");
+  $("perfCombinedTitle").textContent = leftOut ? `All sleeves combined, excluding ${leftOut} (shown only as its own sleeve)` : "All sleeves combined";
   $("pPnl").innerHTML = `<span class="${cls(t.pnl)}">${signed(t.pnl)}</span>`;
   $("pPnlNote").textContent = `${pctTxt(t.pnl_pct)} on ${usd0(t.invested)} deployed`;
   $("pSpy").innerHTML = `<span class="${cls(t.spy_pnl)}">${signed(t.spy_pnl)}</span>`;
@@ -798,7 +800,7 @@ function renderScorecard() {
   if (t.positions) {
     const ex = t.pnl_pct != null && t.spy_pnl_pct != null ? t.pnl_pct - t.spy_pnl_pct : null;
     $("scLive").innerHTML = ptsCell(ex);
-    $("scLiveNote").textContent = `${pctTxt(t.pnl_pct)} vs ${pctTxt(t.spy_pnl_pct)} for the S&P · ${t.positions} trades, all sleeves · too early to judge`;
+    $("scLiveNote").textContent = `${pctTxt(t.pnl_pct)} vs ${pctTxt(t.spy_pnl_pct)} for the S&P · ${t.positions} trades, all sleeves${(t.excluded_sleeves || []).length ? ` except ${t.excluded_sleeves.join(", ")}` : ""} · too early to judge`;
   } else { $("scLive").textContent = "–"; $("scLiveNote").textContent = "after the first filled trade"; }
 
   const bySlug = Object.fromEntries(members.map((m) => [m.slug, m]));
