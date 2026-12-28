@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional
 
 from src import config, database as db
 
-SLEEVE_ORDER = ("STANDARD", "HIGH", "INSIDER", "DANELFIN", "REJECTED")
+SLEEVE_ORDER = ("STANDARD", "HIGH", "INSIDER", "DANELFIN", "LOBBYING", "REJECTED")
 SHORT_LABELS = {"DANELFIN": "Danelfin"}
 
 

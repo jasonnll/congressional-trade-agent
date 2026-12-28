@@ -3044,3 +3044,366 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 16 calls, 43,327 in / 7,303 out tokens; claude-sonnet-5-5: 8 calls, 21,309 in / 3,065 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-23 13:17:50 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5359 (new: 51, stale: 0, sells: 19, skipped: 22, monitored only: 0, cross-source duplicates: 1112)
+- **AI Signals Evaluated**: 10
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: INTR (de Souza Maia Maria Fernanda Nazareth Teixeira); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: NVDA (John Boozman) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: DMRA (Fairmount Funds Management LLC) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NAT (Hansson Alexander) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLSI (Hallock Kenneth) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: PSUS (Bakst Evan) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: JUSH (Cacioppo James) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: AOUT (Gluchowski Gregory J. Jr.) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XZO (Bulku Suela) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: TSM (Hsu Kuo-Chin) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 10 lookup(s) failed, scored without it (lobbying NVIDIA: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying DAMORA THERAPEUTICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NORDIC AMERICAN TANKERS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 3291 of 3368 recent filings
+- **Performance (Congress standard)**: 9 positions, $412 / $15,000 open; P&L $+5.92 (+1.63%) vs SPY $+5.50 (+1.52%); closed win rate –%
+- **Performance (Insiders & executive)**: 127 positions, $12,800 / $15,000 open; P&L $+61.46 (+0.43%) vs SPY $+238.61 (+1.68%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-907.14 (-6.05%) vs SPY $+196.42 (+1.31%); closed win rate –%
+- **Performance (AI-rejected signals)**: 52 positions, $5,100 / $15,000 open; P&L $+121.53 (+2.38%) vs SPY $+167.74 (+3.29%); closed win rate –%
+- Market overview: SPY -0.40%, DIA -0.03%, QQQ -1.30%, IWM -0.75% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 10 calls, 26,784 in / 4,214 out tokens; claude-sonnet-5-5: 9 calls, 24,187 in / 3,315 out tokens
+
+---
+
+# Trade Execution Journal - 2026-12-23 14:35:44 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 5359 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1112)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 19
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on KOD (BAKER BROS. ADVISORS LP), hold up to 180d
+  - *Buy skipped*: JUSH (JUSH not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (STANDARD sleeve): $100.00 on ANT (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on NAT (Hansson Alexander), hold up to 180d
+  - *Buy skipped*: GLSI (GLSI not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DMRA (Fairmount Funds Management LLC), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on XZO (Mitchell Kevin Andrew), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GBDC (Rival Anita J.), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on AOUT (Gluchowski Gregory J. Jr.), hold up to 180d
+  - *Buy skipped*: XZO (Bulku Suela): REJECTED sleeve already holds it
+  - *Buy skipped*: XZO (Baker Brook Armstrong): REJECTED sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on TSM (Hsu Kuo-Chin), hold up to 180d
+  - *Buy skipped*: NVDA (John Boozman): STANDARD sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GOOG (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on PSUS (Bakst Evan), hold up to 180d
+  - *Buy skipped*: LX (illiquid: price $0.97 < $2.00)
+  - *Buy skipped*: YSG (illiquid: $18,193/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SPCX (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CASY (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on CTAS (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on HCA (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on MNST (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SEIC (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on AXP (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on TRV (Jared Moskowitz), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BRK.B (Jared Moskowitz), hold up to 90d
+- Price since trade updated for 3291 of 3368 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+6.54 (+1.41%) vs SPY $+6.49 (+1.40%); closed win rate –%
+- **Performance (Insiders & executive)**: 129 positions, $13,050 / $15,000 open; P&L $+129.39 (+0.90%) vs SPY $+273.51 (+1.89%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-891.43 (-5.94%) vs SPY $+237.02 (+1.58%); closed win rate –%
+- **Performance (AI-rejected signals)**: 68 positions, $6,700 / $15,000 open; P&L $+124.35 (+1.86%) vs SPY $+182.09 (+2.72%); closed win rate –%
+- Market overview: SPY +0.03%, DIA +0.19%, QQQ -0.09%, IWM +0.17% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-23 19:17:40 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8420 (new: 2985, stale: 0, sells: 1269, skipped: 1709, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 7
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: GBDC (Rival Anita J.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (BORGESON JOHN A.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (PERLROTH VICTOR); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KOD (BORGESON JOHN A.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: PSUS (TEACHER RETIREMENT SYSTEM OF TEXAS); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: ANT (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: NVDA (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: META (Lucy McBath) | Score: 6 | Should Trade: True | Tier: STANDARD
+- **EVALUATED**: ESOA (REYNOLDS MARSHALL T) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: ESOA (REYNOLDS DOUGLAS V) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: DXCM (Byron Donalds) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: SBAC (Lucy McBath) | Score: 2 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 7 lookup(s) failed, scored without it (lobbying ANTHROPIC PBC: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NVIDIA: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying META PLATFORMS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on ESOA (REYNOLDS MARSHALL T), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on ESOA (REYNOLDS DOUGLAS V), hold up to 180d
+  - *Buy skipped*: META (Lucy McBath): STANDARD sleeve already holds it
+  - *Buy skipped*: NVDA (Lucy McBath): STANDARD sleeve already holds it
+  - *Buy skipped*: ANT (Lucy McBath): STANDARD sleeve already holds it
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on DXCM (Byron Donalds), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on SBAC (Lucy McBath), hold up to 90d
+- Price since trade updated for 6208 of 6353 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+13.20 (+2.85%) vs SPY $+7.45 (+1.61%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+157.88 (+1.09%) vs SPY $+307.22 (+2.11%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-873.60 (-5.82%) vs SPY $+276.67 (+1.84%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.97 (+1.94%) vs SPY $+195.74 (+2.84%); closed win rate –%
+- Market overview: SPY +0.54%, DIA +0.46%, QQQ +0.79%, IWM +0.28% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 7 calls, 18,830 in / 4,109 out tokens; claude-sonnet-5-5: 5 calls, 13,410 in / 2,445 out tokens
+
+---
+
+# Trade Execution Journal - 2026-12-23 22:17:52 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8433 (new: 13, stale: 0, sells: 1, skipped: 9, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: BETA (Hunter Mark William); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-23: 68 stock(s) at AI Score 10, 47 already held or queued, 0 new pick(s) queued, 21 wait for room in the sleeve
+- **EVALUATED**: RCT (Senn Nikolaus Beat) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: NXRT (DONDERO JAMES D) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: FBLG (Lewis Jon Slade) | Score: 3 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 3 lookup(s) failed, scored without it (lobbying REDCLOUD: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying NEXPOINT RESIDENTIAL TRUST: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying FIBROBIOLOGICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6212 of 6366 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+14.91 (+3.22%) vs SPY $+8.45 (+1.83%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+143.57 (+0.99%) vs SPY $+342.61 (+2.35%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-857.76 (-5.72%) vs SPY $+318.64 (+2.12%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.83 (+1.94%) vs SPY $+210.23 (+3.05%); closed win rate –%
+- Market overview: SPY +0.80%, DIA +0.61%, QQQ +1.20%, IWM +0.46% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,785 in / 1,371 out tokens; claude-sonnet-5-5: 1 calls, 2,586 in / 365 out tokens
+
+---
+
+# Trade Execution Journal - 2026-12-24 13:18:09 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8449 (new: 16, stale: 0, sells: 0, skipped: 9, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 7
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+- **EVALUATED**: PRLD (ORBIMED ADVISORS LLC) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GLNG (Troim Tor Olav) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: GLNG (Staubo Karl Fredrik) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: DKI (Hong Zhifang) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: JUSH (Cacioppo James) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: RAVE (Rooney Jay) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 7 lookup(s) failed, scored without it (lobbying PRELUDE THERAPEUTICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying GOLAR LNG: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying BLUEROCK PRIVATE REAL ESTATE FUND: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6229 of 6382 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+14.91 (+3.22%) vs SPY $+8.45 (+1.83%); closed win rate –%
+- **Performance (Insiders & executive)**: 130 positions, $13,150 / $15,000 open; P&L $+142.84 (+0.98%) vs SPY $+342.61 (+2.35%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-857.76 (-5.72%) vs SPY $+318.64 (+2.12%); closed win rate –%
+- **Performance (AI-rejected signals)**: 70 positions, $7,000 / $15,000 open; P&L $+133.83 (+1.94%) vs SPY $+210.23 (+3.05%); closed win rate –%
+- Market overview: SPY +0.80%, DIA +0.61%, QQQ +1.20%, IWM +0.46% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 7 calls, 18,235 in / 3,013 out tokens; claude-sonnet-5-5: 5 calls, 13,054 in / 2,462 out tokens
+
+---
+
+# Trade Execution Journal - 2026-12-24 14:36:03 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8449 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 4
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on GLNG (Staubo Karl Fredrik), hold up to 180d
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on PRLD (ORBIMED ADVISORS LLC), hold up to 180d
+  - *Buy skipped*: JUSH (JUSH not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on GLNG (Troim Tor Olav), hold up to 180d
+  - *Buy skipped*: RAVE (illiquid: $3,644/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): REJECTED sleeve already holds it
+  - *Buy skipped*: DKI (illiquid: price $1.02 < $2.00)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on NXRT (DONDERO JAMES D), hold up to 180d
+  - *Buy skipped*: RCT (illiquid: price $1.07 < $2.00)
+  - *Buy skipped*: FBLG (illiquid: price $0.04 < $2.00)
+- Price since trade updated for 6229 of 6382 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.72 (+4.70%) vs SPY $+11.22 (+2.43%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+177.32 (+1.20%) vs SPY $+421.45 (+2.85%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-819.27 (-5.46%) vs SPY $+408.57 (+2.72%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+161.53 (+2.28%) vs SPY $+252.03 (+3.55%); closed win rate –%
+- Market overview: SPY +0.51%, DIA +0.58%, QQQ +0.57%, IWM +0.48% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-24 19:18:08 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8452 (new: 3, stale: 2, sells: 1, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: NXRT (DONDERO JAMES D); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NXRT (Mitts Brian); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: NXRT (Mitts Brian); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6232 of 6385 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.79 (+4.71%) vs SPY $+12.04 (+2.60%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+250.87 (+1.70%) vs SPY $+444.55 (+3.00%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-752.01 (-5.01%) vs SPY $+435.54 (+2.90%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+178.78 (+2.52%) vs SPY $+264.27 (+3.72%); closed win rate –%
+- Market overview: SPY +0.76%, DIA +0.87%, QQQ +0.39%, IWM +0.41% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-24 22:18:00 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8453 (new: 1, stale: 0, sells: 1, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-24: 68 stock(s) at AI Score 10, 45 already held or queued, 0 new pick(s) queued, 23 wait for room in the sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6233 of 6386 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.79 (+4.71%) vs SPY $+12.04 (+2.60%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+250.87 (+1.70%) vs SPY $+444.55 (+3.00%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-752.01 (-5.01%) vs SPY $+435.54 (+2.90%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+178.78 (+2.52%) vs SPY $+264.27 (+3.72%); closed win rate –%
+- Market overview: SPY +0.76%, DIA +0.87%, QQQ +0.39%, IWM +0.41% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-28 13:18:20 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8238 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6222 of 6375 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.79 (+4.71%) vs SPY $+12.04 (+2.60%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+250.12 (+1.69%) vs SPY $+444.55 (+3.00%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-757.48 (-5.05%) vs SPY $+435.54 (+2.90%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+178.78 (+2.52%) vs SPY $+264.27 (+3.72%); closed win rate –%
+- Market overview: SPY +0.76%, DIA +0.87%, QQQ +0.39%, IWM +0.41% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-28 14:36:28 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8239 (new: 1, stale: 0, sells: 0, skipped: 1, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- Price since trade updated for 6223 of 6376 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+16.32 (+3.53%) vs SPY $+9.00 (+1.95%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+202.90 (+1.37%) vs SPY $+355.74 (+2.40%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-760.26 (-5.07%) vs SPY $+335.82 (+2.24%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+166.28 (+2.34%) vs SPY $+216.65 (+3.05%); closed win rate –%
+- Market overview: SPY -0.63%, DIA -0.35%, QQQ -0.91%, IWM -0.10% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-28 19:17:41 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8243 (new: 4, stale: 0, sells: 0, skipped: 3, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: anthropic**: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- AI evaluation stopped: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces. 1 signal(s) wait for the next run.
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying YATSEN: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Price since trade updated for 6227 of 6380 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+18.75 (+4.05%) vs SPY $+11.19 (+2.42%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+259.81 (+1.76%) vs SPY $+420.36 (+2.84%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-752.70 (-5.02%) vs SPY $+407.82 (+2.72%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+170.57 (+2.40%) vs SPY $+251.18 (+3.54%); closed win rate –%
+- Market overview: SPY -0.22%, DIA -0.02%, QQQ -0.28%, IWM -0.27% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
+
+# Trade Execution Journal - 2026-12-28 22:17:38 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8246 (new: 3, stale: 0, sells: 1, skipped: 1, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: anthropic**: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: NOV (Donadio Marcela E); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- AI evaluation stopped: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces. 2 signal(s) wait for the next run.
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying YATSEN: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6230 of 6383 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+18.86 (+4.08%) vs SPY $+11.14 (+2.41%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+284.73 (+1.92%) vs SPY $+417.73 (+2.82%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-749.09 (-4.99%) vs SPY $+404.82 (+2.70%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+171.70 (+2.42%) vs SPY $+249.94 (+3.52%); closed win rate –%
+- Market overview: SPY -0.20%, DIA -0.10%, QQQ -0.17%, IWM -0.26% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
