@@ -3310,3 +3310,26 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-28 13:18:20 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8238 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6222 of 6375 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.79 (+4.71%) vs SPY $+12.04 (+2.60%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+250.12 (+1.69%) vs SPY $+444.55 (+3.00%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-757.48 (-5.05%) vs SPY $+435.54 (+2.90%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+178.78 (+2.52%) vs SPY $+264.27 (+3.72%); closed win rate –%
+- Market overview: SPY +0.76%, DIA +0.87%, QQQ +0.39%, IWM +0.41% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
