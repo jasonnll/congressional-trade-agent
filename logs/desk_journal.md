@@ -1,13 +1,3 @@
-# Desk run - 2026-12-16 04:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -21%, BCH -22%, AVAX -26%, AAVE -32%, LINK -38%, ADA -40%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-16 05:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3037,6 +3027,16 @@ Flagged 1, argued 1, bought 0, sold 0
 - Top crypto by 90-day return: LTC -40%, BCH -41%, BTC -42%, ETH -42%, AAVE -44%, LINK -49%
 - Scout checked 9 stocks and 6 coins; flagged USAR 2.7x
 - **USAR** 2.7x vol, +7.6% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 6.55, target 8.42, stop 4.68, R:R 0.99 | Skeptic: **BLOCKED**: Skeptic unavailable: AnalystAuthError: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401)
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-28 16:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-19.1
+- Top crypto by 90-day return: LTC -41%, BCH -41%, BTC -42%, ETH -42%, AAVE -44%, LINK -49%
+- Scout checked 8 stocks and 6 coins; flagged USAR 2.4x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
 
