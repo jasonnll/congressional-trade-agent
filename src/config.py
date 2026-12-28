@@ -107,6 +107,7 @@ TIME_STOP_DAYS = 90                 # default holding period (Congress standard 
 BASE_NOTIONAL = 100.00
 SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-conviction",
                  "INSIDER": "Insiders & executive", "DANELFIN": "Danelfin AI picks",
+                 "LOBBYING": "Lobbying growth picks",
                  "REJECTED": "AI-rejected signals", "DESK": "Trading desk (4 bots)"}
 
 # --- Danelfin AI sleeve (2026-12-04, at the owner's request) ----------------------------------------
@@ -126,6 +127,20 @@ DANELFIN_MIN_AISCORE = 10
 DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall back to the latest of these days
 DANELFIN_MAX_CALLS_PER_DAY = 12     # keeps the free tier's 500 calls/month safe even on a bad day
 DANELFIN_TEST_START = "2026-12-04"
+
+# --- LOBBYING sleeve (2026-12-19, owner's request; Quiver's Lobbying Spending Growth idea) ---------------------------
+# Buys the top companies of reports/lobbying_growth.json (src/lobbying_growth.py, built by the "Lobbying Growth Report"
+# workflow) for LOBBYING_NOTIONAL each, held LOBBYING_HOLD_DAYS (long holds by design: never under 60 days). DISABLED
+# until the owner turns it on, after the first live report has been checked against lda.senate.gov. A report older than
+# LOBBYING_REPORT_MAX_AGE_DAYS queues nothing. Liquidity floor and circuit breaker apply; no Claude score. It is a
+# measurement sleeve for the sector cap (SECTOR_CAP_EXEMPT_SLEEVES): neither checked nor counted, so adding it, on or
+# off, never changes the cap the other sleeves live under.
+LOBBYING_SLEEVE_ENABLED = False
+LOBBYING_NOTIONAL = 200.00
+LOBBYING_SLEEVE_EXPOSURE = 15000.00
+LOBBYING_HOLD_DAYS = 90
+LOBBYING_REPORT_PATH = "reports/lobbying_growth.json"
+LOBBYING_REPORT_MAX_AGE_DAYS = 35
 
 # --- DC convergence (2026-12-19, owner's request; the idea behind Quiver's "DC Insider" strategy) -------------------
 # A Congress or insider buy in a company that also lobbies Washington and wins federal contracts is a stronger signal
@@ -215,6 +230,7 @@ TIERS = {
     "HIGH": {"notional": 250.00, "max_lag_days": 45, "time_stop_days": 180},
     "INSIDER": {"notional": BASE_NOTIONAL, "max_lag_days": None, "time_stop_days": 180},
     "DANELFIN": {"notional": DANELFIN_NOTIONAL, "max_lag_days": None, "time_stop_days": DANELFIN_HOLD_DAYS},
+    "LOBBYING": {"notional": LOBBYING_NOTIONAL, "max_lag_days": None, "time_stop_days": LOBBYING_HOLD_DAYS},
     # Hold shown for the sleeve; each position gets its approved twin's hold (main.hold_days).
     "REJECTED": {"notional": REJECTED_NOTIONAL, "max_lag_days": None, "time_stop_days": TIME_STOP_DAYS},
 }
@@ -222,7 +238,7 @@ TIERS = {
 # extension): outside pickers measured exactly as they pick.
 UNFILTERED_SLEEVES = {"DANELFIN"}
 # Sleeves the sector cap neither checks nor counts (measurement sleeves that must not crowd out the others).
-SECTOR_CAP_EXEMPT_SLEEVES = UNFILTERED_SLEEVES | {"REJECTED"}
+SECTOR_CAP_EXEMPT_SLEEVES = UNFILTERED_SLEEVES | {"REJECTED", "LOBBYING"}
 # Position size by signal strength (all within MAX_NOTIONAL_PER_TRADE):
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
 # Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
@@ -257,7 +273,8 @@ MIN_IEX_DOLLAR_VOLUME = 25_000.00
 LIQUIDITY_LOOKBACK_DAYS = 20
 # Budget per sleeve (sum of its open positions). The two Congress sleeves share MAX_SLEEVE_EXPOSURE.
 SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "INSIDER": INSIDER_SLEEVE_EXPOSURE,
-               "DANELFIN": DANELFIN_SLEEVE_EXPOSURE, "REJECTED": REJECTED_SLEEVE_EXPOSURE}
+               "DANELFIN": DANELFIN_SLEEVE_EXPOSURE, "REJECTED": REJECTED_SLEEVE_EXPOSURE,
+               "LOBBYING": LOBBYING_SLEEVE_EXPOSURE}
 HIGH_CONVICTION_MIN_AMOUNT_USD = 50_001.00
 HIGH_CONVICTION_MIN_SCORE = 9
 # Track-record rule (2026-12-05, owner's request): a Congress member whose past buys clearly trailed SPY in the
@@ -346,7 +363,9 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-19.1"  # DC convergence context for the AI (lobbying + federal contracts); advisory, +1 at most
+RULES_VERSION = "2026-12-19.2"  # new LOBBYING sleeve (off by default); no other sleeve changed
+# 2026-12-19.2: new LOBBYING sleeve (Lobbying Growth report picks, $200 each, $15k cap, 90-day hold), disabled until the owner turns it on
+# 2026-12-19.1: DC convergence context for the AI (lobbying + federal contracts); advisory, +1 at most
 # 2026-12-14.1: DESK universe: operating-company stocks + top-performing established crypto only
 # 2026-12-13.2: DESK rotation: a full desk sells its weakest holding for a conviction-8+ buy
 # 2026-12-13.1: new DESK sleeve (4-bot desk, stocks + crypto, $10k cap, long-term holds); no other sleeve changed
