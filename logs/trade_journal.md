@@ -3380,3 +3380,30 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-28 22:17:38 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8246 (new: 3, stale: 0, sells: 1, skipped: 1, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: anthropic**: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces
+- Rules version 2026-12-19.1
+- *Insider sale noted, position kept*: NOV (Donadio Marcela E); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- AI evaluation stopped: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces. 2 signal(s) wait for the next run.
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying YATSEN: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6230 of 6383 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+18.86 (+4.08%) vs SPY $+11.14 (+2.41%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+284.73 (+1.92%) vs SPY $+417.73 (+2.82%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-749.09 (-4.99%) vs SPY $+404.82 (+2.70%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+171.70 (+2.42%) vs SPY $+249.94 (+3.52%); closed win rate –%
+- Market overview: SPY -0.20%, DIA -0.10%, QQQ -0.17%, IWM -0.26% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
