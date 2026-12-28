@@ -3355,3 +3355,28 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-28 19:17:41 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8243 (new: 4, stale: 0, sells: 0, skipped: 3, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- **SOURCE FAILED: anthropic**: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces
+- Rules version 2026-12-19.1
+- Danelfin ranking 2026-12-28: 68 stock(s) at AI Score 10, 43 already held or queued, 0 new pick(s) queued, 25 wait for room in the sleeve
+- AI evaluation stopped: Anthropic rejected ANTHROPIC_API_KEY (HTTP 401). Check it is pasted without quotes or spaces. 1 signal(s) wait for the next run.
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying YATSEN: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Price since trade updated for 6227 of 6380 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+18.75 (+4.05%) vs SPY $+11.19 (+2.42%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+259.81 (+1.76%) vs SPY $+420.36 (+2.84%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-752.70 (-5.02%) vs SPY $+407.82 (+2.72%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+170.57 (+2.40%) vs SPY $+251.18 (+3.54%); closed win rate –%
+- Market overview: SPY -0.22%, DIA -0.02%, QQQ -0.28%, IWM -0.27% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
