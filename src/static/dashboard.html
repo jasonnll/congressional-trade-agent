@@ -13,7 +13,8 @@
     --dem: #2b5fd9; --rep: #d23a3a; --ind: #7c5cc4;
     --accent: #14171c;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #2e9e6b; --series-4: #8a5cd6; --series-5: #b8860b; --grid: #e2e5ea;
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #2e9e6b; --series-4: #8a5cd6; --series-5: #b8860b;
+  --series-6: #c2417a; --grid: #e2e5ea;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -22,7 +23,8 @@
       --buy: #3ccf91; --buy-bg: #0f2a1f; --sell: #f2894f; --sell-bg: #2e1a10;
       --warn: #e5b84b; --warn-bg: #2b2310; --info: #7ea2ff; --info-bg: #151f38;
       --dem: #6d95ff; --rep: #ff7070; --ind: #ae94ff; --accent: #e8ebef;
-      --series-1: #3987e5; --series-2: #d95926; --series-3: #3fb27f; --series-4: #a07ce8; --series-5: #d4a72c; --grid: #262b33;
+      --series-1: #3987e5; --series-2: #d95926; --series-3: #3fb27f; --series-4: #a07ce8; --series-5: #d4a72c;
+    --series-6: #e2679b; --grid: #262b33;
     }
   }
   .perf-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -602,10 +604,10 @@ function renderPerf() {
   renderSleeves(perf);
 }
 
-const SHORT_SLEEVE = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "Insiders", DANELFIN: "Danelfin AI", REJECTED: "AI-rejected" };
+const SHORT_SLEEVE = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "Insiders", DANELFIN: "Danelfin AI", LOBBYING: "Lobbying", REJECTED: "AI-rejected" };
 const gainCell = (g, pct) => g == null ? '<span class="muted">–</span>'
   : `<span class="${g > 0 ? "up" : g < 0 ? "down" : ""}">${signed(g)}</span>${pct == null ? "" : ` <span class="muted">${pctTxt(pct)}</span>`}`;
-const sleeveTag = (k) => `<span class="nowrap"><span style="color:${(SLEEVE_STYLE[k] || {}).color || "var(--muted)"}">━</span> ${esc(SHORT_SLEEVE[k] || k)}</span>`;
+const sleeveTag = (k) => `<span class="nowrap"><span style="color:${sleeveColor(k)}">━</span> ${esc(SHORT_SLEEVE[k] || k)}</span>`;
 
 function renderPortfolio() {
   const pf = state.pf;
@@ -633,7 +635,7 @@ function renderPortfolio() {
   $("pfEmpty").hidden = all.length > 0;
   $("pfEmpty").textContent = sel ? "This sleeve holds nothing right now." : "No open positions.";
   $("pfHoldings").innerHTML = hs.map((h) => `<tr>
-    <td class="nowrap"><span class="tk">${esc(h.ticker)}</span>${sel ? "" : ` <span title="${esc(SHORT_SLEEVE[h.sleeve] || h.sleeve)} sleeve" style="color:${(SLEEVE_STYLE[h.sleeve] || {}).color}">━</span>`}</td>
+    <td class="nowrap"><span class="tk">${esc(h.ticker)}</span>${sel ? "" : ` <span title="${esc(SHORT_SLEEVE[h.sleeve] || h.sleeve)} sleeve" style="color:${sleeveColor(h.sleeve)}">━</span>`}</td>
     <td class="nowrap">${typeBadge(h.filer_type)}${esc(h.filer)}</td>
     <td class="num">${h.shares == null ? '<span class="muted">unfilled</span>' : Number(h.shares).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td>
     <td class="num">${usd(h.avg_cost)}</td>
@@ -676,14 +678,16 @@ function renderPortfolio() {
 
 const SLEEVE_STYLE = { STANDARD: { color: "var(--series-1)" }, HIGH: { color: "var(--series-2)" },
                        INSIDER: { color: "var(--series-3)" }, DANELFIN: { color: "var(--series-4)" },
-                       REJECTED: { color: "var(--series-5)" } };
+                       REJECTED: { color: "var(--series-5)" }, LOBBYING: { color: "var(--series-6)" } };
+// A sleeve without a style (a new one) is drawn in grey instead of breaking the page.
+const sleeveColor = (k) => (SLEEVE_STYLE[k] || {}).color || "var(--muted)";
 const pctOf = (num, den) => den ? (num / den) * 100 : null;
 
 function renderSleeves(perf) {
   const sl = perf.sleeves || {};
   const cls = (n) => n > 0 ? "up" : n < 0 ? "down" : "";
   $("sleeveTable").innerHTML = Object.entries(sl).map(([k, s]) => `<tr>
-    <td class="nowrap"><span style="color:${SLEEVE_STYLE[k].color}">━</span> <b>${esc(s.label)}</b>
+    <td class="nowrap"><span style="color:${sleeveColor(k)}">━</span> <b>${esc(s.label)}</b>
       <span class="role">${usd0(s.size)} per trade · ${s.hold_days}-day hold</span></td>
     <td class="num nowrap">${usd0(s.open_exposure)} / ${usd0(s.cap)}</td>
     <td class="num">${s.positions}${s.unfilled ? ` <span class="muted">+${s.unfilled} unfilled</span>` : ""}</td>
@@ -695,7 +699,7 @@ function renderSleeves(perf) {
     <td class="num">${s.beat_spy_rate == null ? '<span class="muted">–</span>' : s.beat_spy_rate + "%"}</td>
   </tr>`).join("");
   $("chartLegend").innerHTML = Object.entries(sl).map(([k, s]) =>
-    `<span><i style="border-color:${SLEEVE_STYLE[k].color}"></i>${esc(s.label)}${!s.positions && !s.unfilled ? " (no trades yet)" : s.history.length ? "" : " (history updates on the next run)"}</span>`).join("")
+    `<span><i style="border-color:${sleeveColor(k)}"></i>${esc(s.label)}${!s.positions && !s.unfilled ? " (no trades yet)" : s.history.length ? "" : " (history updates on the next run)"}</span>`).join("")
     + `<span><i style="border-color:var(--muted);border-top-style:dashed"></i>Same dollars in SPY (each sleeve's color)</span>`;
   drawChart(sl);
   const rows = Object.entries(sl).flatMap(([k, s]) => s.history.map((h) => ({ ...h, label: s.label })));
@@ -719,8 +723,8 @@ function drawChart(sleeves) {
   const series = Object.entries(sleeves).filter(([, s]) => s.history.length).flatMap(([k, s]) => {
     const byDate = Object.fromEntries(s.history.map((h) => [h.snapshot_date, h]));
     const pts = (key) => dates.map((d, i) => byDate[d] ? [i, pctOf(byDate[d][key], byDate[d].invested)] : null).filter((p) => p && p[1] != null);
-    return [{ key: k, label: s.label, color: SLEEVE_STYLE[k].color, dash: false, pts: pts("pnl") },
-            { key: k, label: `${s.label} SPY`, color: SLEEVE_STYLE[k].color, dash: true, pts: pts("spy_pnl") }];
+    return [{ key: k, label: s.label, color: sleeveColor(k), dash: false, pts: pts("pnl") },
+            { key: k, label: `${s.label} SPY`, color: sleeveColor(k), dash: true, pts: pts("spy_pnl") }];
   });
   const vals = series.flatMap((s) => s.pts.map((p) => p[1])).concat(0);
   let lo = Math.min(...vals), hi = Math.max(...vals);
@@ -1000,7 +1004,7 @@ function renderKpis() {
   const se = s.sleeve_exposure || {}, cap = g.max_sleeve_exposure;
   const caps = g.sleeve_caps || Object.fromEntries(Object.keys(se).map((k) => [k, cap]));
   const totalCap = Object.values(caps).reduce((t, c) => t + c, 0) || cap;
-  const short = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "insiders", DANELFIN: "Danelfin AI", REJECTED: "AI-rejected" };
+  const short = { STANDARD: "Congress std", HIGH: "Congress high", INSIDER: "insiders", DANELFIN: "Danelfin AI", LOBBYING: "Lobbying", REJECTED: "AI-rejected" };
   $("kExp").textContent = usd0(s.open_exposure);
   $("kExpBar").style.width = Math.min(100, (s.open_exposure / totalCap) * 100) + "%";
   $("kExpNote").textContent = Object.keys(caps)
