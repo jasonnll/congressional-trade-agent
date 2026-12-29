@@ -3479,3 +3479,33 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,612 in / 382 out tokens; claude-sonnet-5-5: 1 calls, 2,612 in / 200 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-29 19:17:47 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8274 (new: 5, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 3
+- **Positions Opened**: 3
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- Danelfin ranking 2026-12-29: 66 stock(s) at AI Score 10, 40 already held or queued, 0 new pick(s) queued, 26 wait for room in the sleeve
+- **EVALUATED**: MDXG (Capper Joseph H) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BY (Howe Douglas D) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MPC (David J. Taylor) | Score: 6 | Should Trade: True | Tier: STANDARD
+- DC convergence: 3 lookup(s) failed, scored without it (lobbying MIMEDX: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying BYLINE BANCORP: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying MARATHON PETROLEUM: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on MDXG (Capper Joseph H), hold up to 180d
+  - **EXECUTED BUY** (STANDARD sleeve): $25.00 on MPC (David J. Taylor), hold up to 90d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on BY (Howe Douglas D), hold up to 180d
+- Price since trade updated for 6259 of 6417 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 218 positions; P&L $+341.43 (+1.50%) vs SPY $+579.09 (+2.54%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+14.05 (+2.88%) vs SPY $+8.90 (+1.83%); closed win rate –%
+- **Performance (Insiders & executive)**: 134 positions, $13,700 / $15,000 open; P&L $+191.41 (+1.27%) vs SPY $+354.24 (+2.35%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-729.21 (-4.86%) vs SPY $+333.67 (+2.22%); closed win rate –%
+- **Performance (AI-rejected signals)**: 73 positions, $7,300 / $15,000 open; P&L $+135.97 (+1.89%) vs SPY $+215.95 (+3.00%); closed win rate –%
+- Market overview: SPY -0.44%, DIA -0.11%, QQQ -0.64%, IWM -0.48% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 3 calls, 7,974 in / 1,707 out tokens; claude-sonnet-5-5: 2 calls, 5,369 in / 994 out tokens
+
+---
