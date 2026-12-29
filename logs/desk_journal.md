@@ -1,13 +1,3 @@
-# Desk run - 2026-12-17 11:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: AVAX -28%, BCH -28%, LTC -30%, AAVE -34%, LINK -39%, ADA -43%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-17 12:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3035,5 +3025,15 @@ Flagged 1, argued 1, bought 0, sold 0
 - **AAVE/USD** 3.1x vol, -2.4% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 90.75, target 103.32, stop 69.84, R:R 0.6 | Skeptic: **SKIP**: Reward:risk to the first target is 0.6 against the desk minimum of 1.5 (target 103.32 is +12.57 away, stop 69.84 is -20.91 away). Volume is 3.13x on a -2.36% day with no news, which reads as flow or selling, and price is below its 20-day average (91.93) and far below the 60-day high of 152.49. The stop sits just under the 10-day support of 70.84.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,366 in / 164 out tokens
+
+---
+# Desk run - 2026-12-29 23:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: LTC -41%, BCH -42%, BTC -43%, ETH -43%, AAVE -43%, LINK -48%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged AAVE/USD 3.2x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
