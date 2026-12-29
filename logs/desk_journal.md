@@ -1,13 +1,3 @@
-# Desk run - 2026-12-17 08:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -28%, AVAX -28%, LTC -31%, AAVE -34%, LINK -39%, ADA -44%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-17 09:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3034,5 +3024,15 @@ Flagged 1, argued 1, bought 0, sold 0
 - **USAR** 2.0x vol, +1.4% | News: No news clearly explains the move; the only headline is a reiterated buy rating with a $10 price target, which is routine and unlikely to account for a 2.0x volume spike and +1.4% gain on its own. | Charts: entry 7, target 8.42, stop 5.03, R:R 0.72 | Skeptic: **WAIT**: Reward:risk to the first target is only 0.72 against the desk minimum of 1.5 (entry 7.00, target 8.42, stop 5.03). The stock is also up 35% in 5 days and 11.9% above its 20-day average of 6.25, with no news behind the 2.05x volume beyond a routine $10 target reiteration. USAR is a speculative rare-earth name that sits well below its 60-day high of 14.06, so it could be revisited after a pullback.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,030 in / 147 out tokens; claude-sonnet-5-5: 1 calls, 1,476 in / 181 out tokens
+
+---
+# Desk run - 2026-12-29 20:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: LTC -41%, BCH -42%, BTC -43%, AAVE -43%, ETH -43%, LINK -49%
+- Scout checked 14 stocks and 6 coins; flagged USAR 2.0x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
