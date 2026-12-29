@@ -132,3 +132,21 @@ def test_missing_benchmark_is_an_error_not_a_silent_zero(fb):
     performance.set_price_source(NoSpy())
     with pytest.raises(RuntimeError, match="SPY"):
         performance.update(NOW)
+
+
+def test_danelfin_sleeve_is_left_out_of_combined_return_and_breaker(fb):
+    fb.fill_price = "200"
+    open_position("u1", "NVDA")
+    pid = open_position("u2", "AMD", order_id="ord-2", filer_type="danelfin", notional=5000.0)
+    with db.get_db_connection() as conn:
+        conn.execute("UPDATE active_positions SET signal_tier = 'DANELFIN' WHERE id = ?", (pid,))
+    performance.set_price_source(FakePrices({"NVDA": ramp(200, 220), "AMD": ramp(200, 100), "SPY": ramp(100, 105)}))
+    s = performance.update(NOW)
+    t = s["totals"]
+    assert t["positions"] == 1 and t["invested"] == 100 and t["pnl"] == 10.0  # the Danelfin loss is not in it
+    assert t["excluded_sleeves"] == ["Danelfin AI picks"]
+    assert s["sleeves"]["DANELFIN"]["pnl"] == -2500.0  # still reported as its own sleeve
+    assert [r for r in db.snapshots() if r["snapshot_date"] == TODAY.isoformat()][0]["invested"] == 100
+    import json
+    state = json.loads(db.get_meta("risk_state"))
+    assert state["invested"] == 100 and not state["paused"]

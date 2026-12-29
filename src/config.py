@@ -239,6 +239,10 @@ TIERS = {
 UNFILTERED_SLEEVES = {"DANELFIN"}
 # Sleeves the sector cap neither checks nor counts (measurement sleeves that must not crowd out the others).
 SECTOR_CAP_EXEMPT_SLEEVES = UNFILTERED_SLEEVES | {"REJECTED", "LOBBYING"}
+# Sleeves left out of the combined ("all sleeves") return, the combined history line, the portfolio total row and
+# the circuit breaker (owner, 2026-12-22): Danelfin was not in the original plan and is an outside benchmark, so it
+# is reported only as its own sleeve. Its trades and rules are unchanged.
+COMBINED_EXCLUDED_SLEEVES = {"DANELFIN"}
 # Position size by signal strength (all within MAX_NOTIONAL_PER_TRADE):
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
 # Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
@@ -363,7 +367,7 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-19.2"  # new LOBBYING sleeve (off by default); no other sleeve changed
+RULES_VERSION = "2026-12-22.1"  # circuit breaker and combined return leave out the DANELFIN sleeve
 # 2026-12-19.2: new LOBBYING sleeve (Lobbying Growth report picks, $200 each, $15k cap, 90-day hold), disabled until the owner turns it on
 # 2026-12-19.1: DC convergence context for the AI (lobbying + federal contracts); advisory, +1 at most
 # 2026-12-14.1: DESK universe: operating-company stocks + top-performing established crypto only
