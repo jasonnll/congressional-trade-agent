@@ -3443,3 +3443,39 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 11 calls, 28,585 in / 4,647 out tokens; claude-sonnet-5-5: 4 calls, 10,403 in / 1,898 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-29 14:35:51 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8269 (new: 1, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 1
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.2
+- Danelfin ranking 2026-12-29: 66 stock(s) at AI Score 10, 40 already held or queued, 0 new pick(s) queued, 26 wait for room in the sleeve
+- **EVALUATED**: SAGT (Ng Chen Lok) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying SAGTEC GLOBAL: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - *Buy skipped*: UTI (Coliseum Capital Management, LLC): INSIDER sleeve already holds it
+  - **EXECUTED BUY** (INSIDER sleeve): $150.00 on MITT (Smith Nicholas P), hold up to 180d
+  - *Buy skipped*: XRN (HAWKINS PHILIP L): INSIDER sleeve already holds it
+  - *Buy skipped*: SAGT (illiquid: price $0.87 < $2.00)
+  - *Buy skipped*: GEMI (illiquid: price $1.72 < $2.00)
+  - *Buy skipped*: CLDI (illiquid: price $1.02 < $2.00)
+  - *Buy skipped*: BBCI (illiquid: $4,973/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): REJECTED sleeve already holds it
+  - *Buy skipped*: LX (illiquid: price $0.96 < $2.00)
+  - *Buy skipped*: CLDI (illiquid: price $1.02 < $2.00)
+  - *Buy skipped*: YSG (illiquid: $22,995/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - *Buy skipped*: CLDI (illiquid: price $1.02 < $2.00)
+- Price since trade updated for 6254 of 6412 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+21.34 (+4.61%) vs SPY $+11.03 (+2.38%); closed win rate –%
+- **Performance (Insiders & executive)**: 133 positions, $13,550 / $15,000 open; P&L $+347.27 (+2.32%) vs SPY $+415.30 (+2.78%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-738.44 (-4.92%) vs SPY $+402.57 (+2.68%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+179.33 (+2.53%) vs SPY $+248.83 (+3.50%); closed win rate –%
+- Market overview: SPY -0.03%, DIA +0.02%, QQQ +0.03%, IWM -0.02% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,612 in / 382 out tokens; claude-sonnet-5-5: 1 calls, 2,612 in / 200 out tokens
+
+---
