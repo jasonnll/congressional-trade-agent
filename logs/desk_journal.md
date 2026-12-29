@@ -1,13 +1,3 @@
-# Desk run - 2026-12-17 03:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: AVAX -29%, BCH -29%, LTC -31%, AAVE -36%, LINK -41%, BTC -44%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-17 04:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3030,5 +3020,18 @@ Flagged 0, argued 0, bought 0, sold 0
 - Scout checked 11 stocks and 6 coins; flagged nothing
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-29 15:52 UTC (PAPER)
+Flagged 3, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-19.2
+- Top crypto by 90-day return: AAVE -40%, LTC -41%, BCH -41%, BTC -42%, ETH -42%, LINK -48%
+- Scout checked 12 stocks and 6 coins; flagged IONQ 3.1x, USAR 2.9x, QBTS 2.2x
+- **IONQ** 3.1x vol, +11.9% | News: Most likely driven by the announcement that IonQ will join the S&P MidCap 400 index effective before the market open on January 4, 2027, since index additions typically draw passive buying ahead of the effective date. | Charts: entry 33.07, target 38.14, stop 27.65, R:R 0.94 | Skeptic: **WAIT**: Reward:risk to the first target is 0.94 (target 38.14 vs. stop 27.65, entry 33.07), well under the desk minimum of 1.5. The pop of +11.91% on 3.11x volume is driven by passive index-inclusion demand, which is a one-off flow rather than a lasting story. The stock is also volatile (ATR 2.67, a ~$5.4 stop risk is only ~2 ATR) and the 5-day change is -8.7%, so the entry is chasing a bounce. IonQ is a speculative quantum computing name; revisit on a pullback toward the SMA20 (~31.4) or a base above 36-38.
+- **USAR** 2.9x vol, +8.0% | News: Only one headline is available: an analyst reaffirmed a Buy rating and $10 price target on USA Rare Earth, which may have contributed to the move, though the headlines do not establish a clear cause. | Charts: entry 7.45, target 8.42, stop 5.48, R:R 0.49 | Skeptic: **WAIT**: Reward:risk to the first target is 0.49 versus the desk minimum of 1.5 (entry 7.45, target 8.42, stop 5.48). The stock is also extended: 18.7% above its 20-day average of 6.28, up 43.8% in 5 days, on a 7.97% pop at 2.94x volume. The only news is a reiterated analyst Buy, which is not a catalyst. The rare-earth theme could be a long-term story (general knowledge), but it is a volatile, still-developing company, and chasing a spike under a wide stop makes no sense.
+- **QBTS** 2.2x vol, +4.8% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 9.15, target 11.16, stop 8.28, R:R 2.31 | Skeptic: **SKIP**: QBTS (D-Wave, quantum computing, general knowledge) is a speculative, pre-profit name with a volatile price: closes swung 6.52 to 10.66 in 30 days, ATR is 0.80 (~8.7% of price), and the stop at 8.28 is only 0.87 below entry, about 1.1 ATR, so ordinary noise would likely trigger it. Volume is 2.22x with no news (flow-driven), price is below the 20-day SMA of 9.37 in a 'below' trend, and the 5-day change is -12.8%, so the 2.31 reward:risk is not enough to justify the entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 2,047 in / 315 out tokens; claude-sonnet-5-5: 3 calls, 4,309 in / 687 out tokens
 
 ---
