@@ -1,13 +1,3 @@
-# Desk run - 2026-12-17 04:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: AVAX -29%, BCH -29%, LTC -31%, AAVE -36%, LINK -40%, BTC -44%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-17 05:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3033,5 +3023,15 @@ Flagged 3, argued 3, bought 0, sold 0
 - **QBTS** 2.2x vol, +4.8% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 9.15, target 11.16, stop 8.28, R:R 2.31 | Skeptic: **SKIP**: QBTS (D-Wave, quantum computing, general knowledge) is a speculative, pre-profit name with a volatile price: closes swung 6.52 to 10.66 in 30 days, ATR is 0.80 (~8.7% of price), and the stop at 8.28 is only 0.87 below entry, about 1.1 ATR, so ordinary noise would likely trigger it. Volume is 2.22x with no news (flow-driven), price is below the 20-day SMA of 9.37 in a 'below' trend, and the 5-day change is -12.8%, so the 2.31 reward:risk is not enough to justify the entry.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 2,047 in / 315 out tokens; claude-sonnet-5-5: 3 calls, 4,309 in / 687 out tokens
+
+---
+# Desk run - 2026-12-29 16:52 UTC (PAPER)
+Flagged 3, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-19.2
+- Top crypto by 90-day return: LTC -40%, AAVE -41%, BCH -41%, BTC -42%, ETH -43%, LINK -48%
+- Scout checked 13 stocks and 6 coins; flagged USAR 2.8x, IONQ 2.6x, QBTS 2.0x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
