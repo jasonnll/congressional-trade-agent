@@ -3407,3 +3407,39 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-29 13:18:05 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8268 (new: 28, stale: 0, sells: 1, skipped: 18, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 11
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-19.2
+- *Insider sale noted, position kept*: BETA (Clark Kyle); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-29: 66 stock(s) at AI Score 10, 40 already held or queued, 0 new pick(s) queued, 26 wait for room in the sleeve
+- **EVALUATED**: UTI (Coliseum Capital Management, LLC) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: GEMI (Winklevoss Capital Fund, LLC) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: MITT (Smith Nicholas P) | Score: 8 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: CLDI (Leftwich Scott) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BBCI (LOO SEE YUEN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CLDI (Schoeneck James A) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: CLDI (Poma Eric E) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: YSG (Yang Donghao) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: XRN (HAWKINS PHILIP L) | Score: 7 | Should Trade: True | Tier: INSIDER
+- DC convergence: 11 lookup(s) failed, scored without it (lobbying UNIVERSAL TECHNICAL INSTITUTE: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying GEMINI SPACE STATION: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying TPG MORTGAGE INVESTMENT TRUST: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6253 of 6411 recent filings
+- **Performance (Congress standard)**: 10 positions, $512 / $15,000 open; P&L $+18.86 (+4.08%) vs SPY $+11.14 (+2.41%); closed win rate –%
+- **Performance (Insiders & executive)**: 132 positions, $13,400 / $15,000 open; P&L $+284.73 (+1.92%) vs SPY $+417.73 (+2.82%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-750.84 (-5.01%) vs SPY $+404.82 (+2.70%); closed win rate –%
+- **Performance (AI-rejected signals)**: 72 positions, $7,200 / $15,000 open; P&L $+171.70 (+2.42%) vs SPY $+249.94 (+3.52%); closed win rate –%
+- Market overview: SPY -0.20%, DIA -0.10%, QQQ -0.17%, IWM -0.26% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 11 calls, 28,585 in / 4,647 out tokens; claude-sonnet-5-5: 4 calls, 10,403 in / 1,898 out tokens
+
+---
