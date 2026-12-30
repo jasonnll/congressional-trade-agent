@@ -3622,3 +3622,30 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,588 in / 355 out tokens; claude-sonnet-5-5: 1 calls, 2,588 in / 401 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-30 22:17:57 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8305 (new: 10, stale: 0, sells: 0, skipped: 8, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- Danelfin ranking 2026-12-30: 67 stock(s) at AI Score 10, 39 already held or queued, 0 new pick(s) queued, 28 wait for room in the sleeve
+- **EVALUATED**: FUND (GEORGE W WHITNEY) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: STRL (ROSE B ANDREW) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 2 lookup(s) failed, scored without it (lobbying SPROTT FOCUS TRUST: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying STERLING INFRASTRUCTURE: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6288 of 6449 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 219 positions; P&L $+29.79 (+0.13%) vs SPY $+411.05 (+1.80%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+13.43 (+2.75%) vs SPY $+5.07 (+1.04%); closed win rate –%
+- **Performance (Insiders & executive)**: 135 positions, $13,800 / $15,000 open; P&L $-39.25 (-0.26%) vs SPY $+247.11 (+1.63%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-891.62 (-5.94%) vs SPY $+216.02 (+1.44%); closed win rate –%
+- **Performance (AI-rejected signals)**: 73 positions, $7,300 / $15,000 open; P&L $+55.61 (+0.77%) vs SPY $+158.87 (+2.21%); closed win rate –%
+- Market overview: SPY -0.91%, DIA -0.99%, QQQ -0.77%, IWM -1.55% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 5,196 in / 1,102 out tokens; claude-sonnet-5-5: 2 calls, 5,196 in / 911 out tokens
+
+---
