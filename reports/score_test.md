@@ -1,6 +1,6 @@
 # Score test: AI 6 vs 7 vs 8+
 
-Generated 2026-12-29 22:17 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
+Generated 2026-12-30 13:18 UTC. Test rules from version `2026-12-03.1` (2026-12-03); planned review 2027-01-21. Paper trading.
 
 Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Every sleeve sizes by score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $250 per trade). The scoring rubric did not change.
 
@@ -25,7 +25,7 @@ Stock return from the first close on/after the decision date, minus SPY over the
 | Congress | 6 | 14 | 14 | 13 (too few) | +2.33 pts | +1.12 pts | 54% |
 | Congress | 7 | 1 | 1 | 1 (too few) | +8.20 pts | +8.20 pts | 100% |
 | Congress | 8+ | 0 | 0 | 0 | - | - | - |
-| Insiders & executive | 5 or lower (rejected) | 110 | 0 | 97 | +0.78 pts | -0.70 pts | 46% |
+| Insiders & executive | 5 or lower (rejected) | 111 | 0 | 97 | +0.78 pts | -0.70 pts | 46% |
 | Insiders & executive | 6 | 73 | 0 | 69 | -2.63 pts | -2.67 pts | 33% |
 | Insiders & executive | 7 | 100 | 100 | 95 | -2.05 pts | -2.45 pts | 35% |
 | Insiders & executive | 8+ | 34 | 34 | 28 | +1.66 pts | -0.90 pts | 43% |
