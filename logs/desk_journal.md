@@ -1,14 +1,3 @@
-# Desk run - 2026-12-17 20:53 UTC (PAPER)
-Flagged 1, argued 1, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: AVAX -26%, BCH -28%, LTC -28%, AAVE -33%, LINK -38%, ADA -42%
-- Scout checked 14 stocks and 6 coins; flagged CIFR 2.2x
-- **CIFR** 2.2x vol, +10.9% | News: Most likely the 12-17 announcement that Cipher Digital secured final Base Load status for its Colchis and Stingray West Texas data center sites, a step toward ERCOT grid integration; the headlines do not show the intraday timing of the move, so this is a probable link rather than a confirmed one. | Charts: entry 7.28, target 18.8, stop 5.67, R:R 7.13 | Skeptic: **WAIT**: The 7.13 reward:risk is an artifact of a target at the 60-day high of 18.8, which is +158% away. The nearer resistance, the 20-day high of 8.09, is only +11% above entry against a 1.61 (22%) stop, about 0.5:1. Entry is also a +10.9% spike day, 11.1% above the 20-day SMA of 6.55, on 2.18x volume. The stop at 5.67 sits inside recent noise, since closes of 5.43, 5.53 and 5.51 came within the last 30 sessions and ATR is 0.88 (12% of price). The AI/HPC data-center pivot (general knowledge: a former bitcoin miner with heavy capital needs and dilution risk) could become a multi-year story, but the Base Load milestone is only a probable catalyst, so wait for a pullback toward 6.5-6.6.
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,145 in / 505 out tokens; claude-sonnet-5-5: 1 calls, 1,586 in / 887 out tokens
-
----
 # Desk run - 2026-12-17 21:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3029,5 +3018,16 @@ Flagged 1, argued 0, bought 0, sold 0
 - Scout checked 0 stocks (market closed) and 6 coins; flagged AAVE/USD 2.9x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-30 08:52 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: BCH -41%, LTC -41%, ETH -42%, BTC -43%, AAVE -46%, LINK -48%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.2x, AAVE/USD 2.9x
+- **BCH/USD** 3.2x vol, -1.4% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 182.11, target 215.65, stop 169.96, R:R 2.76 | Skeptic: **SKIP**: BCH is a speculative payments fork with no catalyst: no news in 48h, 3.2x volume on a -1.44% day looks like flow or selling rather than accumulation, and price sits below its 60-day high of 290.98 after a crash from ~207 to 157.76. The 2.76 R:R relies on a 215.65 target that sits above a recent breakdown, and the 12.15 stop (about 1.2 ATR) is tight for a coin with 10.38 ATR and prior single-day drops of 15-20%, so ordinary noise could hit it.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,356 in / 208 out tokens
 
 ---
