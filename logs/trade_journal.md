@@ -3596,3 +3596,29 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 5,184 in / 814 out tokens; claude-sonnet-5-5: 2 calls, 5,184 in / 899 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-30 19:18:29 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8295 (new: 3, stale: 0, sells: 0, skipped: 2, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 1
+- **Positions Opened**: 1
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- Danelfin ranking 2026-12-30: 67 stock(s) at AI Score 10, 39 already held or queued, 0 new pick(s) queued, 28 wait for room in the sleeve
+- **EVALUATED**: EFC (Penn Laurence) | Score: 7 | Should Trade: True | Tier: INSIDER
+- DC convergence: 1 lookup(s) failed, scored without it (lobbying ELLINGTON FINANCIAL: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - **EXECUTED BUY** (INSIDER sleeve): $100.00 on EFC (Penn Laurence), hold up to 180d
+- Price since trade updated for 6279 of 6439 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 218 positions; P&L $+1.64 (+0.01%) vs SPY $+350.06 (+1.54%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+10.05 (+2.06%) vs SPY $+3.70 (+0.76%); closed win rate –%
+- **Performance (Insiders & executive)**: 134 positions, $13,800 / $15,000 open; P&L $-63.93 (-0.42%) vs SPY $+208.23 (+1.38%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-864.78 (-5.77%) vs SPY $+173.27 (+1.16%); closed win rate –%
+- **Performance (AI-rejected signals)**: 73 positions, $7,300 / $15,000 open; P&L $+55.52 (+0.77%) vs SPY $+138.13 (+1.92%); closed win rate –%
+- Market overview: SPY -1.10%, DIA -1.04%, QQQ -1.09%, IWM -1.62% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 2,588 in / 355 out tokens; claude-sonnet-5-5: 1 calls, 2,588 in / 401 out tokens
+
+---
