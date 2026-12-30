@@ -3565,3 +3565,34 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 2,597 in / 384 out tokens; claude-sonnet-5-5: 1 calls, 2,597 in / 416 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-30 14:35:55 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8292 (new: 3, stale: 0, sells: 0, skipped: 1, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 2
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- Danelfin ranking 2026-12-30: 67 stock(s) at AI Score 10, 39 already held or queued, 0 new pick(s) queued, 28 wait for room in the sleeve
+- **EVALUATED**: BORR (Troim Tor Olav) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: BPRE (KAMFAR RAMIN) | Score: 5 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 2 lookup(s) failed, scored without it (lobbying BORR DRILLING: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying BLUEROCK PRIVATE REAL ESTATE FUND: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+  - *Buy skipped*: MITT (Durkin Thomas): INSIDER sleeve already holds it
+  - *Buy skipped*: BORR (Troim Tor Olav): INSIDER sleeve already holds it
+  - *Buy skipped*: BBTX (BBTX not tradable/fractionable on Alpaca)
+  - *Buy skipped*: BPRE (KAMFAR RAMIN): REJECTED sleeve already holds it
+  - *Buy skipped*: YSG (illiquid: $23,519/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+- Price since trade updated for 6276 of 6436 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 218 positions; P&L $+311.83 (+1.37%) vs SPY $+615.28 (+2.70%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+15.06 (+3.09%) vs SPY $+9.72 (+1.99%); closed win rate –%
+- **Performance (Insiders & executive)**: 134 positions, $13,700 / $15,000 open; P&L $+165.24 (+1.09%) vs SPY $+377.30 (+2.50%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-742.09 (-4.95%) vs SPY $+359.82 (+2.40%); closed win rate –%
+- **Performance (AI-rejected signals)**: 73 positions, $7,300 / $15,000 open; P&L $+131.53 (+1.83%) vs SPY $+228.26 (+3.17%); closed win rate –%
+- Market overview: SPY +0.01%, DIA +0.01%, QQQ +0.10%, IWM -0.23% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 2 calls, 5,184 in / 814 out tokens; claude-sonnet-5-5: 2 calls, 5,184 in / 899 out tokens
+
+---
