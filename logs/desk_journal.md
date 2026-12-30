@@ -1,13 +1,3 @@
-# Desk run - 2026-12-18 03:53 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -29%, LTC -30%, AAVE -34%, LINK -39%, AVAX -41%, ADA -44%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-18 04:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3029,5 +3019,18 @@ Flagged 2, argued 0, bought 0, sold 0
 - Scout checked 9 stocks and 6 coins; flagged BCH/USD 3.4x, AAVE/USD 3.3x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-30 15:52 UTC (PAPER)
+Flagged 5, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: BCH -40%, LTC -41%, ETH -42%, BTC -42%, AAVE -45%, UNI -46%
+- Scout checked 9 stocks and 6 coins; flagged BCH/USD 3.8x, AAVE/USD 3.4x, IONQ 2.4x, SNDK 2.1x, BB 2.1x
+- **IONQ** 2.4x vol, +4.2% | News: Most likely the announced addition of IonQ to the S&P MidCap 400 index, effective before the January 4, 2027 open, which typically drives index-fund buying into the stock. | Charts: entry 33.43, target 38.14, stop 28.23, R:R 0.91 | Skeptic: **WAIT**: Reward:risk to the first target is 0.91 (target 38.14 vs stop 28.23, risking 5.20 to make 4.71), well below the desk minimum of 1.5. The move is a 2.43x volume index-inclusion pop at 5.8% above the 20-day SMA of 31.6, after an extremely volatile run (20.73 to 36.72 in about 3 weeks, ATR 2.64), so the entry is chasing a mechanical catalyst. IonQ is a speculative quantum-computing name with a long-term story, but the entry doesn't work here.
+- **SNDK** 2.1x vol, +0.4% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 86.85, target 106.46, stop 80.19, R:R 2.94 | Skeptic: **WAIT**: The chart data is internally inconsistent: closes jump from 754.98 to 79.25 and the 60-day high is 1732.93 against a price of 86.85, which looks like an unadjusted split or bad data, so the 2.94 reward:risk can't be trusted. The stop at 80.19 is only 1 ATR (6.66) below entry, and recent daily swings of 5-10% (e.g. 101.17 to 90.86) would trigger it easily. Price is also 3.6% below the 20-day average of 90.10, there is no news, and 2.12x volume on a +0.39% move is ambiguous. Sandisk (NAND flash, with an AI storage tailwind, from general knowledge) could be a long-term candidate, but not on this entry.
+- **BB** 2.1x vol, +12.5% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 14.58, target 16.82, stop 12.71, R:R 1.2 | Skeptic: **WAIT**: BB is up 12.5% today on 2.09x volume with no news, sitting 23.4% above its 20-day average ($11.82) at a 60-day high of $14.58 after rising from about $8.16 in 30 sessions, so this is chasing an extended, flow-driven spike. Reward:risk is 1.2 against the desk minimum of 1.5, and the $12.71 stop is 1.87 below entry, so the entry fails on both counts.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,017 in / 150 out tokens; claude-sonnet-5-5: 3 calls, 4,192 in / 1,051 out tokens
 
 ---
