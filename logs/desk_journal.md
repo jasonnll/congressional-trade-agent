@@ -1,13 +1,3 @@
-# Desk run - 2026-12-18 11:54 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -30%, BCH -32%, AAVE -35%, LINK -39%, AVAX -42%, ADA -45%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-18 12:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3032,5 +3022,16 @@ Flagged 2, argued 0, bought 0, sold 0
 - Scout checked 0 stocks (market closed) and 6 coins; flagged AAVE/USD 22.4x, BCH/USD 4.1x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-30 23:52 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: BCH -40%, LTC -41%, ETH -41%, BTC -41%, AAVE -44%, UNI -45%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged AAVE/USD 43.0x, BCH/USD 4.1x
+- **AAVE/USD** 43.0x vol, +6.8% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 96.77, target 152.49, stop 75.28, R:R 2.59 | Skeptic: **WAIT**: AAVE/USD shows 43x relative volume on a +6.8% move with no news in 48h, which points to flow-driven buying rather than a catalyst. Price is 4.9% above the 20-day average and just under the 20-day high of 103.32, and the stop at 75.28 (-22%) sits near the 77.10 flush low. The 2.59 reward:risk clears the 1.5 minimum, but a chase into resistance is weak, and a pullback toward the 92 SMA20 would give a better entry. AAVE is a credible DeFi lending protocol, so this is a timing issue rather than a quality one.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,365 in / 226 out tokens
 
 ---
