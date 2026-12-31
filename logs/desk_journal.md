@@ -1,13 +1,3 @@
-# Desk run - 2026-12-18 21:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -28%, BCH -30%, AAVE -32%, LINK -38%, AVAX -40%, ADA -43%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-18 22:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3019,6 +3009,16 @@ Flagged 2, argued 0, bought 0, sold 0
 
 ---
 # Desk run - 2026-12-31 08:52 UTC (PAPER)
+Flagged 1, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -39%, BCH -39%, BTC -40%, LTC -41%, LINK -44%, UNI -45%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BTC/USD 2.2x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-31 09:52 UTC (PAPER)
 Flagged 1, argued 0, bought 0, sold 0
 
 - Rules version 2026-12-22.1
