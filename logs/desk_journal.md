@@ -1,14 +1,3 @@
-# Desk run - 2026-12-18 19:00 UTC (PAPER)
-Flagged 2, argued 1, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -29%, BCH -30%, AAVE -32%, LINK -38%, AVAX -40%, ADA -43%
-- Scout checked 19 stocks and 6 coins; flagged BB 3.6x, CCL 2.6x
-- **CCL** 2.6x vol, +7.3% | News: No headline today clearly explains the +7.3% move on 2.6x volume; the nearest catalyst is Barclays' modest price target raise to $34 from $33 posted a day earlier, with the Holland America itinerary news as background. | Charts: entry 31.49, target 34.58, stop 28.92, R:R 1.2 | Skeptic: **WAIT**: Reward:risk is 1.2 against the desk minimum of 1.5 (entry 31.49, target 34.58, stop 28.92). The stock is also 9.1% above its 20-day average (28.86) after a +7.3% one-day pop on 2.6x volume with no clear catalyst, only a minor Barclays PT raise to $34 from $33. Carnival is a leveraged, cyclical cruise operator, so chasing the spike at the 20-day high of 31.75 is poor. A pullback toward 29-30 would give a better entry.
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,120 in / 451 out tokens; claude-sonnet-5-5: 1 calls, 1,566 in / 205 out tokens
-
----
 # Desk run - 2026-12-18 19:52 UTC (PAPER)
 Flagged 2, argued 0, bought 0, sold 0
 
@@ -3027,5 +3016,16 @@ Flagged 2, argued 0, bought 0, sold 0
 - Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.3x, BTC/USD 2.1x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-31 06:53 UTC (PAPER)
+Flagged 2, argued 1, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -39%, BCH -39%, BTC -40%, LTC -41%, LINK -44%, UNI -45%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.3x, BTC/USD 2.2x
+- **BTC/USD** 2.2x vol, +4.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 50991.5, target 81119.6, stop 45687.2, R:R 5.68 | Skeptic: **WAIT**: BTC is a credible multi-year asset, but at $50,991 it is 7.5% above its 20-day average and pressing the 20-day high of $51,647 on a 4.9% pop with no news (flow-driven, 2.17x volume). The 5.68 reward:risk is inflated by a target at the 60-day high of $81,120, which is 59% away and follows a drop from $58.9k, so overhead supply is heavy. A better entry is a pullback toward the $47.4k SMA20 or a confirmed breakout above $51.6k.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,404 in / 202 out tokens
 
 ---
