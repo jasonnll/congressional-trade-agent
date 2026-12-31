@@ -1,16 +1,3 @@
-# Desk run - 2026-12-18 15:53 UTC (PAPER)
-Flagged 6, argued 3, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -30%, BCH -31%, AAVE -34%, LINK -38%, AVAX -41%, ADA -44%
-- Scout checked 17 stocks and 6 coins; flagged PWP 12.0x, BB 6.2x, CCL 4.0x, SNDK 2.4x, MU 2.4x, NKE 2.1x
-- **PWP** 12.0x vol, -29.2% | News: Most likely the reported departure of two senior dealmakers to Evercore, which would plausibly drive a sharp selloff in an advisory firm that depends on those bankers; the 12-17 Altria/Imperial advisory mandate is background and does not explain a drop of this size. | Charts: entry 6.74, target 12.69, stop 5.96, R:R 7.67 | Skeptic: **WAIT**: PWP fell 29.2% to $6.74 on 11.98x volume, closing at its 10-day support ($6.73) and 39.3% below its 20-day SMA ($11.10), after a slide from $13.67. The likely driver is two senior dealmakers reportedly leaving for Evercore, which hits an advisory firm whose value is its bankers. The 7.67 reward:risk is inflated by a $12.69 target that is unrealistic after a gap-down, and the $5.96 stop is only 1.0 ATR away (0.78), so ordinary post-crash volatility could trigger it. The story is unconfirmed and the damage unquantified, so wait for the price to stabilize and for clarity on further departures.
-- **CCL** 4.0x vol, +7.7% | News: No headline clearly explains a +7.7% move on 4x volume; the nearest catalysts are a modest Barclays price target raise from $33 to $34 the prior day and a product announcement about future Holland America itineraries, neither of which is obviously a major surprise. | Charts: entry 31.61, target 34.69, stop 29.03, R:R 1.2 | Skeptic: **WAIT**: Reward:risk is 1.2, below the desk minimum of 1.5 (entry 31.61, stop 29.03, target 34.69). The price is also 9.5% above the 20-day average of 28.87 and up 7.7% in one day on 3.96x volume with no clear catalyst, just a $1 Barclays target raise. That is chasing a spike at the 20/60-day high of 31.75. Carnival may be a recovering cruise operator, but it is leveraged and cyclical, so wait for a pullback toward 29-30 or a base above 31.75.
-- **SNDK** 2.4x vol, -9.3% | News: The most likely driver is the Wells Fargo price target cut to $100 (from $163), though the same-day Hold initiation at $100 makes the sequence unclear, and no headline explicitly explains a -9.3% move today. | Charts: entry 87.61, target 106.46, stop 78.61, R:R 2.09 | Skeptic: **WAIT**: The chart data is unreliable: closes drop from about 755 to 79 in one bar and the 60-day high is 1814 against an 87.61 price, which looks like a split or adjustment error. The entry is also weak. The stop at 78.61 is only 1 ATR (9.0, roughly 10% of price) below entry, so ordinary noise could hit it, and the 2.09 reward:risk rests on that tight stop. The stock fell 9.27% on 2.36x volume after Wells Fargo cut its target to $100 from $163, so this looks like selling rather than accumulation.
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: claude-haiku-5-5: 3 calls, 3,506 in / 1,209 out tokens; claude-sonnet-5-5: 3 calls, 4,791 in / 1,130 out tokens
-
----
 # Desk run - 2026-12-18 16:52 UTC (PAPER)
 Flagged 5, argued 2, bought 0, sold 0
 
@@ -3033,5 +3020,15 @@ Flagged 2, argued 1, bought 0, sold 0
 - **BTC/USD** 2.0x vol, +5.8% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 50995.1, target 81119.6, stop 45690.7, R:R 5.68 | Skeptic: **WAIT**: BTC is a credible multi-year asset, but at $50,995 it sits 7.5% above its 20-day SMA ($47,427) and just under the 20-day high ($51,647) after a +5.84% day on 2.01x volume with no news, so this looks like a flow-driven spike. The 5.68 reward:risk is inflated by a target at the 60-day high ($81,120) that is 59% away, and the stop at $45,691 is about 10% below entry. A pullback toward the SMA or a breakout hold above $51.6k gives a better entry.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,404 in / 205 out tokens
+
+---
+# Desk run - 2026-12-31 03:52 UTC (PAPER)
+Flagged 2, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -38%, BCH -39%, BTC -40%, LTC -42%, LINK -43%, UNI -44%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.0x, BTC/USD 2.0x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
