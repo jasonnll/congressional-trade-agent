@@ -1,14 +1,3 @@
-# Desk run - 2026-12-18 17:52 UTC (PAPER)
-Flagged 2, argued 1, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -30%, BCH -30%, AAVE -32%, LINK -38%, AVAX -41%, ETH -43%
-- Scout checked 19 stocks and 6 coins; flagged BB 4.3x, CCL 3.0x
-- **BB** 4.3x vol, +10.0% | News: Most likely the post-earnings reaction to BlackBerry's fiscal Q3 2027 results (released after the close on 12-17) combined with RBC raising its price target to $11 from $9 this morning. | Charts: entry 12.85, target 13.62, stop 10.99, R:R 0.41 | Skeptic: **WAIT**: Reward:risk to the first target is 0.41 against the desk minimum of 1.5, with a $13.62 target only $0.77 above entry and a $10.99 stop $1.86 below. Price is 25.4% above its 20-day SMA ($10.25) and up 21.9% in 5 days, so this is a chase of a 4.31x volume spike. The RBC target of $11 is below the current $12.85, and the rating is Sector Perform.
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,231 in / 311 out tokens; claude-sonnet-5-5: 1 calls, 1,660 in / 171 out tokens
-
----
 # Desk run - 2026-12-18 19:00 UTC (PAPER)
 Flagged 2, argued 1, bought 0, sold 0
 
@@ -3026,6 +3015,16 @@ Flagged 2, argued 0, bought 0, sold 0
 - Rules version 2026-12-22.1
 - Top crypto by 90-day return: ETH -38%, BCH -39%, BTC -39%, LTC -41%, LINK -43%, UNI -44%
 - Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.0x, BTC/USD 2.1x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-31 05:52 UTC (PAPER)
+Flagged 2, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -38%, BCH -39%, BTC -39%, LTC -41%, LINK -43%, UNI -44%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.3x, BTC/USD 2.1x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
 
