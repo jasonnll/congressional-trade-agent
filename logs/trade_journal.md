@@ -3649,3 +3649,33 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 2 calls, 5,196 in / 1,102 out tokens; claude-sonnet-5-5: 2 calls, 5,196 in / 911 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-31 13:17:59 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8321 (new: 16, stale: 0, sells: 2, skipped: 10, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 4
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- *Insider sale noted, position kept*: INTR (de Souza Maia Maria Fernanda Nazareth Teixeira); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-31: 67 stock(s) at AI Score 10, 38 already held or queued, 0 new pick(s) queued, 29 wait for room in the sleeve
+- **EVALUATED**: KYMR (BAKER BROS. ADVISORS LP) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: VRNO (Archos George Peter) | Score: 7 | Should Trade: True | Tier: INSIDER
+- **EVALUATED**: LX (Xiao Wenjie) | Score: 4 | Should Trade: False | Queued in the REJECTED sleeve
+- **EVALUATED**: VTS (Henderson James P) | Score: 6 | Should Trade: False | Queued in the REJECTED sleeve
+- DC convergence: 4 lookup(s) failed, scored without it (lobbying KYMERA THERAPEUTICS: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying VERANO: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c; lobbying LEXINFINTECH: HTTPSConnectionPool(host='lda.senate.gov', port=443): Max retries exceeded with url: /api/v1/filings/?filing_year=2025&c)
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6281 of 6443 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 219 positions; P&L $+13.59 (+0.06%) vs SPY $+411.05 (+1.80%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+13.36 (+2.74%) vs SPY $+5.07 (+1.04%); closed win rate –%
+- **Performance (Insiders & executive)**: 135 positions, $13,800 / $15,000 open; P&L $-53.40 (-0.35%) vs SPY $+247.11 (+1.63%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-896.62 (-5.98%) vs SPY $+216.02 (+1.44%); closed win rate –%
+- **Performance (AI-rejected signals)**: 73 positions, $7,300 / $15,000 open; P&L $+53.63 (+0.74%) vs SPY $+158.87 (+2.21%); closed win rate –%
+- Market overview: SPY -0.91%, DIA -0.99%, QQQ -0.77%, IWM -1.55% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: claude-haiku-5-5: 4 calls, 10,396 in / 1,693 out tokens; claude-sonnet-5-5: 3 calls, 7,796 in / 1,503 out tokens
+
+---
