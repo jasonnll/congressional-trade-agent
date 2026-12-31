@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 07:53 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -26%, LTC -26%, AAVE -30%, LINK -36%, ETH -40%, ADA -40%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 08:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3034,5 +3024,15 @@ Flagged 3, argued 2, bought 0, sold 0
 - **BB** 3.3x vol, -1.6% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 14.24, target 16.57, stop 12.31, R:R 1.2 | Skeptic: **WAIT**: BB is 18.8% above its 20-day SMA (11.99) after running from ~8.3 to 14.24 in 30 sessions, with 3.28x volume on a -1.55% day and no news, which looks like flow-driven chasing near the 20d/60d high of 14.87. Reward:risk is 1.2, below the desk minimum of 1.5, and the 1.93 stop (~2.5 ATR) is wide because the entry is extended; wait for a pullback toward 12-13.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,139 in / 470 out tokens; claude-sonnet-5-5: 2 calls, 2,915 in / 387 out tokens
+
+---
+# Desk run - 2026-12-31 19:52 UTC (PAPER)
+Flagged 3, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -40%, BCH -41%, BTC -42%, LTC -43%, LINK -46%, UNI -46%
+- Scout checked 14 stocks and 6 coins; flagged FCX 3.3x, BB 2.8x, LTC/USD 2.2x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
