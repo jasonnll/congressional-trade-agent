@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 03:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -27%, LTC -27%, AAVE -29%, LINK -36%, ADA -41%, ETH -41%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 04:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3029,5 +3019,18 @@ Flagged 3, argued 3, bought 0, sold 0
 - **BB** 2.3x vol, +1.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 14.75, target 17.05, stop 12.83, R:R 1.2 | Skeptic: **WAIT**: Reward:risk is 1.2 against the desk minimum of 1.5, and the price is stretched: $14.75 sits 22.7% above the 20-day average of $12.02, up 12.2% in 5 days and about 72% from the $8.57 low 30 sessions ago, right at the 20/60-day high of $14.83. There is no news behind the 2.31x volume, so it may be flow-driven, and a $12.83 stop is 1.92 below entry. BB (BlackBerry, general knowledge) is a turnaround story with a patchy growth record, so a pullback toward $12-13 would be a better entry.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,139 in / 803 out tokens; claude-sonnet-5-5: 3 calls, 4,273 in / 683 out tokens
+
+---
+# Desk run - 2026-12-31 15:52 UTC (PAPER)
+Flagged 6, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -39%, BCH -41%, BTC -41%, LTC -42%, LINK -46%, UNI -46%
+- Scout checked 14 stocks and 6 coins; flagged TGB 9.0x, FCX 5.8x, BB 5.5x, CCC 5.4x, IONQ 2.4x, LTC/USD 2.2x
+- **CCC** 5.4x vol, +0.1% | News: Shareholders approved the pending acquisition by GTCR and Elliott, which may be drawing merger-arbitrage trading; the headlines give no deal price or closing timing, and the stock barely moved. | Charts: entry 7.75, target 7.9, stop 7.73, R:R 4.92 | Skeptic: **SKIP**: CCC is a pending-acquisition merger-arb situation: price is pinned at ~$7.75 (change 0.06%, 5d +0.1%, ATR 0.012) with 5.38x volume from deal-related trading, not a growth signal. Upside is capped near the deal price (target 7.90, just 0.15 above), so there is no multi-year compounding to own, and the 4.92 reward:risk is an artifact of a 2-cent stop that normal noise would hit.
+- **IONQ** 2.4x vol, -4.3% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 32.46, target 38.14, stop 28.28, R:R 1.36 | Skeptic: **SKIP**: Reward:risk to the first target is 1.36 (target 38.14 vs stop 28.28), below the desk minimum of 1.5. The move is also a -4.33% drop on 2.41x volume with no news, which looks like flow-driven selling in a highly volatile, pre-profit quantum name (general knowledge). The stop is only ~1.5 ATR (2.69) below entry, so ordinary noise could hit it, since closes have swung from 20.73 to 36.72 within 30 days.
+- **LTC/USD** 2.2x vol, +2.2% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 40.73, target 44.37, stop 38.55, R:R 1.67 | Skeptic: **SKIP**: LTC has no news catalyst (2.2x volume looks flow-driven), trades below its 20-day SMA (40.73 vs 41.27) and 28% under the 60-day high of 56.98. It is a low-conviction, mostly-payments coin with little growth story, and the 38.55 stop is only 1.2 ATR (2.18 vs ATR 1.86) away, so ordinary noise could trigger it. The 1.67 R:R only barely clears the 1.5 minimum.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,048 in / 475 out tokens; claude-sonnet-5-5: 3 calls, 4,188 in / 555 out tokens
 
 ---
