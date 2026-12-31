@@ -3708,3 +3708,29 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-31 19:18:25 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8328 (new: 7, stale: 3, sells: 0, skipped: 4, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- *Insider sale noted, position kept*: KYMR (Mainolfi Nello); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KYMR (Jacobs Bruce N.); insider sales carry no signal, the position rides to its holding period
+- *Insider sale noted, position kept*: KYMR (Booth Bruce); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-31: 67 stock(s) at AI Score 10, 38 already held or queued, 0 new pick(s) queued, 29 wait for room in the sleeve
+- Price since trade updated for 6288 of 6450 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 222 positions; P&L $-257.74 (-1.11%) vs SPY $+162.32 (+0.70%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+2.22 (+0.46%) vs SPY $-0.52 (-0.11%); closed win rate –%
+- **Performance (Insiders & executive)**: 135 positions, $13,800 / $15,000 open; P&L $-233.77 (-1.54%) vs SPY $+87.86 (+0.58%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-986.16 (-6.57%) vs SPY $+42.12 (+0.28%); closed win rate –%
+- **Performance (AI-rejected signals)**: 76 positions, $7,600 / $15,000 open; P&L $-26.19 (-0.35%) vs SPY $+74.98 (+1.00%); closed win rate –%
+- Market overview: SPY -1.15%, DIA -1.11%, QQQ -1.42%, IWM -1.28% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
