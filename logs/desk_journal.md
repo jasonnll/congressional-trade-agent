@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 04:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -26%, LTC -27%, AAVE -30%, LINK -36%, ADA -41%, ETH -41%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 05:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3032,5 +3022,15 @@ Flagged 6, argued 3, bought 0, sold 0
 - **LTC/USD** 2.2x vol, +2.2% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 40.73, target 44.37, stop 38.55, R:R 1.67 | Skeptic: **SKIP**: LTC has no news catalyst (2.2x volume looks flow-driven), trades below its 20-day SMA (40.73 vs 41.27) and 28% under the 60-day high of 56.98. It is a low-conviction, mostly-payments coin with little growth story, and the 38.55 stop is only 1.2 ATR (2.18 vs ATR 1.86) away, so ordinary noise could trigger it. The 1.67 R:R only barely clears the 1.5 minimum.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-haiku-5-5: 1 calls, 1,048 in / 475 out tokens; claude-sonnet-5-5: 3 calls, 4,188 in / 555 out tokens
+
+---
+# Desk run - 2026-12-31 16:52 UTC (PAPER)
+Flagged 4, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -41%, BCH -42%, BTC -42%, LTC -43%, UNI -47%, LINK -47%
+- Scout checked 14 stocks and 6 coins; flagged BB 5.5x, FCX 5.2x, IONQ 2.3x, LTC/USD 2.2x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
