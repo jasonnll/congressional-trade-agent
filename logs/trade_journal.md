@@ -3679,3 +3679,32 @@ No activity executed during cycle.
 - **AI usage this run**: claude-haiku-5-5: 4 calls, 10,396 in / 1,693 out tokens; claude-sonnet-5-5: 3 calls, 7,796 in / 1,503 out tokens
 
 ---
+
+# Trade Execution Journal - 2026-12-31 14:36:22 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8321 (new: 0, stale: 0, sells: 0, skipped: 0, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 3
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- Danelfin ranking 2026-12-31: 67 stock(s) at AI Score 10, 38 already held or queued, 0 new pick(s) queued, 29 wait for room in the sleeve
+  - *Buy skipped*: VRNO (VRNO not tradable/fractionable on Alpaca)
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on KYMR (BAKER BROS. ADVISORS LP), hold up to 180d
+  - *Buy skipped*: FUND (illiquid: $7,106/day IEX dollar volume < $25,000 (~$1,000,000/day all exchanges))
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on STRL (ROSE B ANDREW), hold up to 180d
+  - **EXECUTED BUY** (REJECTED sleeve): $100.00 on VTS (Henderson James P), hold up to 180d
+  - *Buy skipped*: LX (illiquid: price $0.94 < $2.00)
+- Price since trade updated for 6281 of 6443 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 220 positions; P&L $-44.40 (-0.19%) vs SPY $+289.79 (+1.26%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+7.51 (+1.54%) vs SPY $+2.35 (+0.48%); closed win rate –%
+- **Performance (Insiders & executive)**: 135 positions, $13,800 / $15,000 open; P&L $-78.56 (-0.52%) vs SPY $+169.55 (+1.12%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-925.70 (-6.17%) vs SPY $+131.27 (+0.88%); closed win rate –%
+- **Performance (AI-rejected signals)**: 74 positions, $7,600 / $15,000 open; P&L $+26.65 (+0.37%) vs SPY $+117.89 (+1.61%); closed win rate –%
+- Market overview: SPY -0.53%, DIA -0.57%, QQQ -0.57%, IWM -0.59% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
