@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 02:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -27%, LTC -28%, AAVE -29%, LINK -36%, ADA -41%, ETH -41%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 03:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3026,5 +3016,18 @@ Flagged 0, argued 0, bought 0, sold 0
 - Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-31 14:52 UTC (PAPER)
+Flagged 3, argued 3, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -39%, BCH -40%, BTC -40%, LTC -41%, LINK -45%, UNI -45%
+- Scout checked 12 stocks and 6 coins; flagged TGB 4.6x, FCX 3.2x, BB 2.3x
+- **TGB** 4.6x vol, +24.3% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 7.2, target 9.01, stop 6.46, R:R 2.46 | Skeptic: **WAIT**: TGB (Taseko Mines, a copper miner, from general knowledge) jumped 24.3% on 4.56x volume with no news in 48h, so this looks flow-driven. It closed at 7.20, 18.1% above the 20-day SMA of 6.09 and right at the 20-day high of 7.25, after a flat 5.79 prior close. The stop at 6.46 sits inside the gap and is only 0.74 away, about 2.5 ATR, so a normal pullback to fill the gap would hit it. R:R of 2.46 passes the 1.5 minimum on paper, but it is chasing a one-day spike with no catalyst; wait for consolidation above ~6.5.
+- **FCX** 3.2x vol, +14.0% | News: Most likely the 15% tariff on refined copper imports announced 12-31 at 06:32 ET, before the open; the headline names Freeport-McMoRan as affected but does not state the direction of impact, so the upside is an inference. | Charts: entry 57.01, target 73.99, stop 52.43, R:R 3.71 | Skeptic: **WAIT**: FCX is a credible copper compounder, but the entry is a one-day spike: +13.98% on 3.19x volume, closing at 57.01 versus a 20-day average of 51.49 (10.7% extended) after 50.02 the day before. The 15% tariff headline doesn't state its direction for FCX, so the bullish read is an inference. The 4.58 stop (2.5 ATR) sits in the middle of a gap that may partly fill, and the 3.71 reward:risk depends on a 73.99 target that is the prior 60-day high.
+- **BB** 2.3x vol, +1.9% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 14.75, target 17.05, stop 12.83, R:R 1.2 | Skeptic: **WAIT**: Reward:risk is 1.2 against the desk minimum of 1.5, and the price is stretched: $14.75 sits 22.7% above the 20-day average of $12.02, up 12.2% in 5 days and about 72% from the $8.57 low 30 sessions ago, right at the 20/60-day high of $14.83. There is no news behind the 2.31x volume, so it may be flow-driven, and a $12.83 stop is 1.92 below entry. BB (BlackBerry, general knowledge) is a turnaround story with a patchy growth record, so a pullback toward $12-13 would be a better entry.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,139 in / 803 out tokens; claude-sonnet-5-5: 3 calls, 4,273 in / 683 out tokens
 
 ---
