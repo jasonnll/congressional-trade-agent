@@ -3734,3 +3734,28 @@ No activity executed during cycle.
 - **AI usage this run**: no AI calls
 
 ---
+
+# Trade Execution Journal - 2026-12-31 22:17:51 UTC (PAPER)
+
+## Pipeline Summary Stats
+- **Filings Fetched**: 8332 (new: 4, stale: 0, sells: 1, skipped: 3, monitored only: 0, cross-source duplicates: 1188)
+- **AI Signals Evaluated**: 0
+- **Positions Opened**: 0
+- **Filer-Sell Exits**: 0
+- **Time-Stop Exits**: 0
+
+## Operations Log
+- Rules version 2026-12-22.1
+- *Insider sale noted, position kept*: NNI (Munn William J); insider sales carry no signal, the position rides to its holding period
+- Danelfin ranking 2026-12-31: 67 stock(s) at AI Score 10, 38 already held or queued, 0 new pick(s) queued, 29 wait for room in the sleeve
+- Market closed: exits and approved buys stay queued for the next open-market run.
+- Price since trade updated for 6292 of 6454 recent filings
+- **Performance (combined, excl. Danelfin AI picks)**: 222 positions; P&L $-161.30 (-0.70%) vs SPY $+216.64 (+0.93%)
+- **Performance (Congress standard)**: 11 positions, $538 / $15,000 open; P&L $+4.99 (+1.02%) vs SPY $+0.68 (+0.14%); closed win rate –%
+- **Performance (Insiders & executive)**: 135 positions, $13,800 / $15,000 open; P&L $-165.14 (-1.09%) vs SPY $+122.65 (+0.81%); closed win rate 60%
+- **Performance (Danelfin AI picks)**: 75 positions, $15,000 / $15,000 open; P&L $-965.45 (-6.44%) vs SPY $+80.34 (+0.54%); closed win rate –%
+- **Performance (AI-rejected signals)**: 76 positions, $7,600 / $15,000 open; P&L $-1.15 (-0.02%) vs SPY $+93.31 (+1.24%); closed win rate –%
+- Market overview: SPY -0.89%, DIA -0.93%, QQQ -1.06%, IWM -0.98% (unavailable: vix_chart, vix_quote)
+- **AI usage this run**: no AI calls
+
+---
