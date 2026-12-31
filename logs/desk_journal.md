@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 11:52 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: LTC -26%, BCH -27%, AAVE -30%, LINK -36%, ADA -41%, ETH -41%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 12:52 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3035,5 +3025,15 @@ Flagged 2, argued 1, bought 0, sold 0
 - **BCH/USD** 3.0x vol, +0.6% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 184.41, target 215.65, stop 172.16, R:R 2.55 | Skeptic: **SKIP**: BCH/USD has no news catalyst behind its 2.97x relative volume, and price moved only +0.55%, so the volume looks like flow rather than accumulation. The 2.55 reward:risk clears the 1.5 minimum, but the 172.16 stop is only 6.7% below entry, about 1.1 ATR (10.83), and the closes show a recent swing from 213 to 158 in a few days, so ordinary noise could easily hit it. From general knowledge, BCH is a Bitcoin fork with weak differentiation and limited adoption, so there is no clear multi-year compounding case, and price is still 37% below the 60-day high of 290.98.
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: claude-sonnet-5-5: 1 calls, 1,355 in / 242 out tokens
+
+---
+# Desk run - 2026-12-31 23:53 UTC (PAPER)
+Flagged 2, argued 0, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -40%, BCH -41%, BTC -42%, LTC -43%, LINK -46%, UNI -47%
+- Scout checked 0 stocks (market closed) and 6 coins; flagged BCH/USD 3.0x, LTC/USD 2.1x
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: no AI calls
 
 ---
