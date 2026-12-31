@@ -1,13 +1,3 @@
-# Desk run - 2026-12-19 06:53 UTC (PAPER)
-Flagged 0, argued 0, bought 0, sold 0
-
-- Rules version 2026-12-14.1
-- Top crypto by 90-day return: BCH -26%, LTC -26%, AAVE -30%, LINK -36%, ADA -41%, ETH -41%
-- Scout checked 0 stocks (market closed) and 6 coins; flagged nothing
-- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
-- **AI usage this run**: no AI calls
-
----
 # Desk run - 2026-12-19 07:53 UTC (PAPER)
 Flagged 0, argued 0, bought 0, sold 0
 
@@ -3032,5 +3022,17 @@ Flagged 3, argued 0, bought 0, sold 0
 - Scout checked 14 stocks and 6 coins; flagged FCX 4.2x, BB 4.1x, LTC/USD 2.1x
 - Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
 - **AI usage this run**: no AI calls
+
+---
+# Desk run - 2026-12-31 18:52 UTC (PAPER)
+Flagged 3, argued 2, bought 0, sold 0
+
+- Rules version 2026-12-22.1
+- Top crypto by 90-day return: ETH -41%, BCH -41%, BTC -42%, LTC -43%, LINK -47%, UNI -47%
+- Scout checked 14 stocks and 6 coins; flagged FCX 3.5x, BB 3.3x, LTC/USD 2.1x
+- **FCX** 3.5x vol, +12.6% | News: The most likely driver is the 15% tariff on refined copper imports announced pre-market on 12-31, which the headline says affects major copper miners including Freeport-McMoRan; the headlines don't state the direction of the impact, so this is an inference. | Charts: entry 56.3, target 73.99, stop 51.72, R:R 3.87 | Skeptic: **WAIT**: FCX is a real copper compounder, but it just popped 12.57% on 3.53x volume to $56.30, which is 9.4% above its 20-day SMA of $51.46 and right under the 20-day high of $57.48. The $51.72 stop is only 2.5 ATR away and sits barely above the SMA, so a normal pullback after a tariff-headline spike could take it out, and the 3.87 R:R rests on a $73.99 target that is 31% away. Wait for a pullback toward $52-53 or a base above $57.48.
+- **BB** 3.3x vol, -1.6% | News: No news in the last 48 hours: the volume may be flow-driven. | Charts: entry 14.24, target 16.57, stop 12.31, R:R 1.2 | Skeptic: **WAIT**: BB is 18.8% above its 20-day SMA (11.99) after running from ~8.3 to 14.24 in 30 sessions, with 3.28x volume on a -1.55% day and no news, which looks like flow-driven chasing near the 20d/60d high of 14.87. Reward:risk is 1.2, below the desk minimum of 1.5, and the 1.93 stop (~2.5 ATR) is wide because the entry is extended; wait for a pullback toward 12-13.
+- Desk: 0 open, $0.00 of $10,000 used; P&L $+0.00 (realized $+0.00, open $+0.00)
+- **AI usage this run**: claude-haiku-5-5: 1 calls, 1,139 in / 470 out tokens; claude-sonnet-5-5: 2 calls, 2,915 in / 387 out tokens
 
 ---
