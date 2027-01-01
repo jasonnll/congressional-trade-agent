@@ -118,9 +118,10 @@ def report(now: Optional[datetime] = None) -> str:
         f"Generated {now:%Y-%m-%d %H:%M} UTC. Test rules from version `{config.SCORE_TEST_START_VERSION}` "
         f"(2026-12-03); planned review {config.SCORE_TEST_REVIEW}. Paper trading.",
         "",
-        "Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Every sleeve "
-        "sizes by score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $"
-        f"{config.MAX_NOTIONAL_PER_TRADE:,.0f} per trade). The scoring rubric did not change.",
+        "Rules under test: Congress buys trade from AI score 6 (insiders and executive still need 7). Sizes scale "
+        "with the score: x0.5 at 6, x1 at 7, x1.5 at 8+ (cap $"
+        f"{config.MAX_NOTIONAL_PER_TRADE:,.0f} per trade), in every sleeve until 2027-01-21 and for Congress only "
+        "since (rules `2027-01-21.1`). The scoring rubric did not change.",
         "",
         "## Positions opened under the test rules",
         "Real fills, marked to the latest close (open) or exit (closed). SPY = the same dollars in SPY over the "

@@ -563,13 +563,15 @@ def position_size(row: Dict[str, Any], tier: str) -> float:
         size = steps[i]
     else:
         size = config.TIERS[tier]["notional"]
-    # Score test (2026-12-03): the AI score scales the evidence-based size (x0.5 at 6, x1 at 7, x1.5 at 8+).
-    size = round(size * config.score_multiplier(row.get("confidence_score")), 2)
+    # Score test (2026-12-03): the AI score scales the evidence-based size (x0.5 at 6, x1 at 7, x1.5 at 8+),
+    # Congress only since 2027-01-21 (config.SCORE_SIZED_FILERS).
+    size = round(size * config.score_multiplier(row.get("confidence_score"), row.get("filer_type") or "congress"), 2)
     return min(size, config.MAX_NOTIONAL_PER_TRADE)
 
 
-def liquidity_problem(ticker: str) -> Optional[str]:
+def liquidity_problem(ticker: str, min_dollar_volume: Optional[float] = None) -> Optional[str]:
     """Why a stock is too thin to buy, or None. Missing market data never blocks a buy."""
+    floor = config.MIN_IEX_DOLLAR_VOLUME if min_dollar_volume is None else min_dollar_volume
     try:
         stats = performance.liquidity(ticker)
     except Exception as e:  # market data trouble must not stop trading
@@ -580,9 +582,9 @@ def liquidity_problem(ticker: str) -> Optional[str]:
     price, dollar_volume = stats
     if price is not None and price < config.MIN_SHARE_PRICE:
         return f"illiquid: price ${price:.2f} < ${config.MIN_SHARE_PRICE:.2f}"
-    if dollar_volume is not None and dollar_volume < config.MIN_IEX_DOLLAR_VOLUME:
-        return (f"illiquid: ${dollar_volume:,.0f}/day IEX dollar volume < ${config.MIN_IEX_DOLLAR_VOLUME:,.0f} "
-                f"(~${config.MIN_IEX_DOLLAR_VOLUME * 40:,.0f}/day all exchanges)")
+    if dollar_volume is not None and dollar_volume < floor:
+        return (f"illiquid: ${dollar_volume:,.0f}/day IEX dollar volume < ${floor:,.0f} "
+                f"(~${floor * 40:,.0f}/day all exchanges)")
     return None
 
 
@@ -668,7 +670,9 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
         log.append(f"  - *Buy skipped*: {row['ticker']} ({row['member_name']}): {tier} sleeve already holds it")
         return False
     unfiltered = tier in config.UNFILTERED_SLEEVES  # outside picker: bought exactly as picked
-    illiquid = None if unfiltered else liquidity_problem(row["ticker"])
+    insider = tier == "INSIDER" and (row.get("filer_type") or "congress") == "insider"
+    illiquid = None if unfiltered else liquidity_problem(
+        row["ticker"], config.MIN_IEX_DOLLAR_VOLUME_INSIDER if insider else None)
     if illiquid:
         db.set_execution_status(row["trade_uid"], "SKIPPED", illiquid)
         log.append(f"  - *Buy skipped*: {row['ticker']} ({illiquid})")
@@ -682,7 +686,10 @@ def _buy_one(row: Dict[str, Any], today: date, log: List[str]) -> bool:
     res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),
                                    notional=size, max_exposure=config.SLEEVE_CAPS[tier])
     rotations = 0  # a bigger buy may need more than one weak position freed
-    while (not res.ok and res.retryable and res.reason.startswith("exposure cap") and rotations < 3
+    # A sleeve already over its cap (e.g. after a budget cut) shrinks as positions reach their hold: rotating would
+    # sell positions without ever making room.
+    over_budget = db.get_open_exposure(tier) > config.SLEEVE_CAPS[tier]
+    while (not over_budget and not res.ok and res.retryable and res.reason.startswith("exposure cap") and rotations < 3
            and rotate_out(row, tier, today, log)):
         rotations += 1
         res = broker.execute_buy_order(row["ticker"], row["trade_uid"], db.get_open_exposure(tier),

@@ -47,9 +47,9 @@ def test_every_sleeve_holds_at_least_60_days():
     assert all(t["time_stop_days"] >= 60 for t in config.TIERS.values())
 
 
-def test_congress_standard_size_scales_with_disclosed_amount():
-    from src.main import position_size
-    for amount, size in ((15001, 100), (50001, 175), (250001, 250), (1000001, 250)):
+def test_congress_standard_size_is_flat_from_15001():
+    from src.main import position_size  # flattened 2027-01-21: bigger disclosures did not do better in the backtest
+    for amount, size in ((1001, 50), (15001, 100), (50001, 100), (250001, 100), (1000001, 100)):
         assert position_size(congress_buy(amount_min=amount), "STANDARD") == size
 
 
@@ -61,12 +61,12 @@ def test_leader_buy_is_high_conviction(monkeypatch):
 
 
 def test_same_buy_from_a_rank_and_file_member_is_standard():
-    fb, row = run(congress_buy(lag=40), ai(7, False))  # within the 45-day STANDARD lag
+    fb, row = run(congress_buy(lag=25), ai(7, False))  # within the 30-day STANDARD lag
     assert row["signal_tier"] == "STANDARD" and fb.orders[0].notional == 100
 
 
-def test_rank_and_file_buy_past_45_days_is_skipped_on_lag():
-    fb, row = run(congress_buy(lag=46), ai(7, False))
+def test_rank_and_file_buy_past_30_days_is_skipped_on_lag():
+    fb, row = run(congress_buy(lag=31), ai(7, False))
     assert row["execution_status"] == "SKIPPED"
 
 
@@ -87,31 +87,42 @@ def test_high_score_on_small_buy_stays_standard():
     assert row["signal_tier"] == "STANDARD" and fb.orders[0].notional == 100
 
 
-def test_committee_match_sizes_a_standard_buy_one_step_up():
+def test_committee_match_no_longer_upsizes_a_15001_buy():
     fb, row = run(congress_buy(), ai(10, True))  # $15,001 bucket, under the member's committee
     assert row["signal_tier"] == "STANDARD" and row["committee_match"] == 1
-    assert fb.orders[0].notional == 175
+    assert fb.orders[0].notional == 100  # already the top STANDARD step since 2027-01-21
 
 
-def test_late_large_buy_without_conviction_is_standard():
-    fb, row = run(congress_buy(amount="$50,001 - $100,000", amount_min=50001, lag=35), ai(8, False))
-    assert row["signal_tier"] == "STANDARD" and fb.orders[0].notional == 175
+def test_committee_match_lifts_a_small_buy_to_the_base_size():
+    from src.main import position_size
+    small = congress_buy(amount="$1,001 - $15,000", amount_min=1001, owner="Self")
+    assert position_size(small, "STANDARD") == 50
+    assert position_size(dict(small, committee_match=1), "STANDARD") == 100
+
+
+def test_large_buy_without_conviction_is_standard_at_the_base_size():
+    fb, row = run(congress_buy(amount="$50,001 - $100,000", amount_min=50001, lag=25), ai(8, False))
+    assert row["signal_tier"] == "STANDARD" and fb.orders[0].notional == 100
+
+
+def test_late_large_buy_is_skipped_past_30_days():
+    fb, row = run(congress_buy(amount="$50,001 - $100,000", amount_min=50001, lag=35), ai(9, True))
+    assert row["execution_status"] == "SKIPPED" and not fb.orders
 
 
 def test_lag_gates_before_any_ai_call():
-    small_late = congress_buy(lag=46)
+    small_late = congress_buy(lag=31)
     assert classify(small_late, TODAY, set())[0] == "SKIPPED"
-    too_late = congress_buy(amount="$1,000,001 - $5,000,000", amount_min=1000001, lag=46)
-    assert "46d exceeds the 45-day limit" in classify(too_late, TODAY, set())[1]
-    assert classify(congress_buy(lag=45), TODAY, set())[0] == "AWAITING_AI"
+    too_late = congress_buy(amount="$1,000,001 - $5,000,000", amount_min=1000001, lag=31)
+    assert "31d exceeds the 30-day limit" in classify(too_late, TODAY, set())[1]
+    assert classify(congress_buy(lag=30), TODAY, set())[0] == "AWAITING_AI"
 
 
 def test_held_position_exits_after_its_own_time_stop():
     fb, _ = run(congress_buy(amount="$50,001 - $100,000", amount_min=50001), ai(9, True))
     hold = config.TIERS["HIGH"]["time_stop_days"]
-    with db.get_db_connection() as conn:  # past the STANDARD hold, inside HIGH's
-        conn.execute("UPDATE active_positions SET opened_at = datetime('now', ?)",
-                     (f"-{config.TIERS['STANDARD']['time_stop_days'] + 1} day",))
+    with db.get_db_connection() as conn:  # past the old 90-day Congress hold, inside the current one
+        conn.execute("UPDATE active_positions SET opened_at = datetime('now', '-91 day')")
     assert run_pipeline(filings=[], now=NOW)["time_exits"] == 0
     with db.get_db_connection() as conn:
         conn.execute("UPDATE active_positions SET opened_at = datetime('now', ?)", (f"-{hold + 1} day",))
@@ -208,3 +219,17 @@ def test_any_sale_of_a_mirrored_ticker_exits_regardless_of_size_or_age():
     stats = run_pipeline(filings=[tiny_late_sale], now=NOW)
     assert db.get_filing("sell")["execution_status"] == "STALE"  # logged as stale...
     assert stats["pol_exits"] == 1 and fb.closed == ["NVDA"]     # ...but the exit still happens
+
+
+def test_congress_standard_holds_180_days():
+    fb, _ = run(congress_buy(), ai(7, False))
+    [pos] = db.get_all_open_positions()
+    assert pos["signal_tier"] == "STANDARD" and pos["time_stop_days"] == 180
+
+
+def test_open_standard_positions_are_extended_to_180_days():
+    fb, _ = run(congress_buy(), ai(7, False))
+    with db.get_db_connection() as conn:  # a position opened under the old 90-day hold
+        conn.execute("UPDATE active_positions SET time_stop_days = 90")
+    db.init_db()
+    assert db.get_all_open_positions()[0]["time_stop_days"] == 180

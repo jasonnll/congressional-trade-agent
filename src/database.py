@@ -226,6 +226,13 @@ def init_db() -> None:
             conn.execute(f"UPDATE active_positions SET time_stop_days = ? WHERE status = 'OPEN' "
                          f"AND {_SLEEVE} = ? AND COALESCE(time_stop_days, 0) < ?",
                          (spec["time_stop_days"], tier, spec["time_stop_days"]))
+        # AI-rejected Congress buys follow their approved twin's hold (main.hold_days): STANDARD, 180 days since
+        # 2027-01-21. Moves only REJECTED rows of Congress filers.
+        twin = config.TIERS["STANDARD"]["time_stop_days"]
+        conn.execute("UPDATE active_positions SET time_stop_days = ? WHERE status = 'OPEN' AND signal_tier = 'REJECTED' "
+                     "AND COALESCE(time_stop_days, 0) < ? AND trade_uid IN "
+                     "(SELECT trade_uid FROM processed_filings WHERE COALESCE(filer_type, 'congress') = 'congress')",
+                     (twin, twin))
         if not config.EXIT_ON_INSIDER_SELL:  # insider sales no longer close positions
             conn.execute("UPDATE active_positions SET pending_exit_reason = NULL "
                          "WHERE status = 'OPEN' AND pending_exit_reason = 'INSIDER_SELL'")

@@ -90,3 +90,13 @@ def test_ai_queue_scores_clusters_and_bigger_trades_first():
     ]
     ordered = sorted(rows, key=_ai_priority)
     assert [r["amount_min"] for r in ordered] == [1001, 1000001, 15001]
+
+
+def test_an_over_budget_sleeve_does_not_rotate(monkeypatch):
+    fb = FakeBroker(cash=100_000)
+    broker.set_trading_client(fb)
+    fill_standard_sleeve(AI7)
+    monkeypatch.setattr(config, "SLEEVE_CAPS", dict(config.SLEEVE_CAPS, STANDARD=config.MAX_SLEEVE_EXPOSURE / 2))
+    run_pipeline(filings=[std_buy("strong", "BEST")], ai_client=AI9, now=NOW)
+    assert db.get_filing("strong")["execution_status"] == "PENDING"  # waits for positions to reach their hold
+    assert not db._rows("SELECT 1 FROM active_positions WHERE exit_reason = 'ROTATED_OUT'")

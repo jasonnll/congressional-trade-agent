@@ -110,3 +110,32 @@ def test_liquid_stock_buys():
     performance.set_price_source(ThinPrices(150.0, 5_000_000))
     run_pipeline(filings=[buy("l1", "LIQD")], ai_client=AI, now=NOW)
     assert len(db.get_all_open_positions()) == 1
+
+
+def insider_buy(uid, ticker, filer_type="insider"):
+    return make_filing(trade_uid=uid, member_slug=f"ceo-{uid}", filer_type=filer_type, ticker=ticker,
+                       disclosure_date=(TODAY - timedelta(days=1)).isoformat(),
+                       transaction_date=(TODAY - timedelta(days=3)).isoformat(),
+                       amount_range="$500,000", amount_min=500000,
+                       signal_context={"is_officer": True, "is_director": False, "is_10b5_1": False})
+
+
+def test_insider_buy_needs_the_higher_liquidity_floor():
+    broker.set_trading_client(FakeBroker(cash=100_000))
+    performance.set_price_source(ThinPrices(20.0, 500_000))  # clears $25k, not the $2M insider floor
+    run_pipeline(filings=[insider_buy("i1", "MIDL")], ai_client=AI, now=NOW)
+    assert "< $2,000,000" in db.get_filing("i1")["execution_note"] and not db.get_all_open_positions()
+
+
+def test_liquid_insider_buy_goes_through():
+    broker.set_trading_client(FakeBroker(cash=100_000))
+    performance.set_price_source(ThinPrices(20.0, config.MIN_IEX_DOLLAR_VOLUME_INSIDER))
+    run_pipeline(filings=[insider_buy("i2", "BIGC")], ai_client=AI, now=NOW)
+    assert len(db.get_all_open_positions()) == 1
+
+
+def test_congress_buy_keeps_the_normal_liquidity_floor():
+    broker.set_trading_client(FakeBroker(cash=100_000))
+    performance.set_price_source(ThinPrices(20.0, 500_000))
+    run_pipeline(filings=[buy("c1", "MIDL")], ai_client=AI, now=NOW)
+    assert len(db.get_all_open_positions()) == 1

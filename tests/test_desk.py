@@ -117,6 +117,11 @@ class DeskBroker(FakeBroker):
                                status=SimpleNamespace(value=self.status))
 
 
+@pytest.fixture(autouse=True)
+def desk_on(monkeypatch):
+    monkeypatch.setattr(config, "DESK_ENABLED", True)  # paused by default since 2027-01-21
+
+
 @pytest.fixture
 def setup():
     md = FakeData()
@@ -397,3 +402,9 @@ def test_crypto_universe_is_top_performing_established_coins(setup, monkeypatch)
     scan = bots.scout(md, NOW, stocks_open=False, log=log)
     assert [f.symbol for f in scan["flagged"]] == ["BTC/USD", "ETH/USD"]   # LTC is out of the top 2 this run
     assert "Top crypto by 90-day return: BTC" in " ".join(log)
+
+
+def test_desk_is_paused_by_default(monkeypatch):
+    monkeypatch.delenv("DESK_ENABLED", raising=False)
+    assert 'DESK_ENABLED = _flag("DESK_ENABLED", False)' in open(config.__file__).read()
+    assert config._flag("DESK_ENABLED", False) is False

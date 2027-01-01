@@ -160,6 +160,9 @@ def queue_picks(today: date, log: List[str], session: Optional[requests.Session]
                 health: Optional[Dict[str, Dict[str, Any]]] = None) -> int:
     """Queues today's new AI Score 10 picks that fit in the sleeve. Returns how many were queued."""
     health = health if health is not None else {}
+    if not config.DANELFIN_NEW_BUYS_ENABLED:
+        log.append("- Danelfin sleeve: no new picks (DANELFIN_NEW_BUYS_ENABLED = False); held positions ride to their hold")
+        return 0
     if not config.DANELFIN_API_KEY:
         log.append("- Danelfin sleeve idle: no DANELFIN_API_KEY (free key at danelfin.com/pricing/api)")
         return 0
