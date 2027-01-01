@@ -124,7 +124,9 @@ SLEEVE_LABELS = {"STANDARD": "Congress standard", "HIGH": "Congress high-convict
 DANELFIN_API_KEY = _secret("DANELFIN_API_KEY")
 DANELFIN_API = "https://apirest.danelfin.com"
 DANELFIN_NOTIONAL = 200.00
-DANELFIN_SLEEVE_EXPOSURE = 15000.00   # $5,000 -> $15,000 on 2026-12-05 (owner, all sleeves to $15,000)
+# $5,000 -> $15,000 on 2026-12-05 (owner, all sleeves to $15,000). Cut to $0 on 2027-01-01 (owner: sleeve closed,
+# -6.44% vs SPY +0.54% since start): no new money; the 75 open positions ride to their 90-day hold (early March).
+DANELFIN_SLEEVE_EXPOSURE = 0.00
 DANELFIN_HOLD_DAYS = 90
 DANELFIN_MIN_AISCORE = 10
 DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall back to the latest of these days
