@@ -90,7 +90,10 @@ MAX_SLEEVE_EXPOSURE = 15000.00      # USD open mirror capital per sleeve (sum of
 # Raised $5,000 -> $7,500 on 2026-12-04 (weekly budget review): beat same-dollar SPY since 11-25 and over 7 days,
 # 47 positions held 5+ trading days or closed, and the sleeve was full all week (95 exposure-cap deferrals, 7 rotations).
 # Raised $7,500 -> $15,000 on 2026-12-05 at the owner's request (all sleeves to $15,000, paper sandbox).
-INSIDER_SLEEVE_EXPOSURE = 15000.00
+# Cut $15,000 -> $7,500 on 2027-01-21 (owner, performance review): live insider positions trailed same-dollar SPY
+# by 1.9 pts (135 positions, 39% beat SPY) and the insider backtest lags SPY by 3.0 pts (95% range -4.6 to -1.3).
+# The sleeve shrinks as positions reach their hold; an over-budget sleeve never rotates (main._buy_one).
+INSIDER_SLEEVE_EXPOSURE = 7500.00
 # When a sleeve is full, an approved buy scored at least this high replaces the sleeve's weakest open position
 # (lower score; never one opened today, so no same-day round trip). Keeps the budget in the best-rated trades.
 ROTATION_MIN_SCORE = 8
@@ -127,6 +130,9 @@ DANELFIN_MIN_AISCORE = 10
 DANELFIN_LOOKBACK_DAYS = 4          # today's ranking may not be out yet: fall back to the latest of these days
 DANELFIN_MAX_CALLS_PER_DAY = 12     # keeps the free tier's 500 calls/month safe even on a bad day
 DANELFIN_TEST_START = "2026-12-04"
+# No new Danelfin picks from 2027-01-21 (owner, performance review: -6.97 pts vs same-dollar SPY, 7% of picks ahead).
+# Positions already held ride to DANELFIN_HOLD_DAYS and exit as before; the ranking is no longer fetched.
+DANELFIN_NEW_BUYS_ENABLED = False
 
 # --- LOBBYING sleeve (2026-12-19, owner's request; Quiver's Lobbying Spending Growth idea) ---------------------------
 # Buys the top companies of reports/lobbying_growth.json (src/lobbying_growth.py, built by the "Lobbying Growth Report"
@@ -188,7 +194,9 @@ REJECTED_TEST_START = "2026-12-11"
 # Long only, paper, cash only, MAX_NOTIONAL_PER_TRADE per order. The desk runs independently of the other sleeves:
 # it may hold a stock they hold, keeps its own ledger (DESK_DB_PATH) so its hourly commits never touch
 # data/ledger.db, and every sleeve sells only its own shares of a shared stock.
-DESK_ENABLED = _flag("DESK_ENABLED", True)
+# Paused 2027-01-21 (owner, performance review): 432 hourly runs from 2026-12-13 to 2027-01-01 made no trade (the
+# Skeptic said WAIT 57 times, SKIP 18), so the AI calls bought nothing. DESK_ENABLED=true turns it back on.
+DESK_ENABLED = _flag("DESK_ENABLED", False)
 DESK_DB_PATH = os.getenv("DESK_DB_PATH", "data/desk.db")
 DESK_JOURNAL_PATH = os.getenv("DESK_JOURNAL_PATH", "logs/desk_journal.md")
 DESK_SLEEVE_EXPOSURE = 10000.00        # set 2026-12-13 (owner)
@@ -225,9 +233,12 @@ DESK_NEWS_MODEL = os.getenv("DESK_NEWS_MODEL", "claude-haiku-5-5")
 DESK_SKEPTIC_MODEL = os.getenv("DESK_SKEPTIC_MODEL", ANTHROPIC_MODEL)
 DESK_TEST_START = "2026-12-13"
 
+# 2027-01-21 (owner, performance review): Congress STANDARD holds 180 days (was TIME_STOP_DAYS = 90; backtest
+# +4.30 pts vs +0.74 at 90 days) and both Congress tiers need a filing lag <= 30 days (was 45; filings 31+ days
+# late lagged SPY by 1.60 pts in the backtest).
 TIERS = {
-    "STANDARD": {"notional": BASE_NOTIONAL, "max_lag_days": 45, "time_stop_days": TIME_STOP_DAYS},
-    "HIGH": {"notional": 250.00, "max_lag_days": 45, "time_stop_days": 180},
+    "STANDARD": {"notional": BASE_NOTIONAL, "max_lag_days": 30, "time_stop_days": 180},
+    "HIGH": {"notional": 250.00, "max_lag_days": 30, "time_stop_days": 180},
     "INSIDER": {"notional": BASE_NOTIONAL, "max_lag_days": None, "time_stop_days": 180},
     "DANELFIN": {"notional": DANELFIN_NOTIONAL, "max_lag_days": None, "time_stop_days": DANELFIN_HOLD_DAYS},
     "LOBBYING": {"notional": LOBBYING_NOTIONAL, "max_lag_days": None, "time_stop_days": LOBBYING_HOLD_DAYS},
@@ -247,7 +258,11 @@ COMBINED_EXCLUDED_SLEEVES = {"DANELFIN"}
 # Congress STANDARD buys scale with the disclosed amount (Quiver-style size weighting): (minimum disclosed, $ size).
 # Since 2026-12-02 a member's own $1,001-$15,000 buy is a signal too, at the smallest size (Quiver's Congress Buys
 # strategy also keeps small buys and weights by disclosed size). A cluster buy counts as at least $15,001 here.
-CONGRESS_SIZE_BY_AMOUNT = [(250_001.00, 250.00), (50_001.00, 175.00), (15_001.00, BASE_NOTIONAL), (0.00, 50.00)]
+# Flattened 2027-01-21 (owner, performance review): bigger disclosures did not do better in the backtest ($15k-$50k
+# +1.15 pts, $50k-$250k +0.38, $250k+ -0.31), so every $15,001+ buy gets the base size (was $175 at $50,001+ and
+# $250 at $250,001+). Leaders and chairs (HIGH, $250) keep the large size: +6.54 pts in the backtest.
+# A committee match still lifts a small buy one step (to the base size).
+CONGRESS_SIZE_BY_AMOUNT = [(15_001.00, BASE_NOTIONAL), (0.00, 50.00)]
 # Party leaders (Speaker, floor leaders, whips, caucus/conference chairs) and full-committee chairs outperform
 # rank-and-file members by a wide margin (Wei & Zhou, NBER w34524), so their $15,001+ buys are high-conviction.
 LEADERS_ARE_HIGH_CONVICTION = True
@@ -274,6 +289,10 @@ COMMITTEES_PATH_SNAPSHOT = os.getenv("COMMITTEES_SNAPSHOT_PATH", "data/congress_
 # percent of consolidated volume, so $25,000/day on IEX is roughly $1M/day across all exchanges.
 MIN_SHARE_PRICE = 2.00
 MIN_IEX_DOLLAR_VOLUME = 25_000.00
+# Insider buys (INSIDER sleeve, corporate insiders only) need a much higher floor (2027-01-21, owner, performance
+# review): in the insider backtest the thinnest third of stocks lagged SPY by 6.2 pts and the most-traded third
+# (from ~$2M/day IEX) was roughly even (-0.4 pts). Executive-branch and AI-rejected buys keep MIN_IEX_DOLLAR_VOLUME.
+MIN_IEX_DOLLAR_VOLUME_INSIDER = 2_000_000.00
 LIQUIDITY_LOOKBACK_DAYS = 20
 # Budget per sleeve (sum of its open positions). The two Congress sleeves share MAX_SLEEVE_EXPOSURE.
 SLEEVE_CAPS = {"STANDARD": MAX_SLEEVE_EXPOSURE, "HIGH": MAX_SLEEVE_EXPOSURE, "INSIDER": INSIDER_SLEEVE_EXPOSURE,
@@ -307,9 +326,13 @@ MIN_CONFIDENCE_TO_TRADE = 7         # AI score threshold, enforced in code after
 # showed the bot's insider rules lagged SPY over 2024-2026 (-3.0 pts per trade, 95% range -4.6 to -1.3), so buying
 # more of them isn't wanted. Insiders and executive need 7.
 MIN_CONFIDENCE_BY_FILER = {"congress": 6, "insider": MIN_CONFIDENCE_TO_TRADE, "executive": MIN_CONFIDENCE_TO_TRADE}
-# Size multiplier by AI score (highest floor first), applied to the evidence-based size of every sleeve and still
-# capped at MAX_NOTIONAL_PER_TRADE: a 6 buys half, a 7 the normal size, an 8+ one and a half times.
+# Size multiplier by AI score (highest floor first), applied to the evidence-based size and still capped at
+# MAX_NOTIONAL_PER_TRADE: a 6 buys half, a 7 the normal size, an 8+ one and a half times.
+# Congress only since 2027-01-21 (owner, performance review): for insiders the score did not separate winners
+# (every decision since 2026-12-03: approved 7 -2.90 pts vs SPY, 8+ -0.36, rejected 5 or lower +1.35; live score-8
+# positions -5.73 pts), so insider and executive buys keep their evidence-based size whatever the score.
 SCORE_SIZE_MULTIPLIER = [(8, 1.5), (7, 1.0), (0, 0.5)]
+SCORE_SIZED_FILERS = {"congress"}
 SCORE_TEST_START_VERSION = "2026-12-03.1"   # decisions and positions stamped with this rules version or later
 SCORE_TEST_REVIEW = "2027-01-21"            # planned read-out of `python -m src.score_test`
 
@@ -319,9 +342,10 @@ def min_confidence(filer_type: Optional[str]) -> int:
     return MIN_CONFIDENCE_BY_FILER.get(filer_type or "congress", MIN_CONFIDENCE_TO_TRADE)
 
 
-def score_multiplier(score: Optional[int]) -> float:
-    """Size multiplier for an AI score; no score (a manual or legacy row) keeps the normal size."""
-    if score is None:
+def score_multiplier(score: Optional[int], filer_type: Optional[str] = "congress") -> float:
+    """Size multiplier for an AI score; no score (a manual or legacy row) or a filer type outside
+    SCORE_SIZED_FILERS keeps the normal size."""
+    if score is None or (filer_type or "congress") not in SCORE_SIZED_FILERS:
         return 1.0
     return next(m for floor, m in SCORE_SIZE_MULTIPLIER if score >= floor)
 
@@ -367,7 +391,8 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 # Stamped on every AI decision and every position so results can be attributed to the rules that produced them.
 # Bump it whenever a trading rule changes. Rules are frozen for 6-8 weeks from 2026-11-25 to measure them cleanly
 # (the weekly budget review is the only planned change).
-RULES_VERSION = "2026-12-22.1"  # circuit breaker and combined return leave out the DANELFIN sleeve
+RULES_VERSION = "2027-01-21.1"  # performance review: insider $7.5k cap + $2M/day floor + no score sizing; Congress 180d hold, 30d lag, flat size; Danelfin no new buys; desk paused
+# 2026-12-22.1: circuit breaker and combined return leave out the DANELFIN sleeve
 # 2026-12-19.2: new LOBBYING sleeve (Lobbying Growth report picks, $200 each, $15k cap, 90-day hold), disabled until the owner turns it on
 # 2026-12-19.1: DC convergence context for the AI (lobbying + federal contracts); advisory, +1 at most
 # 2026-12-14.1: DESK universe: operating-company stocks + top-performing established crypto only

@@ -142,7 +142,7 @@ def test_unexpected_error_in_buy_checks_is_contained(monkeypatch):
     from src import main
     broker.set_trading_client(FakeBroker())
     real = main.liquidity_problem
-    monkeypatch.setattr(main, "liquidity_problem", lambda t: (_ for _ in ()).throw(RuntimeError("boom")) if t == "ET" else real(t))
+    monkeypatch.setattr(main, "liquidity_problem", lambda t, *a: (_ for _ in ()).throw(RuntimeError("boom")) if t == "ET" else real(t, *a))
     filings = [fresh_buy(trade_uid="bad", ticker="ET", amount_range="$1,000,001 - $5,000,000", amount_min=1000001),
                fresh_buy(trade_uid="good", ticker="NVDA")]
     stats = run_pipeline(filings=filings, ai_client=FakeAI(good_eval(8)), now=NOW)

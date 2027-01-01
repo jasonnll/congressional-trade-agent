@@ -20,17 +20,20 @@ def congress(amount_min, score, **kw):
 
 def test_congress_size_halves_at_6_and_grows_at_8():
     from src.main import position_size
-    for amount, (s6, s7, s8) in ((1001, (25, 50, 75)), (15001, (50, 100, 150)), (50001, (87.5, 175, 250)),
-                                 (250001, (125, 250, 250))):
+    # Sizes by disclosed amount are flat from $15,001 since 2027-01-21; the score still scales them.
+    for amount, (s6, s7, s8) in ((1001, (25, 50, 75)), (15001, (50, 100, 150)), (50001, (50, 100, 150)),
+                                 (250001, (50, 100, 150))):
         assert [position_size(congress(amount, s), "STANDARD") for s in (6, 7, 8)] == [s6, s7, s8]
     assert position_size(congress(15001, 10), "STANDARD") == 150
 
 
-def test_insider_8_plus_buys_more_and_cap_still_holds():
+def test_insider_size_ignores_the_score_and_cap_still_holds():
     from src.main import position_size
     base = {"ticker": "ABC", "transaction_date": D, "filer_type": "insider", "signal_context": {}}
+    # Since 2027-01-21 only Congress buys are sized by score (config.SCORE_SIZED_FILERS).
     assert position_size(dict(base, confidence_score=7), "INSIDER") == 100
-    assert position_size(dict(base, confidence_score=8), "INSIDER") == 150
+    assert position_size(dict(base, confidence_score=8), "INSIDER") == 100
+    assert position_size(dict(base, filer_type="executive", confidence_score=9), "INSIDER") == config.EXECUTIVE_NOTIONAL
     cluster = dict(base, confidence_score=9, signal_context={"cluster": {"insider_count": 3}})
     assert position_size(cluster, "INSIDER") == config.MAX_NOTIONAL_PER_TRADE
 

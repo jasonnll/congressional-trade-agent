@@ -39,7 +39,7 @@ def test_a_congress_rejection_is_bought_in_the_rejected_sleeve():
     row = db.get_filing("c1")
     assert row["should_trade"] == 0 and row["signal_tier"] == "REJECTED"  # still counted as an AI rejection
     [pos] = db.get_all_open_positions()
-    assert pos["signal_tier"] == "REJECTED" and pos["time_stop_days"] == 90
+    assert pos["signal_tier"] == "REJECTED" and pos["time_stop_days"] == config.TIERS["STANDARD"]["time_stop_days"] == 180
     assert len(fb.orders) == 1 and fb.orders[0].notional == config.REJECTED_NOTIONAL
     performance.record_new_decisions()
     assert [o["decision"] for o in db.all_outcomes()] == ["REJECTED"]
@@ -138,3 +138,14 @@ def test_mislabeled_rejections_are_repaired_and_approved_buys_are_not_touched():
         conn.execute("UPDATE active_positions SET signal_tier = 'INSIDER'")
     db.init_db()
     assert {p["ticker"]: p["signal_tier"] for p in db.get_all_open_positions()} == {"AMD": "REJECTED", "INTC": "INSIDER"}
+
+
+def test_open_congress_rejections_are_extended_with_their_twin():
+    broker.set_trading_client(FakeBroker())
+    run_pipeline(filings=[congress(), insider()], ai_client=no(4), now=NOW)
+    with db.get_db_connection() as conn:  # opened under the old 90-day Congress hold
+        conn.execute("UPDATE active_positions SET time_stop_days = 90 WHERE trade_uid = 'c1'")
+    db.init_db()
+    holds = {p["trade_uid"]: p["time_stop_days"] for p in db.get_all_open_positions()}
+    assert holds["c1"] == config.TIERS["STANDARD"]["time_stop_days"] == 180
+    assert all(v == 180 for v in holds.values())

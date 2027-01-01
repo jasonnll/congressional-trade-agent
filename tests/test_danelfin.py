@@ -43,6 +43,7 @@ def scores(n, start=0, strength=7):
 @pytest.fixture
 def api(monkeypatch):
     monkeypatch.setattr(config, "DANELFIN_API_KEY", "test-danelfin")
+    monkeypatch.setattr(config, "DANELFIN_NEW_BUYS_ENABLED", True)  # off since 2027-01-21; these test the buying path
     monkeypatch.setattr(danelfin, "_sleep", lambda s: None)
     fake = FakeDanelfin({TODAY.isoformat(): scores(3)})
     monkeypatch.setattr(danelfin, "_http", fake)
@@ -180,3 +181,10 @@ def test_parse_ranking_accepts_both_documented_shapes():
     assert danelfin.parse_ranking(by_ticker, "2026-12-04") == danelfin.parse_ranking(by_date, "2026-12-04")
     assert set(danelfin.parse_ranking(by_ticker, "2026-12-04")) == {"NVDA"}
     assert danelfin.parse_ranking(by_ticker, "2026-12-04")["NVDA"]["aiscore"] == 10.0
+
+
+def test_no_new_picks_while_new_buys_are_off(api, monkeypatch):
+    monkeypatch.setattr(config, "DANELFIN_NEW_BUYS_ENABLED", False)  # the default since 2027-01-21
+    broker.set_trading_client(FakeBroker(cash=100_000))
+    run_pipeline(filings=[], ai_client=FakeAI(good_eval(9)), now=NOW)
+    assert danelfin_positions() == [] and api.calls == []

@@ -57,7 +57,9 @@ def test_laggard_leader_is_not_high(history, monkeypatch):
 def test_other_members_keep_their_boosts(history):
     row = buy(member="noisy-member", committee=True, score=9)
     assert assign_tier(row, committee_match=True, score=9) == ("HIGH", "")
-    assert position_size(dict(row, amount_min=50001), "STANDARD") == 250  # $175 step + committee step up
+    # Flat $15,001+ size since 2027-01-21 (the committee step no longer lifts a $15,001+ buy); HIGH is the boost left.
+    assert position_size(dict(row, amount_min=50001), "STANDARD") == 100
+    assert position_size(dict(row, amount_min=50001), "HIGH") == 250
 
 
 def test_missing_backtest_is_neutral(monkeypatch, tmp_path):
